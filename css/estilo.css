@@ -141,17 +141,15 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-/* El fondo no es un negro plano: lleva una trama fina de 48px y un solo
-   destello índigo arriba a la derecha, fijos al viewport. Da la sensación de
-   superficie sin ensuciar nada de lo que se apoya encima. */
+/* El fondo lleva un solo destello índigo arriba, fijo al viewport, alineado
+   con el encabezado de página: acompaña la jerarquía de la pantalla en vez de
+   decorarla. Nada de tramas ni cuadrículas — la profundidad la dan las capas
+   de las superficies, no un patrón encima del contenido. */
 body {
   min-height: 100vh;
   background-color: var(--base);
   background-image:
-    radial-gradient(1100px 460px at 78% -180px, rgba(140, 154, 232, 0.075), transparent 68%),
-    linear-gradient(rgba(255, 255, 255, 0.013) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.013) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
+    radial-gradient(1100px 480px at 72% -200px, rgba(140, 154, 232, 0.09), transparent 66%);
   background-attachment: fixed;
   color: var(--hi);
   font-family: var(--cuerpo);
