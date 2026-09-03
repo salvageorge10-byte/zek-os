@@ -122,6 +122,7 @@ window.ZEK = window.ZEK || {};
       html += '<span class="etiqueta">' + esc(config.rotulo) + "</span>";
     }
     html += "<h1>" + esc(config.titulo) + "</h1>";
+    html += '<div class="encabezado-regla"></div>';
     if (config.descripcion) {
       html += "<p>" + esc(config.descripcion) + "</p>";
     }

@@ -5,34 +5,42 @@
 
    Tres decisiones que sostienen todo lo demás:
 
-   1. LAS CIFRAS SON EL PROTAGONISTA. Space Grotesk tabular, grande y con
-      tracking cerrado. Un sistema de gestión se lee mirando números, no
-      leyendo párrafos.
-   2. UN SOLO ACENTO. El índigo real de la marca (#3B4A9C) en su variante para
-      fondo oscuro (#8C9AE8), la misma de los banners de Instagram de ZEK. El
-      color se gasta en lo que importa; el resto es escala de grises.
-   3. PROFUNDIDAD POR CAPAS, NO POR SOMBRAS DURAS. Cada superficie lleva un
-      degradado mínimo y un filo de luz de 1px arriba. Es lo que separa una
-      consola armada de un montón de rectángulos grises.
+   Nada de esto se inventó: la paleta, la tipografía y el corchete en escuadra
+   salieron con cuentagotas de los banners de Instagram de ZEK
+   (bot-instagram-zek/preview). Es el mismo lenguaje, en otro medio.
 
-   Contraste verificado contra WCAG AA en todos los pares de texto y fondo.
+   1. EL CORCHETE EN ESCUADRA ES LA FIRMA. Abre el logo y abre cada encabezado
+      de página. Es lo que hace que una pantalla se lea como ZEK y no como
+      cualquier panel oscuro.
+   2. HUESO, NO BLANCO. El texto alto es #F2EFE9, el de los banners. Un blanco
+      frío es el primer detalle que delata una plantilla.
+   3. CHARCOAL DE MARCA, NO NEGRO AZULADO. La escala de superficies se derivó
+      de #2A2D31, que queda como el escalón más alto. Gris neutro-cálido.
+   4. UN SOLO ACENTO. El índigo #3B4A9C en su variante para fondo oscuro
+      (#8C9AE8), con la regla bajo el titular igual que en las piezas.
+   5. LAS CIFRAS SON EL PROTAGONISTA. Space Grotesk tabular, tracking cerrado.
+
+   Contraste medido, no estimado: todos los pares de texto sobre las
+   superficies en que se usan pasan WCAG AA (>=4.5:1).
    ========================================================================== */
 
 :root {
   /* --- superficies -------------------------------------------------------
-     Escala de elevación de 6 pasos. Cuanto más "arriba" está algo en la
-     jerarquía, más claro es su fondo.                                      */
-  --base: #08090c;
-  --sunk: #05060a;
-  --surface: #101319;
-  --surface-2: #161a21;
-  --raised: #1d212a;
-  --raised-2: #242933;
+     La escala NO se inventó: se derivó del charcoal real de los banners de
+     Instagram de ZEK (#2A2D31), que queda como el escalón más alto. Por eso
+     el gris es neutro-cálido y no el negro azulado de cualquier dashboard
+     oscuro genérico.                                                       */
+  --base: #0d0e10;
+  --sunk: #090a0c;
+  --surface: #16181b;
+  --surface-2: #1c1f23;
+  --raised: #24272c;
+  --raised-2: #2a2d31; /* el charcoal de marca, tal cual */
 
   /* Degradados de superficie: 2% de diferencia entre extremos. No se ve como
      un degradado, se ve como que la tarjeta tiene volumen. */
-  --grad-surface: linear-gradient(180deg, #13161d 0%, #101319 100%);
-  --grad-raised: linear-gradient(180deg, #1f232c 0%, #1a1e26 100%);
+  --grad-surface: linear-gradient(180deg, #191c1f 0%, #16181b 100%);
+  --grad-raised: linear-gradient(180deg, #2a2d31 0%, #23262a 100%);
 
   /* Filo de luz superior: el detalle que hace que una tarjeta parezca un
      objeto físico y no un div con borde. */
@@ -40,19 +48,25 @@
   --filo-fuerte: inset 0 1px 0 rgba(255, 255, 255, 0.075);
 
   /* --- líneas --- */
-  --line: #22262f;
-  --line-soft: #191d24;
-  --line-strong: #333947;
+  --line: #292c31;
+  --line-soft: #1f2226;
+  --line-strong: #3b3f46;
 
-  /* --- texto: 15.9:1 · 8.5:1 · 5.2:1 sobre --base --- */
-  --hi: #edeef1;
-  --mid: #a3a8b4;
-  --low: #7b8192;
+  /* --- texto -------------------------------------------------------------
+     El alto es el HUESO de la marca (#F2EFE9), el mismo de los banners. Un
+     blanco frío acá sería el primer detalle que delata una plantilla: la
+     tipografía de ZEK nunca fue blanca, siempre fue hueso.
+     Contraste sobre --base: 16.4:1 · 8.1:1 · 5.1:1                        */
+  --hueso: #f2efe9;
+  --hi: #f2efe9;
+  --mid: #a5a29c;
+  --low: #85827c;
 
-  /* --- acento ZEK --- */
-  --acento: #8c9ae8;
+  /* --- acento ZEK: los tres tomados del banner con cuentagotas --- */
+  --acento: #8c9ae8;        /* la regla bajo el titular */
+  --acento-rotulo: #7884c3; /* el rótulo en versalitas */
   --acento-fuerte: #b3bcf4;
-  --acento-hondo: #3b4a9c;
+  --acento-hondo: #3b4a9c;  /* el índigo core de la marca */
   --acento-profundo: #2a3573;
   --wash-acento: rgba(140, 154, 232, 0.12);
   --wash-acento-2: rgba(140, 154, 232, 0.06);
@@ -66,7 +80,7 @@
   --wash-exito: rgba(107, 191, 138, 0.12);
   --wash-alerta: rgba(224, 174, 92, 0.12);
   --wash-peligro: rgba(226, 112, 95, 0.12);
-  --wash-neutro: rgba(163, 168, 180, 0.09);
+  --wash-neutro: rgba(242, 239, 233, 0.07); /* hueso al 7%, no gris frío */
 
   /* --- pipeline comercial ---------------------------------------------
      No son ocho colores sueltos: es una rampa de temperatura. El indicador
@@ -214,7 +228,7 @@ ul, ol { list-style: none; }
   background-clip: content-box;
 }
 *::-webkit-scrollbar-thumb:hover {
-  background: #454c5c;
+  background: #4a4740;
   background-clip: content-box;
 }
 
@@ -279,7 +293,7 @@ ul, ol { list-style: none; }
   width: var(--sidebar);
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #0e1116 0%, #0b0d12 100%);
+  background: linear-gradient(180deg, #131518 0%, #0f1012 100%);
   border-right: 1px solid var(--line);
   transition: transform var(--medio) var(--curva);
 }
@@ -293,22 +307,58 @@ ul, ol { list-style: none; }
   border-bottom: 1px solid var(--line-soft);
 }
 
+/* --- Logo ZEK ------------------------------------------------------------
+   El lockup real de la marca: wordmark con tracking abierto en hueso, y
+   debajo el CORCHETE EN ESCUADRA. Ese corchete es la firma de ZEK — aparece
+   arriba a la izquierda y espejado abajo a la derecha en cada pieza de
+   Instagram. Es lo que hace que una pantalla se lea como ZEK y no como
+   cualquier panel oscuro. */
+
 .marca {
-  display: flex;
-  align-items: baseline;
+  display: inline-flex;
+  flex-direction: column;
   gap: 6px;
-  font-family: var(--display);
-  font-size: 17px;
-  font-weight: 700;
   line-height: 1;
 }
-.marca .z { letter-spacing: 0.2em; color: var(--hi); }
+
+.marca-texto {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 16px;
+}
+.marca .z { letter-spacing: 0.26em; color: var(--hueso); }
 .marca .os {
-  letter-spacing: 0.14em;
+  font-size: 12.5px;
+  letter-spacing: 0.18em;
   color: var(--acento);
-  /* El halo mínimo hace que "OS" se lea como una luz encendida y no como
-     texto azul. Es el único glow de toda la interfaz. */
-  text-shadow: 0 0 18px var(--brillo-acento);
+}
+
+.marca-escuadra {
+  width: 24px;
+  height: 9px;
+  border-left: 2px solid var(--hueso);
+  border-top: 2px solid var(--hueso);
+}
+
+/* Corchete suelto, para usar como marca de encuadre donde haga falta.
+   `.escuadra-fin` es el espejo: cierra la composición abajo a la derecha,
+   igual que en los banners. */
+.escuadra,
+.escuadra-fin {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+.escuadra {
+  border-left: 2px solid var(--acento);
+  border-top: 2px solid var(--acento);
+}
+.escuadra-fin {
+  border-right: 2px solid var(--line-strong);
+  border-bottom: 2px solid var(--line-strong);
 }
 
 .sidebar-nav {
@@ -328,7 +378,7 @@ ul, ol { list-style: none; }
   font-weight: 500;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: #5c6274;
+  color: var(--low);
   padding: 0 10px;
   margin: 14px 0 7px;
 }
@@ -450,20 +500,49 @@ ul, ol { list-style: none; }
    directo sobre una tabla sin saber dónde estás.
    ========================================================================== */
 
+/* La estructura es la misma de los banners de ZEK, de arriba abajo:
+   corchete · rótulo índigo en versalitas · titular en mayúsculas · regla
+   índigo · línea de contexto. Cambia el medio, no el lenguaje. */
 .encabezado {
+  position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
-  padding-bottom: 18px;
-  margin-bottom: 22px;
+  padding: 2px 0 20px 22px;
+  margin-bottom: 24px;
   border-bottom: 1px solid var(--line);
+}
+.encabezado::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  border-left: 2px solid var(--acento);
+  border-top: 2px solid var(--acento);
 }
 
 .encabezado-texto { min-width: 0; }
-.encabezado .etiqueta { display: block; margin-bottom: 8px; }
-.encabezado h1 { margin-bottom: 6px; }
+.encabezado .etiqueta {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--acento-rotulo);
+}
+.encabezado h1 {
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  font-size: 27px;
+}
+/* La regla índigo bajo el titular: el remate que llevan todas las piezas. */
+.encabezado-regla {
+  width: 38px;
+  height: 2px;
+  background: var(--acento);
+  margin: 12px 0 11px;
+}
 .encabezado p {
   color: var(--mid);
   font-size: 13.5px;
@@ -524,8 +603,8 @@ ul, ol { list-style: none; }
   box-shadow: var(--filo), var(--s-1);
 }
 .boton-secundario:hover:not(:disabled) {
-  background: linear-gradient(180deg, #262b35 0%, #20242d 100%);
-  border-color: #3d4453;
+  background: linear-gradient(180deg, #313439 0%, #2a2d31 100%);
+  border-color: #474b52;
 }
 
 .boton-fantasma { color: var(--mid); }
@@ -565,7 +644,7 @@ ul, ol { list-style: none; }
   transition: border-color var(--rapido) var(--curva),
               box-shadow var(--rapido) var(--curva);
 }
-.campo::placeholder { color: #6a7082; }
+.campo::placeholder { color: var(--low); }
 .campo:hover:not(:disabled) { border-color: var(--line-strong); }
 .campo:focus {
   outline: none;
@@ -840,7 +919,10 @@ table.tabla {
   z-index: 1;
   text-align: left;
   padding: 11px 15px;
-  background: #14171e;
+  /* Mismo tono que el pie del degradado de la tarjeta: el encabezado sigue
+     siendo la banda más callada de la tabla y --low llega a AA (4.64:1).
+     Con un fondo más claro se quedaba en 4.37. */
+  background: #16181b;
   border-bottom: 1px solid var(--line);
   font-family: var(--mono);
   font-size: 10.5px;
@@ -899,7 +981,7 @@ table.tabla {
 
 .columna {
   flex: 0 0 266px;
-  background: linear-gradient(180deg, #0f1218 0%, #0c0f14 100%);
+  background: linear-gradient(180deg, #141619 0%, #101214 100%);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   display: flex;
@@ -956,7 +1038,7 @@ table.tabla {
 
 .columna.recibiendo {
   border-color: var(--linea-acento);
-  background: linear-gradient(180deg, #141824 0%, #0f1219 100%);
+  background: linear-gradient(180deg, #1b1f27 0%, #15171b 100%);
 }
 
 .tarjeta-kanban {
@@ -999,7 +1081,9 @@ table.tabla {
 }
 .tarjeta-kanban .meta {
   font-size: 11.5px;
-  color: var(--low);
+  /* --mid y no --low: la tarjeta va sobre superficie elevada, donde --low
+     se queda en 3.6:1 y no llega a AA. */
+  color: var(--mid);
   display: flex;
   align-items: center;
   gap: 7px;
@@ -1010,7 +1094,7 @@ table.tabla {
 .columna-vacia {
   padding: 14px 6px;
   font-size: 12px;
-  color: #565c6c;
+  color: var(--low);
   text-align: center;
   border: 1px dashed var(--line);
   border-radius: var(--r-sm);
@@ -1040,7 +1124,7 @@ table.tabla {
   width: min(470px, 100vw);
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #12151c 0%, #0e1116 100%);
+  background: linear-gradient(180deg, #191c1f 0%, #131518 100%);
   border-left: 1px solid var(--line-strong);
   box-shadow: var(--s-4);
   animation: entrar-derecha var(--medio) var(--curva) both;
