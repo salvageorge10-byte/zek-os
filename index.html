@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZEK Barber Co. — Barbería en Madrid</title>
+<meta name="description" content="ZEK Barber Co., barbería de estilo clásico y moderno. Cortes, fades, arreglo de barba y afeitado a navaja. Reserva tu cita online.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💈</text></svg>">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <span>📍 Calle Mayor 24, Madrid</span>
+    <span>☎️ 910 234 567</span>
+    <span class="topbar__hours">Lun–Sáb · 09:00–20:30</span>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#inicio" class="logo">
+      <span class="logo__mark">Z</span>
+      <span class="logo__text">ZEK <em>Barber Co.</em></span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#galeria">Galería</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <a href="#reservar" class="btn btn--primary btn--nav">Reservar cita</a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="inicio">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <p class="eyebrow" data-reveal>Barbería clásica · Madrid centro</p>
+      <h1 data-reveal>Estilo con oficio,<br>corte con carácter.</h1>
+      <p class="hero__lead" data-reveal>
+        En ZEK Barber Co. combinamos técnicas de barbería tradicional con
+        tendencias actuales. Cortes precisos, barbas cuidadas y una
+        experiencia pensada para que salgas como quieres verte.
+      </p>
+      <div class="hero__actions" data-reveal>
+        <a href="#reservar" class="btn btn--primary">Reservar cita</a>
+        <a href="#servicios" class="btn btn--ghost">Ver servicios</a>
+      </div>
+
+      <dl class="hero__stats" data-reveal>
+        <div><dt>12+</dt><dd>años de oficio</dd></div>
+        <div><dt>4</dt><dd>barberos senior</dd></div>
+        <div><dt>4.9★</dt><dd>valoración media</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>FADE · CLÁSICO · BARBA · AFEITADO A NAVAJA · TINTE · DISEÑO · FADE · CLÁSICO · BARBA · AFEITADO A NAVAJA · TINTE · DISEÑO ·</span>
+      <span>FADE · CLÁSICO · BARBA · AFEITADO A NAVAJA · TINTE · DISEÑO · FADE · CLÁSICO · BARBA · AFEITADO A NAVAJA · TINTE · DISEÑO ·</span>
+    </div>
+  </section>
+
+  <section class="section" id="servicios">
+    <div class="container">
+      <p class="section__eyebrow" data-reveal>Servicios</p>
+      <h2 class="section__title" data-reveal>Todo lo que necesitas, en un solo sitio</h2>
+      <p class="section__lead" data-reveal>Precios claros, sin sorpresas. Todos los servicios incluyen toalla caliente y repaso final.</p>
+
+      <div class="services" data-reveal>
+        <article class="service-card service-card--featured">
+          <span class="service-card__icon">✂️</span>
+          <h3>Corte clásico</h3>
+          <p>Corte a tijera y máquina, adaptado a la forma de tu rostro. Incluye lavado y peinado.</p>
+          <span class="service-card__price">18€ · 30 min</span>
+        </article>
+
+        <article class="service-card">
+          <span class="service-card__icon">🌀</span>
+          <h3>Fade / Degradado</h3>
+          <p>Degradado de precisión, de piel a texturizado. El favorito de la casa.</p>
+          <span class="service-card__price">22€ · 40 min</span>
+        </article>
+
+        <article class="service-card">
+          <span class="service-card__icon">🪒</span>
+          <h3>Afeitado a navaja</h3>
+          <p>Ritual clásico con toalla caliente, jabón de afeitar y navaja tradicional.</p>
+          <span class="service-card__price">20€ · 35 min</span>
+        </article>
+
+        <article class="service-card">
+          <span class="service-card__icon">🧔</span>
+          <h3>Arreglo de barba</h3>
+          <p>Perfilado, recorte y diseño de barba con productos hidratantes.</p>
+          <span class="service-card__price">14€ · 25 min</span>
+        </article>
+
+        <article class="service-card service-card--featured">
+          <span class="service-card__icon">💈</span>
+          <h3>Corte + Barba</h3>
+          <p>El combo completo: corte, barba y afeitado de contornos a navaja.</p>
+          <span class="service-card__price">32€ · 60 min</span>
+        </article>
+
+        <article class="service-card">
+          <span class="service-card__icon">🎨</span>
+          <h3>Color y tinte</h3>
+          <p>Coloración de cabello o barba, cobertura de canas y mechas de estilo.</p>
+          <span class="service-card__price">desde 25€</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--split" id="nosotros">
+    <div class="container split">
+      <div class="split__media" data-reveal>
+        <div class="photo-block photo-block--interior">
+          <span>Nuestro local</span>
+        </div>
+      </div>
+      <div class="split__content" data-reveal>
+        <p class="section__eyebrow">Nuestra historia</p>
+        <h2 class="section__title">Oficio de barrio, mimo de barbería de toda la vida</h2>
+        <p>
+          ZEK Barber Co. nació en 2013 como un pequeño local de dos sillas en el
+          centro de Madrid. Hoy somos un equipo de cuatro barberos con un mismo
+          objetivo: que cada cliente salga con el corte que tenía en mente,
+          no el que le tocó ese día.
+        </p>
+        <p>
+          Trabajamos con cita previa para dedicarte el tiempo que mereces,
+          usamos productos de barbería profesional y cuidamos hasta el
+          último detalle: desde la toalla caliente hasta el café mientras
+          esperas.
+        </p>
+        <ul class="check-list">
+          <li>Barberos certificados con formación continua</li>
+          <li>Productos profesionales para cabello y barba</li>
+          <li>Ambiente relajado, sin prisas</li>
+          <li>Cita previa online en menos de un minuto</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="equipo">
+    <div class="container">
+      <p class="section__eyebrow" data-reveal>El equipo</p>
+      <h2 class="section__title" data-reveal>Manos con oficio</h2>
+      <p class="section__lead" data-reveal>Cada barbero tiene su propio estilo. Elige con quién quieres tu próxima cita.</p>
+
+      <div class="team" data-reveal>
+        <article class="team-card">
+          <div class="team-card__avatar" style="--hue:14">DZ</div>
+          <h3>Daniel Zek</h3>
+          <span class="team-card__role">Fundador · Fades &amp; diseño</span>
+          <p>12 años de experiencia. Especialista en degradados de precisión y diseños a navaja.</p>
+        </article>
+        <article class="team-card">
+          <div class="team-card__avatar" style="--hue:200">MR</div>
+          <h3>Marcos Ruiz</h3>
+          <span class="team-card__role">Barbero senior · Barbas</span>
+          <p>Experto en arreglo y diseño de barba, y afeitados clásicos a navaja.</p>
+        </article>
+        <article class="team-card">
+          <div class="team-card__avatar" style="--hue:280">LS</div>
+          <h3>Laura Soto</h3>
+          <span class="team-card__role">Barbera · Color &amp; estilo</span>
+          <p>Formada en coloración y técnicas de corte a tijera de precisión.</p>
+        </article>
+        <article class="team-card">
+          <div class="team-card__avatar" style="--hue:150">JP</div>
+          <h3>Javier Pardo</h3>
+          <span class="team-card__role">Barbero · Cortes clásicos</span>
+          <p>Especialista en cortes tradicionales y peinados con acabado impecable.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="galeria">
+    <div class="container">
+      <p class="section__eyebrow" data-reveal>Galería</p>
+      <h2 class="section__title" data-reveal>Trabajos recientes</h2>
+
+      <div class="gallery" data-reveal>
+        <div class="photo-block photo-block--g1"><span>Fade + diseño</span></div>
+        <div class="photo-block photo-block--g2"><span>Barba perfilada</span></div>
+        <div class="photo-block photo-block--g3"><span>Corte clásico</span></div>
+        <div class="photo-block photo-block--g4"><span>Afeitado a navaja</span></div>
+        <div class="photo-block photo-block--g5"><span>Interior del local</span></div>
+        <div class="photo-block photo-block--g6"><span>Corte + barba</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="opiniones">
+    <div class="container">
+      <p class="section__eyebrow" data-reveal>Opiniones</p>
+      <h2 class="section__title" data-reveal>Lo que dicen nuestros clientes</h2>
+
+      <div class="testimonials" data-reveal>
+        <figure class="testimonial">
+          <div class="stars">★★★★★</div>
+          <blockquote>“El mejor fade que me han hecho en Madrid. Puntuales, limpios y muy atentos al detalle.”</blockquote>
+          <figcaption>— Álvaro G.</figcaption>
+        </figure>
+        <figure class="testimonial">
+          <div class="stars">★★★★★</div>
+          <blockquote>“El afeitado a navaja es una experiencia en sí misma. Salgo siempre como nuevo.”</blockquote>
+          <figcaption>— Rubén M.</figcaption>
+        </figure>
+        <figure class="testimonial">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Reservar cita es súper rápido y siempre respetan el horario. Recomendadísimo.”</blockquote>
+          <figcaption>— Carlos I.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--booking" id="reservar">
+    <div class="container split split--reverse">
+      <div class="split__content" data-reveal>
+        <p class="section__eyebrow">Reserva</p>
+        <h2 class="section__title">Pide tu cita en menos de un minuto</h2>
+        <p>Rellena el formulario y te confirmaremos la cita por teléfono o email. También puedes llamarnos directamente.</p>
+
+        <ul class="info-list">
+          <li><strong>Horario</strong><span>Lun–Vie 09:00–20:30 · Sáb 10:00–18:00</span></li>
+          <li><strong>Teléfono</strong><span>910 234 567</span></li>
+          <li><strong>Dirección</strong><span>Calle Mayor 24, 28013 Madrid</span></li>
+        </ul>
+      </div>
+
+      <form class="split__media booking-form" id="bookingForm" novalidate data-reveal>
+        <div class="form-row">
+          <label for="name">Nombre</label>
+          <input type="text" id="name" name="name" placeholder="Tu nombre" required>
+        </div>
+        <div class="form-row form-row--split">
+          <div>
+            <label for="phone">Teléfono</label>
+            <input type="tel" id="phone" name="phone" placeholder="600 000 000" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+          </div>
+        </div>
+        <div class="form-row form-row--split">
+          <div>
+            <label for="service">Servicio</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Elige un servicio</option>
+              <option>Corte clásico</option>
+              <option>Fade / Degradado</option>
+              <option>Afeitado a navaja</option>
+              <option>Arreglo de barba</option>
+              <option>Corte + Barba</option>
+              <option>Color y tinte</option>
+            </select>
+          </div>
+          <div>
+            <label for="date">Fecha preferida</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="notes">Notas (opcional)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Barbero preferido, alergias, etc."></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Solicitar cita</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section section--map" id="contacto">
+    <div class="container map-block" data-reveal>
+      <div class="map-block__map" aria-hidden="true">
+        <span>🗺️ Calle Mayor 24, Madrid</span>
+      </div>
+      <div class="map-block__info">
+        <h2>Visítanos</h2>
+        <p>Calle Mayor 24, 28013 Madrid</p>
+        <p>910 234 567 · hola@zekbarber.example</p>
+        <p>Lun–Vie 09:00–20:30 · Sáb 10:00–18:00 · Dom cerrado</p>
+        <div class="social">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+          <a href="#" aria-label="TikTok">TikTok</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="#inicio" class="logo logo--footer">
+      <span class="logo__mark">Z</span>
+      <span class="logo__text">ZEK <em>Barber Co.</em></span>
+    </a>
+    <p>© <span id="year"></span> ZEK Barber Co. Todos los derechos reservados.</p>
+    <p class="footer__fine">Negocio ficticio creado con fines de demostración.</p>
+  </div>
+</footer>
+
+<a href="#reservar" class="fab" aria-label="Reservar cita">💈</a>
+
+<script src="js/script.js"></script>
+</body>
+</html>
