@@ -464,38 +464,17 @@
     if (!v) location.href = url;
   }
 
-  /* ---------- Consultas: viandas y catering ---------- */
-  const lineas = (arr) => arr.filter((x, i, a) => x !== "" || (i > 0 && a[i - 1] !== "")).join("\n");
-  $$("[data-consulta]").forEach((form) => {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const f = form.elements;
-      if (form.dataset.consulta === "viandas") {
-        abrirWhatsApp(D.negocio.whatsapp, lineas([
-          "*Consulta web · Viandas empresariales*", "",
-          `🏢 Empresa: ${f.empresa.value.trim()}`, `👥 Personas: ${f.personas.value}`, `📅 Frecuencia: ${f.dias.value}`,
-          f.zona.value.trim() ? `📍 Zona: ${f.zona.value.trim()}` : "", "", "¿Me pasan opciones y precios?"
-        ]));
-      } else {
-        const s = sucursal(f.sucursal.value);
-        const fecha = f.fecha.value ? new Date(f.fecha.value + "T12:00").toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" }) : "a definir";
-        abrirWhatsApp(s.whatsapp || D.negocio.whatsapp, lineas([
-          "*Consulta web · Catering*", "",
-          `🎉 Evento: ${f.evento.value}`, `📅 Fecha: ${fecha}`, `👥 Invitados: ${f.invitados.value}`, `🏠 Sucursal: ${s.nombre}`,
-          f.detalle.value.trim() ? `📝 ${f.detalle.value.trim()}` : "", "", "¿Me pasan un presupuesto?"
-        ]));
-      }
-    });
-  });
-
   /* ---------- Sucursales y datos fijos ---------- */
-  const mapaURL = (q) => `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed`;
   const comoLlegar = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
   $("#listaSucursales").innerHTML = D.sucursales.map((s) => `
     <article class="sucursal revela">
       <div class="sucursal-mapa">
         <span class="sucursal-pin">Sucursal</span>
-        <iframe title="Mapa de la sucursal ${esc(s.nombre)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="${esc(mapaURL(s.mapa))}"></iframe>
+        <a class="sucursal-img" href="${esc(comoLlegar(s.mapa))}" target="_blank" rel="noopener" aria-label="Ver ${esc(s.nombre)} en Google Maps">
+          <img src="img/mapa-${esc(s.id)}.jpg" alt="Mapa de la zona de la sucursal ${esc(s.nombre)}" loading="lazy" width="1200" height="750">
+          <span class="sucursal-marca" aria-hidden="true"></span>
+        </a>
+        <small class="osm">© OpenStreetMap</small>
       </div>
       <div class="sucursal-info">
         <h3>${esc(s.nombre)}</h3>
