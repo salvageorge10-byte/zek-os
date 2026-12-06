@@ -295,7 +295,6 @@
       const pr = $("#progreso"); pr.classList.remove("corre"); void pr.offsetWidth;
       if (!reducido) pr.classList.add("corre");
       clearTimeout(timer);
-      if (!reducido) timer = setTimeout(() => mostrar(actual + 1), 7000);
     }
     dest.addEventListener("click", (e) => { const b = e.target.closest("[data-resena]"); if (b) mostrar(+b.dataset.resena); });
     mostrar(0);
@@ -309,13 +308,7 @@
         <div><b>${esc(r.nombre)}</b>${r.pedido ? `<small>pidió: ${esc(r.pedido)}</small>` : ""}</div>
         ${r.sucursal ? `<span class="ticket-sucursal">${esc(r.sucursal)}</span>` : ""}</figcaption>
     </figure>`;
-    const fila = (lista, inversa) => {
-      let base = lista.map(ticket).join("");
-      while (base.length && (base.match(/class="ticket"/g) || []).length < 6) base += lista.map(ticket).join("");
-      return `<div class="comandas-fila${inversa ? " inversa" : ""}">${base}<div style="display:contents" aria-hidden="true">${base}</div></div>`;
-    };
-    const mitad = Math.ceil(items.length / 2);
-    $("#comandas").innerHTML = fila(items.slice(0, mitad), false) + fila(items.slice(mitad).concat(items.slice(0, Math.max(0, 3 - (items.length - mitad)))), true);
+    $("#comandas").innerHTML = items.map(ticket).join("");
   }
 
   /* ---------- Carrito ---------- */
@@ -539,9 +532,6 @@
 
   /* ---------- Header: compacto al bajar, menú de celular, scrollspy ---------- */
   const barra = $("#barra");
-  const alScroll = () => barra.classList.toggle("compacta", scrollY > 60);
-  addEventListener("scroll", alScroll, { passive: true });
-  alScroll();
 
   const menuBtn = $("#menuBtn"), menu = $("#menuMovil");
   function abrirMenu() {
