@@ -33,7 +33,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 150px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--pizarra);
@@ -352,6 +352,13 @@ button { cursor: pointer; }
 .pizza p { margin: 8px 0 18px; color: var(--tiza-3); font-size: 15px; line-height: 1.45; flex: 1; }
 .pizza.destacada { grid-column: span 2; flex-direction: row; align-items: center; gap: 26px; background: radial-gradient(circle at 20% 30%, #8e1c2d, var(--vino) 45%, var(--vino-2)); border-color: rgba(233, 180, 60, .5); }
 .pizza.destacada .disco { width: 52%; flex: none; margin: 10px 0; }
+.pizza-foto { position: relative; margin: -8px -6px 18px; border-radius: 16px; overflow: hidden; aspect-ratio: 8 / 7; background: var(--pizarra-3); box-shadow: 0 16px 28px -14px rgba(0, 0, 0, .9); }
+.pizza-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.pizza-foto::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); background: linear-gradient(180deg, transparent 65%, rgba(20, 16, 14, .35)); pointer-events: none; }
+.pizza:hover .pizza-foto img { transform: scale(1.06); }
+.pizza.destacada .pizza-foto { width: 55%; flex: none; margin: 0; aspect-ratio: 1; }
+.promo-deco.foto { width: 300px; height: 300px; border-radius: 50%; overflow: hidden; border: 6px solid rgba(0, 0, 0, .85); box-shadow: 0 20px 40px rgba(0, 0, 0, .4); right: -60px; bottom: -70px; }
+.promo-deco.foto img { width: 100%; height: 100%; object-fit: cover; }
 .pizza.destacada .pizza-cuerpo { flex: 1; display: flex; flex-direction: column; }
 .pizza.destacada h3 { font: 400 58px/1 var(--f-logo); text-transform: none; color: #fff; text-shadow: 3px 3px 0 var(--vino-2); }
 .pizza.destacada p { color: rgba(244, 237, 225, .85); }
@@ -740,6 +747,7 @@ textarea { resize: vertical; min-height: 80px; }
   .insignia-anillo text { font-size: 15px; }
   .pizza.destacada { grid-column: auto; flex-direction: column; }
   .pizza.destacada .disco { width: 84%; margin: 4px auto 18px; }
+  .pizza.destacada .pizza-foto { width: auto; margin: -8px -6px 18px; aspect-ratio: 8 / 7; }
   .pizza.destacada h3 { font-size: 46px; }
 
   .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 76px; text-align: left; }
@@ -763,6 +771,7 @@ textarea { resize: vertical; min-height: 80px; }
   .franja p:last-child { display: none; }
   .pizzas-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .pizza { padding: 14px 12px 12px; border-radius: 18px; }
+  .pizza-foto { margin: -6px -4px 12px; border-radius: 12px; }
   .pizza h3 { font-size: 19px; }
   .pizza p { font-size: 13px; margin: 6px 0 12px; }
   .pizza-sello { font-size: 15px; top: 8px; left: 8px; }

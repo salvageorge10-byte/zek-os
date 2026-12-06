@@ -110,8 +110,8 @@
     return r.charAt(0).toUpperCase() + r.slice(1);
   };
   const disco = (p) => p.foto
-    ? `<img src="${esc(p.foto)}" alt="Pizza ${esc(p.nombre)}" loading="lazy" width="400" height="400">`
-    : dibujar(p);
+    ? `<div class="pizza-foto"><img src="${esc(p.foto)}" alt="Pizza ${esc(p.nombre)}" loading="lazy" width="640" height="560"></div>`
+    : `<div class="disco">${dibujar(p)}</div>`;
 
   function renderPizzas() {
     const lista = filtro === "todas" ? PIZZAS : PIZZAS.filter((p) => (p.etiquetas || []).includes(filtro));
@@ -119,7 +119,7 @@
       const casa = p.id === "pz-maestro";
       return `<li class="pizza${casa ? " destacada" : ""}" style="--i:${i}">
         ${casa ? `<span class="pizza-sello">La de la casa</span>` : (p.etiquetas || []).includes("casa") ? `<span class="pizza-sello">De la casa</span>` : ""}
-        <div class="disco">${disco(p)}</div>
+        ${disco(p)}
         <div class="pizza-cuerpo">
           <h3>${esc(p.nombre)}</h3>
           <p>${esc(sinBase(p.ingredientes))}</p>
@@ -178,8 +178,8 @@
   /* ---------- Promos ---------- */
   const DECO = {
     rojo: () => `<div class="promo-deco emp" aria-hidden="true"><svg viewBox="0 0 200 120"><use href="#empanada"/></svg></div>`,
-    mostaza: () => `<div class="promo-deco">${dibujar(PIZZAS.find((p) => /mozzarella$/i.test(p.nombre)) || PIZZAS[0], { decorativa: true })}</div>`,
-    tiza: () => `<div class="promo-deco">${dibujar(PIZZAS.find((p) => p.id === "pz-especial") || PIZZAS[1] || PIZZAS[0], { decorativa: true })}</div>`,
+    mostaza: () => D.fotos && D.fotos.promoMozzarella ? `<div class="promo-deco foto" aria-hidden="true"><img src="${esc(D.fotos.promoMozzarella)}" alt=""></div>` : `<div class="promo-deco">${dibujar(PIZZAS[0], { decorativa: true })}</div>`,
+    tiza: () => D.fotos && D.fotos.promoCombo ? `<div class="promo-deco foto" aria-hidden="true"><img src="${esc(D.fotos.promoCombo)}" alt=""></div>` : `<div class="promo-deco">${dibujar(PIZZAS[1] || PIZZAS[0], { decorativa: true })}</div>`,
     vino: () => `<div class="promo-deco porcion" aria-hidden="true"><svg viewBox="0 0 120 110"><use href="#porcion"/></svg></div>`,
     madera: () => `<div class="promo-deco doodles" aria-hidden="true"><svg viewBox="0 0 60 60"><use href="#hoja"/></svg></div>`
   };

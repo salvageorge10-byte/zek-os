@@ -38,9 +38,11 @@ promos, reseñas, sucursales, número de WhatsApp y fotos.
   reseñas reales en `js/menu.js` y se pone `ejemplo: false`.
 - **Horarios** de cada sucursal (campo `horario`, hoy vacío) y si cada local
   tiene su propio WhatsApp.
-- **Fotos.** El inicio, viandas y catering usan fotos de Unsplash. Conviene
-  reemplazarlas por fotos propias en `img/`. Para las pizzas, si se agrega
-  `foto: "img/....jpg"` (redonda, vista desde arriba) se usa en lugar del dibujo.
+- **Fotos.** Son fotos reales de pizzas de Unsplash (licencia libre, uso
+  comercial permitido), elegidas por parecido con cada gusto. No son de
+  Maestros: lo ideal es reemplazarlas por fotos propias con el mismo nombre de
+  archivo en `img/` e `img/pizzas/`. Las empanadas siguen ilustradas porque no
+  había fotos de empanadas.
 - **Logo.** Está redibujado en SVG a partir del folleto y del Instagram. Si
   tienen el archivo original del logo, conviene usar ese.
 
