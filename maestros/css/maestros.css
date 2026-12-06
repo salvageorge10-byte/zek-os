@@ -409,6 +409,8 @@ button { cursor: pointer; }
 .empanadas { }
 .empanadas-cabecera { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; margin-bottom: 40px; }
 .empanada-arte { position: relative; color: var(--tiza); display: flex; flex-direction: column; align-items: center; }
+.emp-foto { margin: 0 0 18px; width: 100%; max-width: 520px; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.45); border: 1px solid rgba(244,237,225,.12); }
+.emp-foto img { display: block; width: 100%; height: auto; aspect-ratio: 1000/590; object-fit: cover; }
 .emp-dibujo { width: min(100%, 380px); height: 230px; color: var(--mostaza); filter: drop-shadow(0 0 1px rgba(233, 180, 60, .4)); }
 .precios-emp { display: flex; gap: 14px; margin-top: 8px; }
 .precios-emp div { display: flex; flex-direction: column; align-items: center; padding: 14px 24px; border: 1.5px solid var(--linea); border-radius: 16px; }

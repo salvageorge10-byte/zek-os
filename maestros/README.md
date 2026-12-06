@@ -41,8 +41,8 @@ promos, reseñas, sucursales, número de WhatsApp y fotos.
 - **Fotos.** Son fotos reales de pizzas de Unsplash (licencia libre, uso
   comercial permitido), elegidas por parecido con cada gusto. No son de
   Maestros: lo ideal es reemplazarlas por fotos propias con el mismo nombre de
-  archivo en `img/` e `img/pizzas/`. Las empanadas siguen ilustradas porque no
-  había fotos de empanadas.
+  archivo en `img/` e `img/pizzas/`. La foto de empanadas es de Horacio Cambeiro
+  (CC BY-SA 3.0, Wikimedia Commons): exige mantener el crédito en el pie.
 - **Logo.** Está redibujado en SVG a partir del folleto y del Instagram. Si
   tienen el archivo original del logo, conviene usar ese.
 
