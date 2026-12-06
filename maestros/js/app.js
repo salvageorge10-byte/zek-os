@@ -465,16 +465,21 @@
   }
 
   /* ---------- Sucursales y datos fijos ---------- */
+  // Mapa de Google embebido; dentro de una vista previa (iframe) que no deja
+  // cargar Google Maps se muestra la imagen fija de la zona.
+  const enMarco = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+  const mapaURL = (q) => `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=16&output=embed`;
   const comoLlegar = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
   $("#listaSucursales").innerHTML = D.sucursales.map((s) => `
     <article class="sucursal revela">
       <div class="sucursal-mapa">
         <span class="sucursal-pin">Sucursal</span>
+        ${enMarco ? "" : `<iframe title="Mapa de la sucursal ${esc(s.nombre)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${esc(mapaURL(s.mapa))}"></iframe>`}
         <a class="sucursal-img" href="${esc(comoLlegar(s.mapa))}" target="_blank" rel="noopener" aria-label="Ver ${esc(s.nombre)} en Google Maps">
           <img src="img/mapa-${esc(s.id)}.jpg" alt="Mapa de la zona de la sucursal ${esc(s.nombre)}" loading="lazy" width="1200" height="750">
           <span class="sucursal-marca" aria-hidden="true"></span>
         </a>
-        <small class="osm">© OpenStreetMap</small>
+        ${enMarco ? `<small class="osm">© OpenStreetMap</small>` : ""}
       </div>
       <div class="sucursal-info">
         <h3>${esc(s.nombre)}</h3>

@@ -820,3 +820,8 @@ textarea { resize: vertical; min-height: 80px; }
 .sucursal-marca { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -34px 0 0 -17px; background: var(--rojo); border: 3px solid var(--tiza); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 6px 14px rgba(0,0,0,.5); }
 .sucursal-marca::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--tiza); }
 .sucursal-mapa .osm { position: absolute; right: 8px; bottom: 6px; z-index: 2; font-size: 11px; color: #333; background: rgba(255,255,255,.75); padding: 1px 6px; border-radius: 4px; }
+
+/* La página no se corre de costado */
+html, body { overflow-x: clip; max-width: 100%; }
+body { overscroll-behavior-x: none; }
+.sucursal-mapa iframe { z-index: 1; filter: none; }
