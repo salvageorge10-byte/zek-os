@@ -503,24 +503,19 @@
   $$("[data-envio]").forEach((el) => (el.textContent = D.negocio.envio));
   $$("[data-precio-docena]").forEach((el) => (el.textContent = plata(EMP.precioDocena)));
   $$("[data-precio-unidad]").forEach((el) => (el.textContent = plata(EMP.precioUnidad)));
-  $('[data-cuenta="pizzas"]').textContent = PIZZAS.length;
-  $('[data-cuenta="empanadas"]').textContent = SABORES.length;
   $("#anio").textContent = new Date().getFullYear();
 
   const nombres = [...PIZZAS.map((p) => p.nombre), ...SABORES.map((p) => "Empanada de " + p.nombre.toLowerCase()), ...OTROS.map((p) => p.nombre), "Viandas", "Catering"];
   const cinta = nombres.map((n) => `<span>${esc(n)}</span>`).join("");
   $("#cintaPista").innerHTML = cinta + cinta;
 
-  /* Hero: debajo de la foto va la pizza ilustrada, por si la foto no carga */
-  const plato = $(".plato");
-  const pizzaHero = INDICE.get("pz-maestro") || PIZZAS[0];
-  if (plato && pizzaHero) plato.insertAdjacentHTML("afterbegin", `<div class="plato-dibujo">${dibujar(pizzaHero, { decorativa: true })}</div>`);
-
   $$("img[data-foto]").forEach((img) => {
     const src = (D.fotos || {})[img.dataset.foto];
     img.addEventListener("load", () => img.classList.add("cargada"));
     img.addEventListener("error", () => { img.style.visibility = "hidden"; });
-    if (src) img.src = src; else img.style.visibility = "hidden";
+    if (!src) img.style.visibility = "hidden";
+    else if (img.getAttribute("src") !== src) img.src = src;
+    if (img.complete && img.naturalWidth) img.classList.add("cargada");
   });
 
   /* ---------- Header: compacto al bajar, menú de celular, scrollspy ---------- */
