@@ -59,20 +59,20 @@ window.MAESTROS = {
     precioUnidad: 1900,
     precioDocena: 20400,
     sabores: [
-      { id: "emp-carne-suave", nombre: "Carne suave", descripcion: "Carne picada, cebolla y huevo. La de siempre.", disponible: true },
-      { id: "emp-cuchillo", nombre: "Carne cortada a cuchillo", descripcion: "Carne en cubos, jugosa y bien condimentada.", disponible: true },
-      { id: "emp-bondiola", nombre: "Bondiola", descripcion: "Bondiola desmenuzada, tierna y sabrosa.", disponible: true },
-      { id: "emp-pollo", nombre: "Pollo", descripcion: "Pollo, cebolla y morrón.", disponible: true },
-      { id: "emp-jyq", nombre: "Jamón y queso", descripcion: "Jamón cocido y mozzarella.", disponible: true },
-      { id: "emp-roquefort", nombre: "Roquefort", descripcion: "Roquefort y mozzarella.", disponible: true },
-      { id: "emp-calabaza", nombre: "Calabaza, roquefort y nuez", descripcion: "Dulce, salada y crocante.", disponible: true }
+      { id: "emp-carne-suave", foto: "img/empanadas/emp-carne-suave.jpg", nombre: "Carne suave", descripcion: "Carne picada, cebolla y huevo. La de siempre.", disponible: true },
+      { id: "emp-cuchillo", foto: "img/empanadas/emp-cuchillo.jpg", nombre: "Carne cortada a cuchillo", descripcion: "Carne en cubos, jugosa y bien condimentada.", disponible: true },
+      { id: "emp-bondiola", foto: "img/empanadas/emp-bondiola.jpg", nombre: "Bondiola", descripcion: "Bondiola desmenuzada, tierna y sabrosa.", disponible: true },
+      { id: "emp-pollo", foto: "img/empanadas/emp-pollo.jpg", nombre: "Pollo", descripcion: "Pollo, cebolla y morrón.", disponible: true },
+      { id: "emp-jyq", foto: "img/empanadas/emp-jyq.jpg", nombre: "Jamón y queso", descripcion: "Jamón cocido y mozzarella.", disponible: true },
+      { id: "emp-roquefort", foto: "img/empanadas/emp-roquefort.jpg", nombre: "Roquefort", descripcion: "Roquefort y mozzarella.", disponible: true },
+      { id: "emp-calabaza", foto: "img/empanadas/emp-calabaza.jpg", nombre: "Calabaza, roquefort y nuez", descripcion: "Dulce, salada y crocante.", disponible: true }
     ]
   },
 
   /* Fatay y fatacho: precio por unidad. */
   otros: [
-    { id: "fatay", nombre: "Fatay", descripcion: "Masa abierta con carne especiada al estilo árabe.", precio: 1400, disponible: true },
-    { id: "fatacho", nombre: "Fatacho", descripcion: "El fatay en versión grande, para compartir.", precio: 6500, disponible: true }
+    { id: "fatay", foto: "img/empanadas/fatay.jpg", nombre: "Fatay", descripcion: "Masa abierta con carne especiada al estilo árabe.", precio: 1400, disponible: true },
+    { id: "fatacho", foto: "img/empanadas/fatacho.jpg", nombre: "Fatacho", descripcion: "El fatay en versión grande, para compartir.", precio: 6500, disponible: true }
   ],
 
   /* Promos del carrusel.

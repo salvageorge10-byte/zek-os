@@ -190,12 +190,9 @@
       <h2 class="titulo-seccion">Empanadas</h2>
       <p class="lead">Armá tu docena surtida: mezclá los sabores que quieras y cada 12 se cobran a precio de docena.</p>
     </div>
-    <div class="empanada-arte revela" aria-hidden="true">
-      <figure class="emp-foto"><img src="img/empanadas.jpg" alt="Bandeja de empanadas recién horneadas" width="1000" height="590" loading="lazy"></figure>
-      <div class="precios-emp">
-        <div><span>Unidad</span><strong data-precio-unidad></strong></div>
-        <div class="destaca"><span>Docena</span><strong data-precio-docena></strong></div>
-      </div>
+    <div class="precios-emp">
+      <div><span>Unidad</span><strong data-precio-unidad></strong></div>
+      <div class="destaca"><span>Docena</span><strong data-precio-docena></strong></div>
     </div>
   </div>
 
@@ -204,15 +201,13 @@
     <div class="medidor-puntos" id="medidorPuntos"></div>
   </div>
 
-  <ul class="sabores" id="listaEmpanadas"></ul>
+  <ul class="pizzas-grid" id="listaEmpanadas"></ul>
 
-  <div class="fatay revela">
-    <div class="fatay-titulo">
-      <h3>Fatay <span>&amp;</span> Fatacho</h3>
-      <p class="caveat">De la casa, también al horno</p>
-    </div>
-    <ul class="fatay-lista" id="listaOtros"></ul>
+  <div class="fatay-cabecera">
+    <h3>Fatay <span>&amp;</span> Fatacho</h3>
+    <p class="caveat">De la casa, también al horno</p>
   </div>
+  <ul class="pizzas-grid" id="listaOtros"></ul>
 </section>
 
 <!-- =================== PROMOS =================== -->
@@ -323,7 +318,6 @@
     </div>
     <div class="nota-general revela" id="notaGeneral"></div>
   </div>
-  <p class="aviso-muestra" id="avisoMuestra" hidden>Reseñas de muestra: reemplazalas por reseñas reales en <code>js/menu.js</code> antes de publicar.</p>
   <div class="resena-destacada revela" id="resenaDestacada"></div>
   <div class="comandas" id="comandas" aria-label="Más reseñas"></div>
 </section>
@@ -359,7 +353,7 @@
       <div id="pieSucursales"></div>
     </div>
   </div>
-  <p class="pie-legal">© <span id="anio"></span> Maestros · La Plata, Buenos Aires. Precios sujetos a cambios; se confirman al tomar el pedido.<br><small>Foto de empanadas: Horacio Cambeiro, CC BY-SA 3.0, Wikimedia Commons.</small></p>
+  <p class="pie-legal">© <span id="anio"></span> Maestros · La Plata, Buenos Aires. Precios sujetos a cambios; se confirman al tomar el pedido.<br><small>Fotos de empanadas: Horacio Cambeiro, CC BY-SA 3.0, Wikimedia Commons.</small></p>
 </footer>
 
 <!-- Barra fija de pedido (celular) -->
@@ -415,7 +409,6 @@
   </footer>
 </aside>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/menu.js"></script>
 <script src="js/pizzas-svg.js"></script>

@@ -69,10 +69,6 @@
     actualizar();
     if (delta > 0) {
       $$(".btn-carrito").forEach((btn) => { btn.classList.remove("salta"); void btn.offsetWidth; btn.classList.add("salta"); });
-      if (!silencioso) {
-        const p = INDICE.get(id);
-        aviso(`${p.tipo === "empanada" ? "Empanada de " + p.nombre.toLowerCase() : p.nombre} · al pedido`);
-      }
     }
   }
 
@@ -87,13 +83,16 @@
     </div>`;
   }
   /* Pizzas: el precio es el botón; cuando ya está en el pedido, pasa a stepper */
+  const PRECIO_DE = (p) => p.tipo === "empanada" ? EMP.precioUnidad : p.precio;
+  const ROTULO = (p) => p.tipo === "pizza" ? "Grande · 8 porciones" : "Por unidad";
+  const NOMBRE = (p) => (p.tipo === "pizza" ? "pizza " : p.tipo === "empanada" ? "empanada de " : "") + p.nombre;
   function controlPrecio(id) {
-    const p = INDICE.get(id), n = cantidad(id);
-    if (!n) return `<button type="button" class="precio-btn" data-mas="${esc(id)}" aria-label="Agregar pizza ${esc(p.nombre)}, ${plata(p.precio)}">
-      <span class="precio-txt"><span>Grande · 8 porciones</span><b>${plata(p.precio)}</b></span><i aria-hidden="true">+</i></button>`;
-    return `<div class="stepper ancho" role="group" aria-label="Cantidad de pizza ${esc(p.nombre)}">
+    const p = INDICE.get(id), n = cantidad(id), precio = PRECIO_DE(p);
+    if (!n) return `<button type="button" class="precio-btn" data-mas="${esc(id)}" aria-label="Agregar ${esc(NOMBRE(p))}, ${plata(precio)}">
+      <span class="precio-txt"><span>${esc(ROTULO(p))}</span><b>${plata(precio)}</b></span><i aria-hidden="true">+</i></button>`;
+    return `<div class="stepper ancho" role="group" aria-label="Cantidad de ${esc(NOMBRE(p))}">
       <button type="button" data-menos="${esc(id)}" aria-label="Quitar una">−</button>
-      <output>${n}</output><small>${plata(p.precio * n)}</small>
+      <output>${n}</output><small>${plata(precio * n)}</small>
       <button type="button" data-mas="${esc(id)}" aria-label="Agregar una">+</button>
     </div>`;
   }
@@ -138,21 +137,19 @@
   });
 
   /* ---------- Empanadas y fatay ---------- */
+  const fotoItem = (p, alt) => p.foto
+    ? `<div class="pizza-foto"><img src="${esc(p.foto)}" alt="${esc(alt)}" loading="lazy" width="640" height="560"></div>` : "";
+  const tarjeta = (p, alt, texto) => `<li class="pizza">
+        ${fotoItem(p, alt)}
+        <div class="pizza-cuerpo">
+          <h3>${esc(p.nombre)}</h3>
+          <p>${esc(texto)}</p>
+          <div data-control="${esc(p.id)}" data-estilo="precio">${controlPrecio(p.id)}</div>
+        </div>
+      </li>`;
   function renderEmpanadas() {
-    $("#listaEmpanadas").innerHTML = SABORES.map((p, i) => `
-      <li class="sabor revela${cantidad(p.id) ? " en-pedido" : ""}" data-sabor="${esc(p.id)}">
-        <span class="sabor-num">${String(i + 1).padStart(2, "0")}</span>
-        <h3>${esc(p.nombre)}</h3>
-        <p>${esc(p.descripcion)}</p>
-        <div class="item-control" data-control="${esc(p.id)}"></div>
-      </li>`).join("");
-    $("#listaOtros").innerHTML = OTROS.map((p) => `
-      <li>
-        <h4>${esc(p.nombre)}</h4>
-        <span class="item-precio">${plata(p.precio)}</span>
-        <p>${esc(p.descripcion)}</p>
-        <div class="item-control" data-control="${esc(p.id)}"></div>
-      </li>`).join("");
+    $("#listaEmpanadas").innerHTML = SABORES.map((p) => tarjeta(p, "Empanada de " + p.nombre, p.descripcion)).join("");
+    $("#listaOtros").innerHTML = OTROS.map((p) => tarjeta(p, p.nombre, p.descripcion)).join("");
   }
 
   function renderMedidor() {
@@ -233,6 +230,20 @@
       });
     }, { passive: true });
 
+    // pasa solo, rápido; se frena mientras el mouse o el dedo están encima
+    let pausa = false, visible = false;
+    const avanzar = () => {
+      if (pausa || !visible || document.hidden) return;
+      const fin = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 8;
+      pista.scrollTo({ left: fin ? 0 : pista.scrollLeft + paso() });
+    };
+    setInterval(avanzar, 2600);
+    pista.addEventListener("mouseenter", () => { pausa = true; });
+    pista.addEventListener("mouseleave", () => { pausa = false; });
+    pista.addEventListener("touchstart", () => { pausa = true; }, { passive: true });
+    pista.addEventListener("touchend", () => { setTimeout(() => { pausa = false; }, 3000); }, { passive: true });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(pista);
+
     // arrastrar con el mouse
     let x0 = 0, s0 = 0, movio = false, apretado = false;
     pista.addEventListener("pointerdown", (e) => {
@@ -263,7 +274,6 @@
   function renderResenas() {
     const R = D.resenas;
     if (!R || !R.items || !R.items.length) { $("#resenas").remove(); return; }
-    $("#avisoMuestra").hidden = !R.ejemplo;
     const items = R.items;
     const nota = R.nota || items.reduce((s, r) => s + (r.estrellas || 5), 0) / items.length;
     const notaTxt = nota.toLocaleString("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -446,7 +456,6 @@
     l.push(`💳 Pago: ${f.pago.value}`);
     if (f.notas.value.trim()) l.push(`📝 ${f.notas.value.trim()}`);
     abrirWhatsApp(s.whatsapp || D.negocio.whatsapp, l.join("\n"));
-    aviso("Abrimos WhatsApp con tu pedido");
   });
 
   function abrirWhatsApp(numero, texto) {
@@ -583,16 +592,6 @@
       if (el.classList.contains("sabor")) el.style.transitionDelay = (i % 4) * 70 + "ms";
       io.observe(el);
     });
-  }
-
-  /* ---------- Aviso breve ---------- */
-  let tAviso;
-  function aviso(t) {
-    const el = $("#toast");
-    el.textContent = t;
-    el.classList.add("visible");
-    clearTimeout(tAviso);
-    tAviso = setTimeout(() => el.classList.remove("visible"), 1800);
   }
 
   $("#descartarBorrador").addEventListener("click", () => { localStorage.removeItem(CLAVE_BORRADOR); location.reload(); });

@@ -798,3 +798,16 @@ textarea { resize: vertical; min-height: 80px; }
   .entra { opacity: 1; transform: none; }
   .etiqueta-precio.entra { transform: rotate(5deg); }
 }
+
+/* Empanadas como tarjetas, igual que las pizzas */
+.empanadas-cabecera { grid-template-columns: 1fr auto; align-items: end; }
+.empanadas-cabecera .precios-emp { margin: 0 0 6px; }
+#listaEmpanadas .pizza-foto, #listaOtros .pizza-foto { aspect-ratio: 4 / 3; }
+.fatay-cabecera { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin: 64px 0 24px; }
+.fatay-cabecera h3 { margin: 0; font: 800 46px/.95 var(--f-display); text-transform: uppercase; }
+.fatay-cabecera h3 span { color: var(--mostaza); font-family: var(--f-mano); }
+.fatay-cabecera p { margin: 0; color: var(--mostaza); font-size: 22px; }
+@media (max-width: 760px) {
+  .empanadas-cabecera { grid-template-columns: 1fr; align-items: start; }
+  .fatay-cabecera h3 { font-size: 36px; }
+}
