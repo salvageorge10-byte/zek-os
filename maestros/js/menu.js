@@ -30,7 +30,10 @@ window.MAESTROS = {
       localidad: "Tolosa, La Plata",
       mapa: "Calle 531 y 120, Tolosa, La Plata, Buenos Aires, Argentina",
       whatsapp: "5492213181214",
-      horario: "" // ej: "Mar a Dom · 19:30 a 23:30". Vacío = no se muestra.
+      /* Horarios por día: ["apertura", "cierre"] o null si está cerrado.
+         Si la sucursal no tiene horarios cargados, poner horarios: null.
+         ⚠ Tomados de guías online (Broccolino, PedidosYa): confirmar con Maestros. */
+      horarios: { lun: null, mar: ["19:00", "23:00"], mie: ["19:00", "23:00"], jue: ["19:00", "23:00"], vie: ["19:00", "23:00"], sab: ["19:00", "23:00"], dom: ["19:00", "23:00"] }
     },
     {
       id: "gonnet",
@@ -39,7 +42,7 @@ window.MAESTROS = {
       localidad: "Manuel B. Gonnet, La Plata",
       mapa: "Calle 25 506, Manuel B. Gonnet, La Plata, Buenos Aires, Argentina",
       whatsapp: "5492213181214",
-      horario: ""
+      horarios: null // ⚠ Sin datos: cargar cuando Maestros confirme el horario de Gonnet.
     }
   ],
 

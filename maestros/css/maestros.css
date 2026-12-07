@@ -877,3 +877,16 @@ body { overscroll-behavior-x: none; }
 @media (max-width: 760px) { .servicios-grid { grid-template-columns: 1fr; } }
 .servicio-foto { position: relative; overflow: hidden; flex: none; }
 .servicio-foto img { position: absolute; inset: 0; }
+
+/* Horarios de sucursales */
+.horarios { margin: 18px 0 4px; padding: 14px 16px; border-radius: 14px; background: rgba(244, 237, 225, .05); border: 1px solid var(--linea); max-width: 380px; }
+.hor-estado { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font: 600 15px/1.2 var(--f-display); letter-spacing: .04em; color: #ff8a80; }
+.hor-estado i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; flex: none; }
+.hor-estado.abierto { color: #6ee08f; }
+.horarios ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.horarios li { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; color: var(--tiza-2); }
+.horarios li b { color: var(--tiza); font-weight: 600; white-space: nowrap; }
+.horarios li.cerrado, .horarios li.cerrado b { color: var(--tiza-3); font-weight: 400; }
+.horarios.sin-datos p { margin: 4px 0 0; font-size: 16px; color: var(--tiza-2); }
+.hor-titulo { font: 600 13px/1 var(--f-display); letter-spacing: .14em; text-transform: uppercase; color: var(--mostaza); }
+.pie-hor { color: var(--tiza-3); font-size: 14px; }

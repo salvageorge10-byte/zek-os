@@ -487,6 +487,46 @@
     if (!v) location.href = url;
   }
 
+  /* ---------- Horarios ---------- */
+  const DIAS = ["dom", "lun", "mar", "mie", "jue", "vie", "sab"];
+  const NOMBRE_DIA = { lun: "Lunes", mar: "Martes", mie: "Miércoles", jue: "Jueves", vie: "Viernes", sab: "Sábado", dom: "Domingo" };
+  const SEMANA = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"];
+  const hora = (t) => { const [h, m] = t.split(":"); return m === "00" ? `${+h}` : `${+h}:${m}`; };
+  const minutos = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+  const rango = (r) => (r ? `${hora(r[0])} a ${hora(r[1])} h` : "Cerrado");
+  // Agrupa días seguidos con el mismo horario: "Martes a domingo · 19 a 23 h"
+  function gruposHorario(H) {
+    const g = [];
+    SEMANA.forEach((d) => {
+      const txt = rango(H[d]), ult = g[g.length - 1];
+      if (ult && ult.txt === txt) ult.hasta = d; else g.push({ desde: d, hasta: d, txt, cerrado: !H[d] });
+    });
+    return g.map((x) => ({ ...x, dias: x.desde === x.hasta ? NOMBRE_DIA[x.desde] : `${NOMBRE_DIA[x.desde]} a ${NOMBRE_DIA[x.hasta].toLowerCase()}` }));
+  }
+  // Abierto / cerrado según la hora de Argentina
+  function estadoHorario(H) {
+    const partes = new Intl.DateTimeFormat("en-US", { timeZone: "America/Argentina/Buenos_Aires", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+    const val = (t) => partes.find((p) => p.type === t).value;
+    const dia = { Sun: "dom", Mon: "lun", Tue: "mar", Wed: "mie", Thu: "jue", Fri: "vie", Sat: "sab" }[val("weekday")];
+    const ahora = +val("hour") * 60 + +val("minute");
+    const hoy = H[dia];
+    if (hoy && ahora >= minutos(hoy[0]) && ahora < minutos(hoy[1])) return { abierto: true, txt: `Abierto ahora · cierra a las ${hora(hoy[1])} h` };
+    if (hoy && ahora < minutos(hoy[0])) return { abierto: false, txt: `Cerrado · hoy abre a las ${hora(hoy[0])} h` };
+    for (let i = 1; i <= 7; i++) {
+      const d = DIAS[(DIAS.indexOf(dia) + i) % 7];
+      if (H[d]) return { abierto: false, txt: `Cerrado · abre ${i === 1 ? "mañana" : "el " + NOMBRE_DIA[d].toLowerCase()} a las ${hora(H[d][0])} h` };
+    }
+    return { abierto: false, txt: "Cerrado" };
+  }
+  function bloqueHorario(s) {
+    if (!s.horarios) return `<div class="horarios sin-datos"><span class="hor-titulo">Horarios</span><p>Consultalos por WhatsApp.</p></div>`;
+    const e = estadoHorario(s.horarios);
+    return `<div class="horarios">
+      <p class="hor-estado${e.abierto ? " abierto" : ""}"><i aria-hidden="true"></i>${esc(e.txt)}</p>
+      <ul>${gruposHorario(s.horarios).sort((a, b) => a.cerrado - b.cerrado).map((g) => `<li${g.cerrado ? ' class="cerrado"' : ""}><span>${esc(g.dias)}</span><b>${esc(g.txt)}</b></li>`).join("")}</ul>
+    </div>`;
+  }
+
   /* ---------- Sucursales y datos fijos ---------- */
   // Mapa de Google embebido; dentro de una vista previa (iframe) que no deja
   // cargar Google Maps se muestra la imagen fija de la zona.
@@ -508,7 +548,7 @@
         <h3>${esc(s.nombre)}</h3>
         <p class="dir">${esc(s.direccion)}</p>
         <p class="loc">${esc(s.localidad)}</p>
-        ${s.horario ? `<p class="hor">${esc(s.horario)}</p>` : ""}
+        ${bloqueHorario(s)}
         <div class="sucursal-acciones">
           <a class="btn btn-rojo btn-chico" href="https://wa.me/${soloDigitos(s.whatsapp || D.negocio.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>
           <a class="btn btn-linea btn-chico" href="${esc(comoLlegar(s.mapa))}" target="_blank" rel="noopener">Cómo llegar</a>
@@ -516,7 +556,7 @@
       </div>
     </article>`).join("");
 
-  $("#pieSucursales").innerHTML = D.sucursales.map((s) => `<p><strong>${esc(s.nombre)}</strong><br>${esc(s.direccion)}</p>`).join("");
+  $("#pieSucursales").innerHTML = D.sucursales.map((s) => `<p><strong>${esc(s.nombre)}</strong><br>${esc(s.direccion)}${s.horarios ? `<br><span class="pie-hor">${gruposHorario(s.horarios).filter((g) => !g.cerrado).map((g) => `${esc(g.dias)} · ${esc(g.txt)}`).join("<br>")}</span>` : ""}</p>`).join("");
   $$("[data-wa-link]").forEach((a) => { a.href = `https://wa.me/${soloDigitos(D.negocio.whatsapp)}`; a.target = "_blank"; a.rel = "noopener"; });
   $$("[data-wa-texto]").forEach((a) => { a.href = `https://wa.me/${soloDigitos(D.negocio.whatsapp)}?text=${encodeURIComponent(a.dataset.waTexto)}`; a.target = "_blank"; a.rel = "noopener"; });
   $$("[data-wa-visible]").forEach((el) => (el.textContent = D.negocio.whatsappVisible));

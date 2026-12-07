@@ -91,7 +91,7 @@
     { ruta: "otros", titulo: "Fatay y fatacho", campos: [["nombre", "Nombre", "texto"], ["descripcion", "Descripción", "largo"], ["precio", "Precio", "numero"], ["disponible", "Visible", "check"]],
       nuevo: () => ({ id: "otro-" + Date.now(), nombre: "Nuevo", descripcion: "", precio: 0, disponible: true }) },
     { ruta: "promos", titulo: "Promos", campos: [["titulo", "Título", "texto"], ["detalle", "Detalle", "largo"], ["precio", "Precio (vacío = docena)", "numero"], ["disponible", "Visible", "check"]] },
-    { ruta: "sucursales", titulo: "Sucursales", campos: [["nombre", "Nombre", "texto"], ["direccion", "Dirección", "texto"], ["horario", "Horario", "texto"], ["whatsapp", "WhatsApp", "texto"]] }
+    { ruta: "sucursales", titulo: "Sucursales", campos: [["nombre", "Nombre", "texto"], ["direccion", "Dirección", "texto"], ["whatsapp", "WhatsApp", "texto"]] }
   ];
 
   function input(ruta, tipo, etiqueta) {
