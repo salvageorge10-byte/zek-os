@@ -539,7 +539,7 @@
         <span class="sucursal-pin">Sucursal</span>
         ${enMarco ? "" : `<iframe title="Mapa de la sucursal ${esc(s.nombre)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${esc(mapaURL(s.mapa))}"></iframe>`}
         <a class="sucursal-img" href="${esc(comoLlegar(s.mapa))}" target="_blank" rel="noopener" aria-label="Ver ${esc(s.nombre)} en Google Maps">
-          <img src="img/mapa-${esc(s.id)}.jpg" alt="Mapa de la zona de la sucursal ${esc(s.nombre)}" loading="lazy" width="1200" height="750">
+          <img src="img/mapa-${esc(s.id)}.webp" alt="Mapa de la zona de la sucursal ${esc(s.nombre)}" loading="lazy" width="1200" height="750">
           <span class="sucursal-marca" aria-hidden="true"></span>
         </a>
         ${enMarco ? `<small class="osm">© OpenStreetMap</small>` : ""}

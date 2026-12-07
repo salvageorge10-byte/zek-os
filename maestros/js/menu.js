@@ -50,11 +50,11 @@ window.MAESTROS = {
      Para usar fotos propias de Maestros, reemplazar el archivo con el mismo
      nombre o cambiar la ruta acá. */
   fotos: {
-    hero: "img/hero.jpg",
-    viandas: "img/viandas.jpg",
-    catering: "img/catering.jpg",
-    promoMozzarella: "img/promo-mozzarella.jpg",
-    promoCombo: "img/promo-combo.jpg"
+    hero: "img/hero.webp",
+    viandas: "img/viandas.webp",
+    catering: "img/catering.webp",
+    promoMozzarella: "img/promo-mozzarella.webp",
+    promoCombo: "img/promo-combo.webp"
   },
 
   /* Empanadas: se cobran por unidad y, cada 12 (surtidas), a precio de docena. */
@@ -62,20 +62,20 @@ window.MAESTROS = {
     precioUnidad: 1900,
     precioDocena: 20400,
     sabores: [
-      { id: "emp-carne-suave", foto: "img/empanadas/emp-carne-suave.jpg", nombre: "Carne suave", descripcion: "Carne picada, cebolla y huevo. La de siempre.", disponible: true },
-      { id: "emp-cuchillo", foto: "img/empanadas/emp-cuchillo.jpg", nombre: "Carne cortada a cuchillo", descripcion: "Carne en cubos, jugosa y bien condimentada.", disponible: true },
-      { id: "emp-bondiola", foto: "img/empanadas/emp-bondiola.jpg", nombre: "Bondiola", descripcion: "Bondiola desmenuzada, tierna y sabrosa.", disponible: true },
-      { id: "emp-pollo", foto: "img/empanadas/emp-pollo.jpg", nombre: "Pollo", descripcion: "Pollo, cebolla y morrón.", disponible: true },
-      { id: "emp-jyq", foto: "img/empanadas/emp-jyq.jpg", nombre: "Jamón y queso", descripcion: "Jamón cocido y mozzarella.", disponible: true },
-      { id: "emp-roquefort", foto: "img/empanadas/emp-roquefort.jpg", nombre: "Roquefort", descripcion: "Roquefort y mozzarella.", disponible: true },
-      { id: "emp-calabaza", foto: "img/empanadas/emp-calabaza.jpg", nombre: "Calabaza, roquefort y nuez", descripcion: "Dulce, salada y crocante.", disponible: true }
+      { id: "emp-carne-suave", foto: "img/empanadas/emp-carne-suave.webp", nombre: "Carne suave", descripcion: "Carne picada, cebolla y huevo. La de siempre.", disponible: true },
+      { id: "emp-cuchillo", foto: "img/empanadas/emp-cuchillo.webp", nombre: "Carne cortada a cuchillo", descripcion: "Carne en cubos, jugosa y bien condimentada.", disponible: true },
+      { id: "emp-bondiola", foto: "img/empanadas/emp-bondiola.webp", nombre: "Bondiola", descripcion: "Bondiola desmenuzada, tierna y sabrosa.", disponible: true },
+      { id: "emp-pollo", foto: "img/empanadas/emp-pollo.webp", nombre: "Pollo", descripcion: "Pollo, cebolla y morrón.", disponible: true },
+      { id: "emp-jyq", foto: "img/empanadas/emp-jyq.webp", nombre: "Jamón y queso", descripcion: "Jamón cocido y mozzarella.", disponible: true },
+      { id: "emp-roquefort", foto: "img/empanadas/emp-roquefort.webp", nombre: "Roquefort", descripcion: "Roquefort y mozzarella.", disponible: true },
+      { id: "emp-calabaza", foto: "img/empanadas/emp-calabaza.webp", nombre: "Calabaza, roquefort y nuez", descripcion: "Dulce, salada y crocante.", disponible: true }
     ]
   },
 
   /* Fatay y fatacho: precio por unidad. */
   otros: [
-    { id: "fatay", foto: "img/empanadas/fatay.jpg", nombre: "Fatay", descripcion: "Masa abierta con carne especiada al estilo árabe.", precio: 1400, disponible: true },
-    { id: "fatacho", foto: "img/empanadas/fatacho.jpg", nombre: "Fatacho", descripcion: "El fatay en versión grande, para compartir.", precio: 6500, disponible: true }
+    { id: "fatay", foto: "img/empanadas/fatay.webp", nombre: "Fatay", descripcion: "Masa abierta con carne especiada al estilo árabe.", precio: 1400, disponible: true },
+    { id: "fatacho", foto: "img/empanadas/fatacho.webp", nombre: "Fatacho", descripcion: "El fatay en versión grande, para compartir.", precio: 6500, disponible: true }
   ],
 
   /* Promos del carrusel.
@@ -112,26 +112,26 @@ window.MAESTROS = {
      foto: ruta de la foto de esa pizza. Sin foto se dibuja una ilustración
      con los ingredientes del gusto. */
   pizzas: [
-    { id: "pz-mozzarella", foto: "img/pizzas/pz-mozzarella.jpg", nombre: "Mozzarella", ingredientes: "Salsa de tomate, mozzarella y aceitunas", precio: 11500, etiquetas: ["clasica", "veggie"], disponible: true },
-    { id: "pz-mozz-jamon", foto: "img/pizzas/pz-mozz-jamon.jpg", nombre: "Mozzarella jamón", ingredientes: "Salsa de tomate, mozzarella, jamón y aceitunas", precio: 13000, etiquetas: ["clasica"], disponible: true },
-    { id: "pz-napolitana", foto: "img/pizzas/pz-napolitana.jpg", nombre: "Napolitana", ingredientes: "Salsa de tomate, mozzarella, tomate, morrón y aceitunas", precio: 13000, etiquetas: ["clasica", "veggie"], disponible: true },
-    { id: "pz-especial", foto: "img/pizzas/pz-especial.jpg", nombre: "Especial", ingredientes: "Salsa de tomate, mozzarella, jamón, morrón y aceitunas", precio: 14000, etiquetas: ["clasica"], disponible: true },
-    { id: "pz-calabresa", foto: "img/pizzas/pz-calabresa.jpg", nombre: "Calabresa", ingredientes: "Salsa de tomate, mozzarella y salame tipo tandilero", precio: 14000, etiquetas: ["clasica"], disponible: true },
-    { id: "pz-primavera", foto: "img/pizzas/pz-primavera.jpg", nombre: "Primavera", ingredientes: "Salsa de tomate, mozzarella, tomate, huevo, morrón y aceitunas", precio: 14500, etiquetas: ["veggie"], disponible: true },
-    { id: "pz-maestro", foto: "img/pizzas/pz-maestro.jpg", nombre: "Maestro", ingredientes: "Salsa de tomate, mozzarella, bondiola serrana, morrón y aceitunas", precio: 16500, etiquetas: ["casa"], disponible: true },
-    { id: "pz-palmitos", foto: "img/pizzas/pz-palmitos.jpg", nombre: "Palmitos", ingredientes: "Salsa de tomate, mozzarella, palmitos, morrón, jamón y aceitunas", precio: 16000, etiquetas: ["casa"], disponible: true },
-    { id: "pz-caribena", foto: "img/pizzas/pz-caribena.jpg", nombre: "Caribeña", ingredientes: "Salsa de tomate, mozzarella, ananá, azúcar negra y aceitunas", precio: 14500, etiquetas: ["veggie", "casa"], disponible: true },
-    { id: "pz-roquefort", foto: "img/pizzas/pz-roquefort.jpg", nombre: "Roquefort", ingredientes: "Salsa de tomate, mozzarella, roquefort y aceitunas", precio: 15000, etiquetas: ["veggie", "roquefort"], disponible: true },
-    { id: "pz-fugazzeta", foto: "img/pizzas/pz-fugazzeta.jpg", nombre: "Fugazzeta", ingredientes: "Salsa de tomate, mozzarella, cebolla y aceitunas", precio: 13000, etiquetas: ["clasica", "veggie"], disponible: true },
-    { id: "pz-panceta", foto: "img/pizzas/pz-panceta.jpg", nombre: "Panceta", ingredientes: "Salsa de tomate, mozzarella, panceta, morrón y aceitunas", precio: 15000, etiquetas: [], disponible: true },
-    { id: "pz-fuga-roque", foto: "img/pizzas/pz-fuga-roque.jpg", nombre: "Fugazzeta roquefort", ingredientes: "Salsa de tomate, mozzarella, cebolla, roquefort y aceitunas", precio: 15500, etiquetas: ["veggie", "roquefort"], disponible: true },
-    { id: "pz-panceta-roque", foto: "img/pizzas/pz-panceta-roque.jpg", nombre: "Panceta roquefort", ingredientes: "Salsa de tomate, mozzarella, panceta, roquefort, morrón y aceitunas", precio: 16500, etiquetas: ["roquefort", "casa"], disponible: true },
-    { id: "pz-champinon", foto: "img/pizzas/pz-champinon.jpg", nombre: "Champiñón", ingredientes: "Salsa de tomate, mozzarella, champiñones, morrón y aceitunas", precio: 15000, etiquetas: ["veggie"], disponible: true },
-    { id: "pz-champi-panceta", foto: "img/pizzas/pz-champi-panceta.jpg", nombre: "Champiñón y panceta", ingredientes: "Salsa de tomate, mozzarella, champiñón, morrón, panceta y aceitunas", precio: 16500, etiquetas: ["casa"], disponible: true },
-    { id: "pz-verdura", foto: "img/pizzas/pz-verdura.jpg", nombre: "Verdura", ingredientes: "Salsa de tomate, mozzarella, verdura, morrón y aceitunas", precio: 14000, etiquetas: ["veggie"], disponible: true },
-    { id: "pz-pollo", foto: "img/pizzas/pz-pollo.jpg", nombre: "Pollo", ingredientes: "Salsa de tomate, mozzarella, pollo, morrón y aceitunas", precio: 15000, etiquetas: [], disponible: true },
-    { id: "pz-calabresa-fuga", foto: "img/pizzas/pz-calabresa-fuga.jpg", nombre: "Calabresa fugazzeta", ingredientes: "Salsa de tomate, mozzarella, salame tandilero y cebolla", precio: 15500, etiquetas: [], disponible: true },
-    { id: "pz-anchoa", foto: "img/pizzas/pz-anchoa.jpg", nombre: "Anchoa", ingredientes: "Salsa de tomate, mozzarella, anchoas, morrón y aceitunas", precio: 15500, etiquetas: ["clasica"], disponible: true },
-    { id: "pz-anana-panceta", foto: "img/pizzas/pz-anana-panceta.jpg", nombre: "Ananá panceta", ingredientes: "Salsa de tomate, mozzarella, panceta, ananá y aceitunas", precio: 15500, etiquetas: [], disponible: true }
+    { id: "pz-mozzarella", foto: "img/pizzas/pz-mozzarella.webp", nombre: "Mozzarella", ingredientes: "Salsa de tomate, mozzarella y aceitunas", precio: 11500, etiquetas: ["clasica", "veggie"], disponible: true },
+    { id: "pz-mozz-jamon", foto: "img/pizzas/pz-mozz-jamon.webp", nombre: "Mozzarella jamón", ingredientes: "Salsa de tomate, mozzarella, jamón y aceitunas", precio: 13000, etiquetas: ["clasica"], disponible: true },
+    { id: "pz-napolitana", foto: "img/pizzas/pz-napolitana.webp", nombre: "Napolitana", ingredientes: "Salsa de tomate, mozzarella, tomate, morrón y aceitunas", precio: 13000, etiquetas: ["clasica", "veggie"], disponible: true },
+    { id: "pz-especial", foto: "img/pizzas/pz-especial.webp", nombre: "Especial", ingredientes: "Salsa de tomate, mozzarella, jamón, morrón y aceitunas", precio: 14000, etiquetas: ["clasica"], disponible: true },
+    { id: "pz-calabresa", foto: "img/pizzas/pz-calabresa.webp", nombre: "Calabresa", ingredientes: "Salsa de tomate, mozzarella y salame tipo tandilero", precio: 14000, etiquetas: ["clasica"], disponible: true },
+    { id: "pz-primavera", foto: "img/pizzas/pz-primavera.webp", nombre: "Primavera", ingredientes: "Salsa de tomate, mozzarella, tomate, huevo, morrón y aceitunas", precio: 14500, etiquetas: ["veggie"], disponible: true },
+    { id: "pz-maestro", foto: "img/pizzas/pz-maestro.webp", nombre: "Maestro", ingredientes: "Salsa de tomate, mozzarella, bondiola serrana, morrón y aceitunas", precio: 16500, etiquetas: ["casa"], disponible: true },
+    { id: "pz-palmitos", foto: "img/pizzas/pz-palmitos.webp", nombre: "Palmitos", ingredientes: "Salsa de tomate, mozzarella, palmitos, morrón, jamón y aceitunas", precio: 16000, etiquetas: ["casa"], disponible: true },
+    { id: "pz-caribena", foto: "img/pizzas/pz-caribena.webp", nombre: "Caribeña", ingredientes: "Salsa de tomate, mozzarella, ananá, azúcar negra y aceitunas", precio: 14500, etiquetas: ["veggie", "casa"], disponible: true },
+    { id: "pz-roquefort", foto: "img/pizzas/pz-roquefort.webp", nombre: "Roquefort", ingredientes: "Salsa de tomate, mozzarella, roquefort y aceitunas", precio: 15000, etiquetas: ["veggie", "roquefort"], disponible: true },
+    { id: "pz-fugazzeta", foto: "img/pizzas/pz-fugazzeta.webp", nombre: "Fugazzeta", ingredientes: "Salsa de tomate, mozzarella, cebolla y aceitunas", precio: 13000, etiquetas: ["clasica", "veggie"], disponible: true },
+    { id: "pz-panceta", foto: "img/pizzas/pz-panceta.webp", nombre: "Panceta", ingredientes: "Salsa de tomate, mozzarella, panceta, morrón y aceitunas", precio: 15000, etiquetas: [], disponible: true },
+    { id: "pz-fuga-roque", foto: "img/pizzas/pz-fuga-roque.webp", nombre: "Fugazzeta roquefort", ingredientes: "Salsa de tomate, mozzarella, cebolla, roquefort y aceitunas", precio: 15500, etiquetas: ["veggie", "roquefort"], disponible: true },
+    { id: "pz-panceta-roque", foto: "img/pizzas/pz-panceta-roque.webp", nombre: "Panceta roquefort", ingredientes: "Salsa de tomate, mozzarella, panceta, roquefort, morrón y aceitunas", precio: 16500, etiquetas: ["roquefort", "casa"], disponible: true },
+    { id: "pz-champinon", foto: "img/pizzas/pz-champinon.webp", nombre: "Champiñón", ingredientes: "Salsa de tomate, mozzarella, champiñones, morrón y aceitunas", precio: 15000, etiquetas: ["veggie"], disponible: true },
+    { id: "pz-champi-panceta", foto: "img/pizzas/pz-champi-panceta.webp", nombre: "Champiñón y panceta", ingredientes: "Salsa de tomate, mozzarella, champiñón, morrón, panceta y aceitunas", precio: 16500, etiquetas: ["casa"], disponible: true },
+    { id: "pz-verdura", foto: "img/pizzas/pz-verdura.webp", nombre: "Verdura", ingredientes: "Salsa de tomate, mozzarella, verdura, morrón y aceitunas", precio: 14000, etiquetas: ["veggie"], disponible: true },
+    { id: "pz-pollo", foto: "img/pizzas/pz-pollo.webp", nombre: "Pollo", ingredientes: "Salsa de tomate, mozzarella, pollo, morrón y aceitunas", precio: 15000, etiquetas: [], disponible: true },
+    { id: "pz-calabresa-fuga", foto: "img/pizzas/pz-calabresa-fuga.webp", nombre: "Calabresa fugazzeta", ingredientes: "Salsa de tomate, mozzarella, salame tandilero y cebolla", precio: 15500, etiquetas: [], disponible: true },
+    { id: "pz-anchoa", foto: "img/pizzas/pz-anchoa.webp", nombre: "Anchoa", ingredientes: "Salsa de tomate, mozzarella, anchoas, morrón y aceitunas", precio: 15500, etiquetas: ["clasica"], disponible: true },
+    { id: "pz-anana-panceta", foto: "img/pizzas/pz-anana-panceta.webp", nombre: "Ananá panceta", ingredientes: "Salsa de tomate, mozzarella, panceta, ananá y aceitunas", precio: 15500, etiquetas: [], disponible: true }
   ]
 };
