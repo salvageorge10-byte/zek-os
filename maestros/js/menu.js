@@ -85,7 +85,6 @@ window.MAESTROS = {
     { id: "promo-2-mozza", tema: "mostaza", kicker: "Para compartir", numero: "2", titulo: "Mozzarellas grandes", detalle: "Dos pizzas de mozzarella con aceitunas.", precio: 21000, accion: "agregar", boton: "Sumar promo", ejemplo: true, disponible: true },
     { id: "promo-pizza-media", tema: "tiza", kicker: "Combo Maestro", numero: "1+6", titulo: "Pizza y media docena", detalle: "Una pizza clásica y 6 empanadas. Los gustos los aclarás en el pedido.", precio: 21500, accion: "agregar", boton: "Sumar combo", ejemplo: true, disponible: true },
     { id: "promo-cumple", tema: "vino", kicker: "Festejá con Maestros", numero: "20%", titulo: "En tu cumpleaños", detalle: "Presentando tu DNI. Consultá condiciones.", precio: 0, accion: "whatsapp", boton: "Consultar", disponible: true },
-    { id: "promo-eventos", tema: "madera", kicker: "Empresas y eventos", numero: "+50", titulo: "Catering y viandas", detalle: "Pizza party, empanadas y almuerzos para equipos.", precio: 0, accion: "catering", boton: "Ver catering", disponible: true }
   ],
 
   /* Reseñas. ⚠ Son DE MUESTRA: reemplazarlas por reseñas reales (Google o

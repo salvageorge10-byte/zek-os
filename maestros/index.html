@@ -101,7 +101,6 @@
     <a href="#promos" style="--i:2">Promos</a>
     <a href="#viandas" style="--i:3">Viandas</a>
     <a href="#catering" style="--i:4">Catering</a>
-    <a href="#resenas" style="--i:5">Reseñas</a>
     <a href="#sucursales" style="--i:6">Sucursales</a>
   </nav>
   <a class="btn btn-wa" data-wa-link href="#">Pedir por WhatsApp</a>
@@ -154,9 +153,6 @@
   </div>
 </section>
 
-<div class="cinta" aria-hidden="true">
-  <div class="cinta-pista" id="cintaPista"></div>
-</div>
 
 <!-- =================== PIZZAS =================== -->
 <section class="pizzas seccion" id="pizzas">
@@ -222,71 +218,34 @@
   <div class="promos-puntos" id="promosPuntos" aria-hidden="true"></div>
 </section>
 
-<!-- =================== COOPERATIVA =================== -->
-<section class="coop seccion" id="cooperativa">
-  <div class="coop-grid">
-    <div class="revela">
-      <p class="kicker">Quiénes somos</p>
-      <h2 class="titulo-seccion">Una cooperativa con <em>oficio</em>.</h2>
-    </div>
-    <div class="coop-texto revela">
-      <p class="grande">Maestros es una cooperativa de trabajo gastronómico de La Plata. Sin patrón y sin atajos: cada pizza sale de las manos de quienes también deciden cómo se hace.</p>
-      <p>Desde nuestras cocinas de Tolosa y Gonnet hacemos la carta del día, viandas para empresas y oficinas, y catering para cumpleaños, eventos y reuniones.</p>
-    </div>
+<!-- =================== VIANDAS Y CATERING =================== -->
+<section class="servicios seccion" id="catering">
+  <div class="revela">
+    <p class="kicker">Para empresas y eventos</p>
+    <h2 class="titulo-seccion">Viandas y catering</h2>
   </div>
-</section>
-
-<!-- =================== VIANDAS =================== -->
-<section class="viandas seccion" id="viandas">
-  <div class="split">
-    <div class="split-foto revela">
-      <img data-foto="viandas" alt="Vianda de comida casera lista para llevar" loading="lazy" width="800" height="900">
-      <span class="foto-cartel caveat">Comida de verdad, a la hora del almuerzo</span>
-    </div>
-    <div class="split-texto revela">
-      <p class="kicker">Para empresas y oficinas</p>
-      <h2 class="titulo-seccion">Viandas empresariales</h2>
-      <p class="lead">Menú semanal casero para tu equipo, entregado en el lugar de trabajo. Vos nos decís cuántos son y qué días, nosotros resolvemos el almuerzo.</p>
-      <ul class="lista-check">
-        <li>Menú rotativo de lunes a viernes</li>
-        <li>Opciones sin carne y adaptadas a pedido</li>
-        <li>Entrega en oficina, fábrica o comercio</li>
-        <li>Facturación para empresas</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- =================== CATERING =================== -->
-<section class="catering" id="catering">
-  <div class="catering-foto" aria-hidden="true"><img data-foto="catering" alt="" loading="lazy" width="1400" height="900"></div>
-  <div class="catering-contenido seccion">
-    <div class="revela">
-      <p class="kicker">Consultá por catering</p>
-      <h2 class="titulo-seccion">Tu evento,<br>nuestro horno.</h2>
-      <p class="lead">Pizza party, empanadas y fatay para cumpleaños, reuniones de empresa, eventos y celebraciones. Armamos la propuesta según la cantidad de invitados.</p>
-      <ul class="eventos">
-        <li>Cumpleaños</li><li>Eventos de empresa</li><li>Reuniones</li><li>Fiestas</li><li>Pizza party</li>
-      </ul>
-      <div class="cumple">
-        <span class="cumple-num">20%</span>
-        <p><strong>Festejá tu cumpleaños con Maestros.</strong> Presentando tu DNI tenés descuento. Consultá condiciones.</p>
+  <div class="servicios-grid">
+    <article class="servicio" id="viandas">
+      <div class="servicio-foto"><img data-foto="viandas" alt="Vianda de comida casera lista para llevar" loading="lazy" width="800" height="900"></div>
+      <div class="servicio-cuerpo">
+        <h3>Viandas empresariales</h3>
+        <p>Almuerzo casero para tu equipo, de lunes a viernes, entregado en la oficina, la fábrica o el comercio. Con opciones sin carne y factura.</p>
+        <a class="btn btn-rojo btn-chico" data-wa-texto="Hola Maestros! Quiero consultar por viandas para mi empresa." href="#">Consultar por WhatsApp</a>
       </div>
-    </div>
+    </article>
+    <article class="servicio">
+      <div class="servicio-foto"><img data-foto="catering" alt="Mesa de catering con pizzas y empanadas" loading="lazy" width="1400" height="900"></div>
+      <div class="servicio-cuerpo">
+        <h3>Catering y eventos</h3>
+        <p>Pizza party, empanadas y fatay para cumpleaños, reuniones y eventos de empresa. Armamos la propuesta según los invitados.</p>
+        <a class="btn btn-rojo btn-chico" data-wa-texto="Hola Maestros! Quiero consultar por catering para un evento." href="#">Consultar por WhatsApp</a>
+      </div>
+    </article>
   </div>
-</section>
-
-<!-- =================== RESEÑAS =================== -->
-<section class="resenas" id="resenas">
-  <div class="resenas-cab seccion-ancho">
-    <div class="revela">
-      <p class="kicker">Lo que dicen en la mesa</p>
-      <h2 class="titulo-seccion">Clientes <em>contentos</em></h2>
-    </div>
-    <div class="nota-general revela" id="notaGeneral"></div>
+  <div class="cumple">
+    <span class="cumple-num">20%</span>
+    <p><strong>¿Cumplís años?</strong> Presentando tu DNI tenés 20% de descuento. Consultá condiciones.</p>
   </div>
-  <div class="resena-destacada revela" id="resenaDestacada"></div>
-  <div class="comandas" id="comandas" aria-label="Más reseñas"></div>
 </section>
 
 <!-- =================== SUCURSALES =================== -->

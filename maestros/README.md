@@ -14,8 +14,7 @@ cualquier hosting estático (Vercel, Netlify, GitHub Pages).
 | **Promos** | Carrusel de placas de colores con flechas, puntos y arrastre. Las promos con precio se suman al pedido. |
 | **Pizzas** | 21 gustos con filtros. Cada pizza tiene su disco ilustrado con sus propios ingredientes, y el precio es el botón para agregarla. |
 | **Empanadas** | Docena surtida: mezclás sabores y cada 12 se cobran a precio de docena. Un medidor muestra cuántas faltan. Además, fatay y fatacho. |
-| **Viandas y catering** | Formularios que arman la consulta y la mandan por WhatsApp. |
-| **Reseñas** | Puntaje general, una reseña destacada que va rotando y comandas en movimiento. |
+| **Viandas y catering** | Una sección con las dos propuestas y un botón de WhatsApp para cada una. |
 | **Sucursales** | Mapa, "Cómo llegar" y WhatsApp de cada local. |
 | **Pedido** | Carrito con delivery o retiro, sucursal y forma de pago. Arma el mensaje y abre WhatsApp. |
 

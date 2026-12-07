@@ -518,6 +518,7 @@
 
   $("#pieSucursales").innerHTML = D.sucursales.map((s) => `<p><strong>${esc(s.nombre)}</strong><br>${esc(s.direccion)}</p>`).join("");
   $$("[data-wa-link]").forEach((a) => { a.href = `https://wa.me/${soloDigitos(D.negocio.whatsapp)}`; a.target = "_blank"; a.rel = "noopener"; });
+  $$("[data-wa-texto]").forEach((a) => { a.href = `https://wa.me/${soloDigitos(D.negocio.whatsapp)}?text=${encodeURIComponent(a.dataset.waTexto)}`; a.target = "_blank"; a.rel = "noopener"; });
   $$("[data-wa-visible]").forEach((el) => (el.textContent = D.negocio.whatsappVisible));
   $$("[data-ig]").forEach((el) => (el.textContent = D.negocio.instagram));
   $$("[data-ig-link]").forEach((a) => (a.href = `https://www.instagram.com/${encodeURIComponent(D.negocio.instagram)}/`));
@@ -529,8 +530,6 @@
   $("#anio").textContent = new Date().getFullYear();
 
   const nombres = [...PIZZAS.map((p) => p.nombre), ...SABORES.map((p) => "Empanada de " + p.nombre.toLowerCase()), ...OTROS.map((p) => p.nombre), "Viandas", "Catering"];
-  const cinta = nombres.map((n) => `<span>${esc(n)}</span>`).join("");
-  $("#cintaPista").innerHTML = cinta + cinta;
 
   $$("img[data-foto]").forEach((img) => {
     const src = (D.fotos || {})[img.dataset.foto];
@@ -602,7 +601,6 @@
   renderPromos();
   renderPizzas();
   renderEmpanadas();
-  renderResenas();
   actualizar();
   iniciarCarrusel();
   observarRevelado();
