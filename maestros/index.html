@@ -361,8 +361,20 @@
     <div class="carrito-resumen" id="carritoResumen"></div>
 
     <form class="checkout" id="checkout" novalidate>
-      <label>Nombre<input name="nombre" autocomplete="name" required placeholder="Tu nombre"></label>
-      <label>Número<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="221 …"></label>
+      <div class="segmento" role="radiogroup" aria-label="Entrega">
+        <label><input type="radio" name="entrega" value="delivery" checked><span>Delivery</span></label>
+        <label><input type="radio" name="entrega" value="retiro"><span>Retiro</span></label>
+      </div>
+      <div class="fila-2">
+        <label>Nombre<input name="nombre" autocomplete="name" required placeholder="Tu nombre"></label>
+        <label>Número<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="221 …"></label>
+      </div>
+      <label class="solo-delivery">Dirección<input name="direccion" autocomplete="street-address" placeholder="Calle, número y entre calles"></label>
+      <label class="solo-retiro">Sucursal<select name="sucursal" data-select-sucursal></select></label>
+      <label>Pago
+        <select name="pago"><option>Efectivo</option><option>Transferencia</option><option>Mercado Pago</option></select>
+      </label>
+      <label>Aclaraciones <small>(opcional)</small><input name="notas" placeholder="Sin aceitunas, timbre, cambio…"></label>
       <p class="checkout-error" id="checkoutError" role="alert"></p>
     </form>
   </div>

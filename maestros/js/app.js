@@ -366,7 +366,7 @@
       const partes = [];
       if (c.docenas) partes.push(`${c.docenas} docena${c.docenas > 1 ? "s" : ""} (${plata(c.docenas * EMP.precioDocena)})`);
       if (c.sueltas) partes.push(`${c.sueltas} suelta${c.sueltas > 1 ? "s" : ""} (${plata(c.sueltas * EMP.precioUnidad)})`);
-      resumen = `<strong>${c.nEmp} empanadas · ${plata(c.empanadas)}</strong>`;
+      resumen = `<strong>${c.nEmp} empanada${c.nEmp > 1 ? "s" : ""} · ${plata(c.empanadas)}</strong>`;
     }
     $("#carritoResumen").innerHTML = resumen;
     $$("[data-total]").forEach((el) => (el.textContent = plata(c.total)));
@@ -437,39 +437,48 @@
   const checkout = $("#checkout");
   const sucursal = (id) => D.sucursales.find((s) => s.id === id) || D.sucursales[0];
 
+  $$("[data-select-sucursal]").forEach((sel) => {
+    sel.innerHTML = D.sucursales.map((s) => `<option value="${esc(s.id)}">${esc(s.nombre)} · ${esc(s.direccion)}</option>`).join("");
+  });
   try {
     const g = JSON.parse(localStorage.getItem(CLAVE_CLIENTE)) || {};
-    ["nombre", "telefono"].forEach((k) => { if (g[k]) checkout.elements[k].value = g[k]; });
+    ["nombre", "telefono", "direccion", "sucursal", "pago"].forEach((k) => { if (g[k] && checkout.elements[k]) checkout.elements[k].value = g[k]; });
+    if (g.entrega === "retiro") checkout.querySelector('[name="entrega"][value="retiro"]').checked = true;
   } catch (e) { /* nada */ }
+  const sincronizarEntrega = () => checkout.classList.toggle("retiro", checkout.elements.entrega.value === "retiro");
+  checkout.addEventListener("change", sincronizarEntrega);
+  sincronizarEntrega();
 
   checkout.addEventListener("submit", (e) => {
     e.preventDefault();
     const f = checkout.elements, err = $("#checkoutError");
     $$(".campo-error", checkout).forEach((el) => el.classList.remove("campo-error"));
-    const c = calcular(), faltan = [];
+    const c = calcular(), entrega = f.entrega.value, faltan = [];
     if (!c.items) faltan.push("agregar algún producto");
     if (!f.nombre.value.trim()) { faltan.push("tu nombre"); f.nombre.classList.add("campo-error"); }
     if (soloDigitos(f.telefono.value).length < 6) { faltan.push("tu número"); f.telefono.classList.add("campo-error"); }
-    if (faltan.length) { err.textContent = "Falta " + faltan.join(" y ") + "."; const x = $(".campo-error", checkout); if (x) x.focus(); return; }
+    if (entrega === "delivery" && !f.direccion.value.trim()) { faltan.push("la dirección"); f.direccion.classList.add("campo-error"); }
+    if (faltan.length) { err.textContent = "Falta " + faltan.join(", ").replace(/, ([^,]*)$/, " y $1") + "."; const x = $(".campo-error", checkout); if (x) x.focus(); return; }
     err.textContent = "";
 
-    try { localStorage.setItem(CLAVE_CLIENTE, JSON.stringify({ nombre: f.nombre.value, telefono: f.telefono.value })); } catch (e) { /* nada */ }
+    const s = sucursal(f.sucursal.value);
+    try { localStorage.setItem(CLAVE_CLIENTE, JSON.stringify({ nombre: f.nombre.value, telefono: f.telefono.value, direccion: f.direccion.value, sucursal: s.id, pago: f.pago.value, entrega })); } catch (e) { /* nada */ }
 
-    const l = ["*Pedido web · Maestros*", ""];
-    PROMOS.filter((p) => INDICE.has(p.id) && cantidad(p.id)).forEach((p) => l.push(`• ${cantidad(p.id)} × Promo ${p.titulo} — ${plata(p.precio * cantidad(p.id))}`));
-    PIZZAS.filter((p) => cantidad(p.id)).forEach((p) => l.push(`• ${cantidad(p.id)} × Pizza ${p.nombre} — ${plata(p.precio * cantidad(p.id))}`));
+    // Mensaje corto y fácil de leer en WhatsApp
+    const l = ["Hola Maestros! Quiero pedir:", ""];
+    PROMOS.filter((p) => INDICE.has(p.id) && cantidad(p.id)).forEach((p) => l.push(`${cantidad(p.id)} × Promo ${/^\d+$/.test(p.numero || "") ? p.numero + " " : ""}${p.titulo}`));
+    PIZZAS.filter((p) => cantidad(p.id)).forEach((p) => l.push(`${cantidad(p.id)} × Pizza ${p.nombre}`));
     if (c.nEmp) {
-      const det = [];
-      if (c.docenas) det.push(`${c.docenas} doc.`);
-      if (c.sueltas) det.push(`${c.sueltas} suelta${c.sueltas > 1 ? "s" : ""}`);
-      l.push(`• ${c.nEmp} empanadas (${det.join(" + ")}) — ${plata(c.empanadas)}`);
-      SABORES.filter((p) => cantidad(p.id)).forEach((p) => l.push(`   - ${p.nombre}: ${cantidad(p.id)}`));
+      const sabores = SABORES.filter((p) => cantidad(p.id)).map((p) => `${cantidad(p.id)} ${p.nombre.toLowerCase()}`).join(", ");
+      l.push(`${c.nEmp} × Empanadas (${sabores})`);
     }
-    OTROS.filter((p) => cantidad(p.id)).forEach((p) => l.push(`• ${cantidad(p.id)} × ${p.nombre} — ${plata(p.precio * cantidad(p.id))}`));
-    l.push("", `*Total: ${plata(c.total)}*`, "");
-    l.push(`👤 ${f.nombre.value.trim()}`);
-    l.push(`📱 ${f.telefono.value.trim()}`);
-    abrirWhatsApp(D.negocio.whatsapp, l.join("\n"));
+    OTROS.filter((p) => cantidad(p.id)).forEach((p) => l.push(`${cantidad(p.id)} × ${p.nombre}`));
+    l.push("", `*Total: ${plata(c.total)}*${entrega === "delivery" ? " + envío" : ""}`, "");
+    l.push(entrega === "delivery" ? `Delivery a ${f.direccion.value.trim()}` : `Retiro en ${s.nombre}`);
+    l.push(`Pago: ${f.pago.value}`);
+    if (f.notas.value.trim()) l.push(`Nota: ${f.notas.value.trim()}`);
+    l.push(`${f.nombre.value.trim()} · ${f.telefono.value.trim()}`);
+    abrirWhatsApp(entrega === "retiro" ? s.whatsapp || D.negocio.whatsapp : D.negocio.whatsapp, l.join("\n"));
   });
 
   function abrirWhatsApp(numero, texto) {
