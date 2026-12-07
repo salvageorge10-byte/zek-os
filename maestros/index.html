@@ -328,6 +328,19 @@
   <p class="pie-legal">© <span id="anio"></span> Maestros · La Plata, Buenos Aires. Precios sujetos a cambios; se confirman al tomar el pedido.<br><small>Fotos de empanadas: Horacio Cambeiro, CC BY-SA 3.0, Wikimedia Commons. Foto de fatay: dominio público, Wikimedia Commons.</small></p>
 </footer>
 
+<!-- Ficha de producto -->
+<dialog class="ficha" id="ficha" aria-labelledby="fichaTitulo">
+  <button type="button" class="cerrar ficha-cerrar" data-cerrar-ficha aria-label="Cerrar">×</button>
+  <div class="ficha-foto"><img id="fichaFoto" alt="" width="640" height="560"></div>
+  <div class="ficha-cuerpo">
+    <p class="ficha-tipo" id="fichaTipo"></p>
+    <h3 id="fichaTitulo"></h3>
+    <div class="ficha-etiquetas" id="fichaEtiquetas"></div>
+    <p class="ficha-texto" id="fichaTexto"></p>
+    <div id="fichaControl"></div>
+  </div>
+</dialog>
+
 <!-- Barra fija de pedido (celular) -->
 <button type="button" class="barra-pedido" id="barraPedido" data-abrir-carrito hidden>
   <span><b data-contador>0</b> productos</span>
@@ -353,21 +366,8 @@
     <div class="carrito-resumen" id="carritoResumen"></div>
 
     <form class="checkout" id="checkout" novalidate>
-      <fieldset>
-        <legend>¿Cómo lo querés?</legend>
-        <div class="segmento">
-          <label><input type="radio" name="entrega" value="delivery" checked><span>Delivery</span></label>
-          <label><input type="radio" name="entrega" value="retiro"><span>Retiro en el local</span></label>
-        </div>
-      </fieldset>
-      <label>Sucursal<select name="sucursal" data-select-sucursal></select></label>
-      <label>Tu nombre<input name="nombre" autocomplete="name" required placeholder="Nombre y apellido"></label>
-      <label class="solo-delivery">Dirección de entrega<input name="direccion" autocomplete="street-address" placeholder="Calle, número, entre calles"></label>
-      <label>Forma de pago
-        <select name="pago"><option>Efectivo</option><option>Transferencia</option><option>Mercado Pago</option></select>
-      </label>
-      <label>Aclaraciones<textarea name="notas" rows="2" placeholder="Timbre, sin aceitunas, cambio para…"></textarea></label>
-      <p class="checkout-nota" data-envio></p>
+      <label>Nombre<input name="nombre" autocomplete="name" required placeholder="Tu nombre"></label>
+      <label>Número<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="221 …"></label>
       <p class="checkout-error" id="checkoutError" role="alert"></p>
     </form>
   </div>
