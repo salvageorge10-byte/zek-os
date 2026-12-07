@@ -371,6 +371,7 @@
     $("#carritoResumen").innerHTML = resumen;
     $$("[data-total]").forEach((el) => (el.textContent = plata(c.total)));
     $$("[data-contador]").forEach((el) => (el.textContent = c.items));
+    $$("[data-palabra-productos]").forEach((el) => (el.textContent = c.items === 1 ? "producto" : "productos"));
     document.body.classList.toggle("con-pedido", c.items > 0);
     $("#barraPedido").hidden = c.items === 0;
   }
