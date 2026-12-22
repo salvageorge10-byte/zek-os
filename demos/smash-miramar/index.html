@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smash Hamburguesas, Miramar</title>
+<meta name="description" content="Hamburguesas smash en Miramar. Calle 14 n.º 1232, todos los días de 20:30 a 00:30. Delivery y take away.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4FC3DF">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="aviso" data-muestra>Propuesta de diseño de ZEK.WEBS. No es el sitio oficial del local. La carta y los precios son de muestra.</p>
+
+<header class="hero" id="inicio">
+  <nav aria-label="Principal">
+    <a href="#carta">Carta</a>
+    <a href="#extras">Papas y bebidas</a>
+    <a href="#local">El local</a>
+    <button type="button" class="ver-pedido" data-abrir>Tu pedido <b data-cuenta>0</b></button>
+  </nav>
+
+  <div class="escena" id="escena">
+    <p class="tss" aria-hidden="true">tsssss</p>
+    <svg id="burger" aria-hidden="true"></svg>
+    <canvas id="chispas" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="mostrador">
+    <div>
+      <h1>Hamburguesas aplastadas a la plancha, en Miramar</h1>
+      <p><span data-estado>Todos los días de 20:30 a 00:30</span></p>
+    </div>
+    <div class="acciones">
+      <button type="button" class="aplastar" id="aplastar">Mantené y aplastá</button>
+      <a class="boton" href="#carta">Ver la carta</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="carta" id="carta">
+    <div class="ancho">
+      <div class="cabeza">
+        <h2>Elegí cuántas veces aplastamos</h2>
+        <div class="tamanos" role="group" aria-label="Cantidad de medallones" id="tamanos"></div>
+      </div>
+      <p class="nota" data-muestra>Productos y precios de muestra, a confirmar con el local.</p>
+      <div class="burgers" id="burgers"></div>
+    </div>
+  </section>
+
+  <section class="extras" id="extras">
+    <div class="ancho" id="listas"></div>
+  </section>
+
+  <section class="local" id="local">
+    <div class="ancho">
+      <h2>Calle 14<br>n.º 1232</h2>
+      <div class="datos">
+        <p class="grande">Todos los días<br>de 20:30 a 00:30</p>
+        <p>Pasá a buscarlo o te lo llevamos. Estamos en Miramar, provincia de Buenos Aires.</p>
+        <p class="enlaces">
+          <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+14+1232+Miramar+Buenos+Aires" target="_blank" rel="noopener">Cómo llegar</a>
+          <a href="tel:+542291464889">02291 46-4889</a>
+          <a href="https://www.instagram.com/smash.hamburguesas/" target="_blank" rel="noopener">@smash.hamburguesas</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <p>Smash Hamburguesas, Miramar</p>
+    <a href="#inicio">Volver a aplastar</a>
+  </div>
+</footer>
+
+<button type="button" class="barra" data-abrir hidden><span>Ver tu pedido</span><b data-total></b></button>
+
+<dialog id="pedido" aria-labelledby="t-pedido">
+  <form id="form" novalidate>
+    <div class="d-cabeza">
+      <h2 id="t-pedido">Tu pedido</h2>
+      <button type="button" id="cerrar">Cerrar</button>
+    </div>
+    <div id="lineas"></div>
+    <div id="resto">
+      <fieldset>
+        <legend>¿Cómo lo querés?</legend>
+        <label><input type="radio" name="modo" value="Take away" checked> Lo paso a buscar</label>
+        <label><input type="radio" name="modo" value="Delivery"> Que me lo lleven</label>
+      </fieldset>
+      <label class="campo" for="nombre">Tu nombre<input id="nombre" autocomplete="given-name"></label>
+      <label class="campo" for="direccion" id="c-dir" hidden>Dirección en Miramar<input id="direccion" autocomplete="street-address"></label>
+      <label class="campo" for="notas">Aclaraciones<input id="notas" placeholder="Sin cebolla, por ejemplo"></label>
+      <p class="error" id="error" role="alert"></p>
+      <p class="total"><span>Total</span><b data-total></b></p>
+      <button class="boton enviar" type="submit">Pedir por WhatsApp</button>
+      <p class="chico">Se abre WhatsApp con el pedido escrito. Lo revisás y lo enviás vos.</p>
+    </div>
+  </form>
+</dialog>
+<p class="toast" id="toast" role="status"></p>
+
+<script src="carta.js"></script>
+<script src="hero.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
