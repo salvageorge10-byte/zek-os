@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZEK Seguir</title>
+<meta name="claude:search" content="CRM simple para seguir negocios en Instagram de a uno. Se abre el perfil con un toque y ese negocio desaparece de la lista; después se anota quién devolvió el follow, a quién escribirle y qué venta se cerró. Fondo oscuro, letras color hueso y acento índigo. También: lista de prospectos, seguimiento de follows, embudo de ventas.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0e10;--sup:#1c1f23;--alto:#2a2d31;--ln:#3b3f46;--ink:#f2efe9;--mid:#b0ada7;--ac:#8c9ae8;--ok:#6bbf8a;--no:#e98a7b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+.w{max-width:760px;margin:auto;padding-inline:16px}
+h1,h2,h3,.num{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:0}
+header{padding:20px 0 14px}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:24px;padding:7px 0 0 10px;border:solid var(--ac);border-width:3px 0 0 3px;border-image:linear-gradient(135deg,var(--ac) 45%,transparent 46%) 3}
+#red{font-size:14px;color:var(--mid);text-align:right}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln)}
+nav .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mid);padding:4px 2px;font-size:15px;min-height:52px}
+nav button[aria-current=true]{color:var(--ink);border-color:var(--ac)}
+nav b{color:var(--ac);font-weight:600;margin-left:4px}
+button,.b,select,input,textarea{font:inherit;color:inherit;border-radius:10px;border:1px solid var(--ln);background:var(--sup);min-height:46px;padding:9px 14px}
+button,.b{cursor:pointer;font-weight:500;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.b:hover{border-color:var(--ac)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.p{background:var(--ac);border-color:var(--ac);color:#0d0e10;font-weight:600}
+select,input,textarea{width:100%}label{display:block;font-size:14px;color:var(--mid)}label>*{color:var(--ink);font-size:16px;margin-top:5px}
+main{padding-top:22px;overflow-x:clip}section[hidden]{display:none}
+.dia{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.dia .num{font-size:40px}.dia .num small{font-size:20px;color:var(--mid)}
+.dia label{width:112px}
+.tics{display:flex;gap:3px;margin:12px 0 18px}.tics i{flex:1;height:10px;border-radius:2px;background:var(--alto)}.tics i.x{background:var(--ac)}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+#carta{background:var(--alto);border-radius:18px;padding:clamp(20px,5vw,34px)}
+#carta h2{font-size:clamp(22px,6vw,38px);overflow-wrap:anywhere;margin:4px 0 20px}
+.sub{color:var(--mid)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.duo .num{font-size:28px;display:block}.duo span{color:var(--mid);font-size:14px}
+#carta .p{width:100%;min-height:64px;font-size:20px;border-radius:14px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#carta .par button{background:transparent}
+.entra{animation:e .25s ease-out}@keyframes e{from{transform:translateX(36px);opacity:.2}}
+.luego{margin:20px 0 0;padding:0;list-style:none}.luego li{display:flex;justify-content:space-between;gap:12px;padding:10px 4px;border-bottom:1px solid var(--alto);color:var(--mid);font-size:15px}.luego b{font-weight:500;color:var(--ink);overflow-wrap:anywhere}
+.tit{font-size:28px;margin-bottom:6px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.res .num{display:block;font-size:30px}.res span{font-size:14px;color:var(--mid)}
+.it{background:var(--sup);border-radius:14px;padding:16px;margin-top:12px}
+.it a.h{color:var(--ink);font-weight:600;font-size:17px;overflow-wrap:anywhere;text-underline-offset:4px;text-decoration-color:var(--ac)}
+.it p{margin:2px 0 12px;font-size:14px;color:var(--mid)}
+.ac{display:flex;gap:8px;flex-wrap:wrap}.ac>*{flex:1 1 130px;font-size:15px}
+.si{color:var(--ok)}.ng{color:var(--no)}
+h3{font-size:19px;margin-top:28px}
+.vac{background:var(--sup);border-radius:14px;padding:26px 20px;margin-top:14px}.vac h2{font-size:23px;margin-bottom:8px}.vac p{margin:0;color:var(--mid)}
+details{margin-top:28px;border-top:1px solid var(--ln);padding-top:6px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+textarea{min-height:130px;margin-bottom:10px;resize:vertical}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--alto)}.fila a{color:var(--ink);font-weight:500;overflow-wrap:anywhere}.fila small{display:block;color:var(--mid);font-size:13px}
+.fila select{font-size:16px;padding-inline:8px}
+#av{background:#4a3517;color:#ffe3b0;padding:10px 0;font-size:15px}
+#des{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;background:var(--ink);color:#0d0e10;border-radius:14px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:9;font-size:15px}
+#des[hidden],#av[hidden]{display:none}#des span{overflow-wrap:anywhere}#des button{background:#3b4a9c;border-color:#3b4a9c;color:#fff;flex:none}
+@media(max-width:480px){.fila{grid-template-columns:1fr}nav button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.entra{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>ZEK Seguir</h1><div id="red">Cargando…</div></div></header>
+<div id="av" hidden role="status"><div class="w"></div></div>
+<nav aria-label="Secciones"><div class="w" id="nav"></div></nav>
+<main class="w">
+<section id="v-seguir">
+  <div class="dia"><div><div class="num" id="hoy"></div><div class="sub">seguidos hoy</div></div>
+  <label for="meta">Meta por día<select id="meta"><option>10<option>15<option>20<option>25<option>30<option>40</select></label></div>
+  <div class="tics" id="tics" aria-hidden="true"></div>
+  <div class="f"><label for="rubro">Rubro<select id="rubro"></select></label>
+  <label for="orden">Primero<select id="orden"><option value="v">Mejores para venderles<option value="d">Más chances de devolver</select></label></div>
+  <div id="carta" aria-live="polite">Cargando tus negocios…</div>
+  <ul class="luego" id="luego"></ul>
+</section>
+<section id="v-revisar" hidden><h2 class="tit">¿Te siguieron?</h2><div class="sub">Acá aparecen a los 5 días de seguirlos. Mirá el perfil y tocá la respuesta.</div><div class="res" id="res"></div><div id="l-revisar"></div></section>
+<section id="v-escribir" hidden><h2 class="tit">Para vender</h2><div class="sub">Los que te siguieron y los que elegiste escribir igual.</div><div id="l-escribir"></div>
+  <details><summary>Cambiar el mensaje</summary><label for="msg">Mensaje que se copia<textarea id="msg"></textarea></label><button id="gmsg">Guardar mensaje</button></details></section>
+<section id="v-todos" hidden><h2 class="tit">Todos los negocios</h2>
+  <div class="f"><label for="q">Buscar<input id="q" type="search" placeholder="Usuario, rubro o ciudad" autocomplete="off"></label><label for="fe">Estado<select id="fe"></select></label></div>
+  <div id="l-todos"></div>
+  <details><summary>Agregar negocios nuevos</summary><label for="nuevos">Pegá links o @usuarios, uno por renglón<textarea id="nuevos"></textarea></label><button id="gnue">Agregar a la lista</button></details></section>
+</main>
+<div id="des" hidden role="status"><span></span><button id="undo">Deshacer</button></div>
+<script>
+{
+const RUB=["Gimnasio y pilates", "Salón y eventos", "Estética", "Muebles, aberturas y obra", "Autos y talleres", "Cabañas y alojamiento", "Inmobiliaria", "Odontología", "Veterinaria y mascotas", "Canchas y deporte", "Academias", "Turismo aventura", "Peluquería y barbería", "Abogados", "Salud", "Comida", "Fotografía e imprenta", "Pastelería y panadería", "Climatización y energía", "Desayunos y regalos", "Jardines y colegios", "Natación", "Seguridad y alarmas", "Bicicletería", "Estudio contable", "Vivero"], RAW=[
+"la_finca_eventos_obera|1|Oberá, Misiones|6996|6676",
+"laca.florencio.varela|2|Florencio Varela|6869|3118",
+"complejoaguaribay|5|Villa Carlos Paz|6525|3345",
+"pennazzapropiedades|6|La Plata|5964|3664",
+"multieventosvarelajunior|1|Florencio Varela|6767|2304",
+"brackets.cordoba|7|Córdoba|6012|3184",
+"victoriasok_beauty|2|Monte Grande|6778|1002",
+"quintalosalamostortuguitas|1|Tortuguitas|6130|1097",
+"eldescansochascomus|5|Chascomús|6524|5005",
+"esteticajujuy|2|Jujuy|6769|2655",
+"funkidsok|1|Tucumán|5703|3510",
+"posternak_propiedades|6|Mar del Plata|5905|1688",
+"posadadelrio|5|Los Reartes, Córdoba|6230|1217",
+"hifumendoza|2|Mendoza|6752|1271",
+"eventos.cachetesfelices|1|Paraná|5688|1646",
+"peroniodontologia|7|Comodoro Rivadavia|5797|1141",
+"brisamiacateringrosario|1|Rosario|5463|3400",
+"estetica.posadas|2|Posadas|6728|1924",
+"arinversiones|6|Rosario|5799|1703",
+"cw.vacaciones|5|Villa Carlos Paz|5822|1655",
+"jarana.multieventos|1|José C. Paz|5073|4797",
+"studiog.sf|2|Santa Fe|6668|1193",
+"tiharaeventos|1|Lanús|5015|1918",
+"complejo.cuentacuentos.merlo|5|Merlo, San Luis|5126|1357",
+"clinicadentalmendoza|7|Mendoza|5697|1939",
+"mkestetica.parana|2|Paraná|6629|7146",
+"mercadoinmobiliariotucuman|6|Tucumán|4956|5815",
+"la.jungla.eventos|1|Mar del Plata|4908|1986",
+"estudiocopes|13||6259|7131",
+"centrooptico.rosario|14|Rosario|6246|1554",
+"alquilerestemporalespilar|1|Pilar|4902|1009",
+"femmestudio.bb|2|Bahía Blanca|6116|4075",
+"cabanasloslupulos|5|El Bolsón|5008|2239",
+"emontesion|1|Bahía Blanca|4452|2371",
+"inmobiliariarosario|6|Rosario|4539|1040",
+"estetica_cipolletti|2|Cipolletti|6068|1331",
+"attend.posadas|7|Posadas|5674|1588",
+"lacasonamerlo|1|Merlo, Buenos Aires|4207|1436",
+"casas.serranas.margaritas|5|Sierra de la Ventana|4952|2888",
+"esteticista.kf|2|Río Cuarto|5965|3725",
+"estacionlucero|1|Rosario|4127|1164",
+"grupoinmobiliariorosario|6|Rosario|4230|1998",
+"cabanapasodepatria|5|Paso de la Patria|4538|1278",
+"carmin.esteticavm|2|Villa María|5744|1202",
+"alveareventos|1|General Alvear, Mendoza|4001|7343",
+"festejoslaplata|1|La Plata|3963|3110",
+"esteticaodontologicadigital|7|Quilmes|5367|1213",
+"mariaz.riocuarto|2|Río Cuarto|5481|2602",
+"cabanasdelaselvatigre|5|Tigre|4394|2547",
+"inmobiliariametropolis|6|Rosario|3872|2268",
+"lascortaderas.nqn|1|Neuquén|3900|1792",
+"umma.tuc|2|Tucumán|5446|1993",
+"visageeventos|1|Posadas|3718|1245",
+"cabanasdelrio_gualeguaychu|5|Gualeguaychú|4279|5659",
+"drlasersalta|2|Salta|5157|1255",
+"mirage_salones_rosario|1|Rosario|3609|1208",
+"gabrielaalvarezinmobiliaria|6|Tandil|3498|1814",
+"rosario_odontologia|7|Rosario|4749|1750",
+"siempre_bella_jujuy|2|Jujuy|5139|7492",
+"promofiestalomas|1|Lomas de Zamora|3312|2426",
+"pacaritampu|5|El Challao, Mendoza|4193|4119",
+"weigandtmultiespacio|1|Santa Rosa|3252|1535",
+"estheticcenter_tucuman|2|Tucumán|5019|1500",
+"preypropiedades|6|Rosario|3401|5458",
+"ccipreses|5|Villa Gesell|4115|5278",
+"_lasmilyunafiestas_|1|Paraná|3022|2903",
+"pilaresteticacentromedico|2|Pilar|4652|7514",
+"mauridental.cba|7|Córdoba|4635|2482",
+"salondefiestascomics|1|Lanús|2973|1813",
+"cabanias.tandilia|5|Tandil|3761|1404",
+"myg.centroestetica_posadas|2|Posadas|4629|2675",
+"mariadetigreinmobiliaria|6|Tigre|3114|1231",
+"makondoburzaco|1|Burzaco|2769|2837",
+"almasaltaestetica|2|Salta|4439|1317",
+"dreamer.laplata|1|La Plata|2767|1276",
+"chanaresdeucocabanas|5|Valle de Uco|3549|2191",
+"moronodontologia|7|Morón|3874|3032",
+"cayetanoeventos|1|Necochea|2609|2554",
+"auraestetica.pilar|2|Pilar|4225|2060",
+"mcpropiedades_|6|Bahía Blanca|2426|1493",
+"larecova.sanlorenzo|1|San Lorenzo, Salta|2447|2712",
+"airesdetafi|5|Tafí del Valle|3191|1135",
+"oclaya.estetica|2|Salta|4100|1219",
+"ilusionsalon|1|Neuquén|2326|1473",
+"gonzalezlandaycaloiro|13||3365|1201",
+"centromedicoammar|14|Mendoza|4624|7603",
+"arcanegociosinmobiliarios|6||5193|1723",
+"adhara.esteticatandil|2|Tandil|3986|1853",
+"dental_white_posadas|7|Posadas|3758|6708",
+"meeteventos_pilar|1|Pilar|2276|2879",
+"cabanasgualeguaychu|5|Gualeguaychú|2617|1232",
+"salonimperio_|1|Santa Fe|2173|2082",
+"exclusivamedicina|2|Bahía Blanca|3895|4011",
+"aitue.sma|5|San Martín de los Andes|2593|2504",
+"forumsalta|1|Salta|2101|1560",
+"inmobiliariaaltura|6||4921|1866",
+"vanity.pilar|2|Pilar|3776|2475",
+"wonka_eventosinfantiles|1||6727|5921",
+"dentalsmile.moron|7|Morón|3272|1720",
+"laquintademaria|5|Tilcara, Jujuy|2546|1226",
+"biobeauty_estetica_quilmes|2|Quilmes|3474|3962",
+"sonrie_eventos|1||6644|1163",
+"oport.inmobiliarias|6||4918|2973",
+"sos.bella|2|Rosario|3289|4447",
+"fidelisima.plazas|1||6612|1182",
+"lasmargaritaspotrerillos|5|Potrerillos, Mendoza|2329|1374",
+"quintaferminaeventos|1||6605|2493",
+"costaestetica.tandil|2|Tandil|3236|4886",
+"consultorio.odontologico.z.sur|7|Avellaneda|2957|1174",
+"morel.inmobiliaria|6||4547|1032",
+"goparque|1||6398|1467",
+"cabanas_federacion|5|Federación, Entre Ríos|2162|2793",
+"centroesteticavalkiria|2|Corrientes|3025|1192",
+"tierradefantasias|1||6192|3347",
+"ladys_cipolletti|2|Cipolletti|2949|4196",
+"paititicarlospaz|5|Villa Carlos Paz|2136|1081",
+"punto.alem|1||6166|1051",
+"josemejail.propiedades|6||4445|1280",
+"serdent_od|7|Córdoba|2801|2145",
+"esteticalaplata.escuela|2|La Plata|2580|1530",
+"telkenfiestas|1||5925|5065",
+"complejolalechuza|5||6581|3688",
+"t.f_eventos|1||5914|2712",
+"dra.agustina.ferrera|2|La Plata|2558|1485",
+"inmobiliaria.farias|6||3922|4624",
+"las_elenas_quinta_y_eventos|1||5861|5045",
+"la_caledonia|5||6276|1165",
+"depidefinitivamoron|2|Morón|2557|6809",
+"odontologia_estetica_lanus|7|Lanús|2760|2652",
+"pipulerosalon|1||5795|3438",
+"redspa.salta|2|Salta|2377|1802",
+"maccaroniprop|6||3804|1963",
+"up_salondefiestas|1||5696|3623",
+"refugiodonsimon|5||5643|7608",
+"depilartejujuy|2|Jujuy|2064|2322",
+"fincacasiana|1||5608|2016",
+"complejoaltascumbress|5||5150|2868",
+"salonibizaeventos|1||5577|1984",
+"odontomedcba|7|Córdoba|2478|3948",
+"glowupesteticaintegral|2|Villa Urquiza, CABA|2062|1386",
+"inmobiliaria_varesse|6||3771|1478",
+"estudiojuridicorossidominguez|13||3225|2215",
+"kine.vital.osteo|14||5345|4424",
+"tresdeseos_multiespacio|1||5450|2300",
+"czandes|2|Posadas|2061|1674",
+"cabaniastriton|5||5130|2319",
+"planeta.suenos|1||5401|1594",
+"latorre_propiedades|6||3490|3488",
+"essence.estetica.cta|2||6147|3298",
+"salonfiestasfabulandia|1||5369|3934",
+"odontologia.tigre|7|Tigre|2085|3939",
+"cabanas_jardin_del_parana|5||5004|8046",
+"meetingeventos_|1||5126|1949",
+"mariacestetica|2||5985|3305",
+"elcaprichosanlorenzo|1||5038|1472",
+"dfdpropiedades|6||3442|5701",
+"sierrashotel|5||4935|2363",
+"symi_estetica|2||5935|7651",
+"lacocoeventos|1||4942|1509",
+"odontologiacorrientes|7||5954|7394",
+"esplendidas.ok|2||5439|1022",
+"fusion_salon_de_eventos|1||4894|1031",
+"misuenobungalows|5||4777|2832",
+"lucaslunainmobiliario|6||3398|7410",
+"boomer.estudio|2||5372|1885",
+"livinglifeambientaciones|1||4147|2629",
+"intihananok|5||4739|3176",
+"evaristos.salon|1||3987|2508",
+"onna_estetica|2||4852|2757",
+"casabaronpropiedades|6||3385|7313",
+"villanicentroodontologico|7||5490|2034",
+"quinta_del_rey_eventos|1||3915|7218",
+"magnolia_esteticaok|2||4380|1495",
+"complejolosalamos|5||4632|1401",
+"espaciodellago|1||3878|2301",
+"esteticalocaslindas|2||3883|5284",
+"imaginaria.entretenimientos|1||3694|2236",
+"grupomegaredinmobiliaria|6||3211|6228",
+"quebradadelsilencio_|5||4337|2312",
+"giomaestetica|2||3644|1385",
+"alineareodontologia|7||3588|1022",
+"tulugar.eventos|1||3464|2729",
+"volare_eventos|1||3436|1082",
+"melodiasposadaboutique|5||3680|1763",
+"isabelmoralli|2||3603|1360",
+"inmobiliariagabriellenci|6||2584|2911",
+"salondeeventosrv|1||3307|2809",
+"centroesteticamarcelaiglesias|2||3418|7612",
+"hoteloaky|5||3638|3902",
+"islamorena.eventos|1||3225|1152",
+"sanidentodontologia|7||3508|1109",
+"olimpus.estetica|2||3315|3136",
+"marquesinyasociados|6||2563|7623",
+"quinchoelsuenodelpibe|1||3020|1128",
+"arrebolcomplejoapart|5||3404|3833",
+"mi_miestetica|2||2897|7347",
+"lasacaciaseventos|1||2949|1254",
+"estudiojuridico_alonso|13||2564|2038",
+"centrodeojosesteves|14||2736|2057",
+"multieventos_pelotero|1||2909|4611",
+"inmobiliaria_pilarpropiedades|6||2474|2845",
+"belladonacentrodeestetica|2||2859|3964",
+"lucchelli_odontologia|7||3246|2320",
+"cabanasmaite|5||2547|1426",
+"lajungla.pelotero|1||2839|1427",
+"melisaportelaestetica|2||2851|1376",
+"alocadosmultieventos|1||2694|1354",
+"lunamorena.complejo|5||2502|1062",
+"jc.prop|6||2184|1186",
+"mcbellezaysalud|2||2675|7488",
+"eventoselfaro|1||2563|4177",
+"ciro.odontologos|7||2943|3689",
+"mg_eventsplanner|1||2523|2038",
+"cabanasluzdeluna|5||2456|1946",
+"flordeestetica|2||2502|2406",
+"teranbrokerinmobiliario|6||2113|2059",
+"livingrental|1||2475|1016",
+"fd.estetica|2||2137|4289",
+"cabanaslasmaras|5||2258|1302",
+"salonolimpus|1||2419|5627",
+"atheneacentrodeestetica|2||2099|1529",
+"lavalle.odontologia|7||2006|2950",
+"margaritasalondeeventos|1||2315|1566",
+"bischoffinmobiliaria|6||2090|3496",
+"otromundoreal|5||2145|4363",
+"guapas.centrodeestetica|2||2019|5898",
+"bs.as.eventos|1||2248|1864",
+"mardelpilatess|0|Mar del Plata|6963|1095",
+"roblespintureria|3|San Juan|6914|3634",
+"samartinoautomotores|4|Tandil|5909|5250",
+"floresirongym|0|Flores, CABA|6531|2126",
+"pilates_laplata|0|La Plata|6422|2189",
+"animalia_vetposadas|8|Posadas|6194|3640",
+"sqlrosario|3|Rosario|5048|1078",
+"areafitness.lamadrid|0|Lomas de Zamora|6397|2631",
+"automotoressanjuan_oficial|4|San Juan|5538|2915",
+"aixgym|0|Santa Fe|6364|2406",
+"rpmgym_moreno|0|Moreno|6348|5097",
+"xa.muebles|3|Mar del Plata|4698|2948",
+"complejo_360padel|9|Mar del Plata|5368|5421",
+"studio_pilates_la_plata_|0|La Plata|6337|4760",
+"paranaautomotores_|4|Paraná|3315|1735",
+"cleverfitarg|0|Mar del Plata|6220|2057",
+"durlock_laplata|3|La Plata|4058|2991",
+"veterinariamdp_aismael|8|Mar del Plata|5972|1110",
+"naturagym.riocuarto|0|Río Cuarto|5836|1822",
+"egr.rosario|0|Rosario|5818|2331",
+"academia.mma.ar|10|Misiones|5287|1120",
+"andesrafting|11|Potrerillos, Mendoza|3061|3351",
+"comfortcarlaplata|4|La Plata|2941|2137",
+"entrepisosrosario|3|Rosario|3626|5165",
+"fitnesscenter.bahia|0|Bahía Blanca|5775|6125",
+"progymnqn|0|Neuquén|5720|1499",
+"pilecor|3|Córdoba|3572|2528",
+"4evergym.cr|0|Comodoro Rivadavia|5700|6785",
+"entreriosautos|4|Entre Ríos|2834|2297",
+"clinicaveterinarialaplata|8|La Plata|5659|3844",
+"millenniumavellaneda|0|Avellaneda|5501|1943",
+"neoluz_santafe|3|Santa Fe|3185|2913",
+"titanium.tucuman|0|Tucumán|5437|1127",
+"dmgautomotores|4|Olavarría|2488|3169",
+"equilibrio.gimnasio.goya|0|Goya, Corrientes|5368|1782",
+"puntofitmdp|0|Mar del Plata|5349|7544",
+"plateasneuquen|3|Neuquén|2593|3998",
+"sanmiguelf5|9|San Miguel|2323|3283",
+"livegymgoya|0|Goya, Corrientes|5276|2254",
+"polarizados_cordoba|4|Córdoba|2429|1743",
+"lacesiravet|8|Río Cuarto|4137|1797",
+"galenogym|0|Necochea|5184|3483",
+"aberturascentrorosario|3|Rosario|2177|1561",
+"hammer.junin|0|Junín|5135|1332",
+"opengym.merlo|0|Merlo, Buenos Aires|5036|2142",
+"tecnalco_mendoza|3|Mendoza|2123|2185",
+"olavarria_automotores|4|Olavarría|2317|1105",
+"base56gym|0|La Plata|4985|1590",
+"gymelclub.tandil|0|Tandil|4942|3951",
+"mundomamparas8|3||6994|2873",
+"geogym_pergamino|0|Pergamino|4925|4229",
+"vet.juliaboeri.mdp|8|Mar del Plata|3859|1860",
+"sanluisbikermotos|4|San Luis|2091|1129",
+"contrologiatucuman|0|Tucumán|4763|2490",
+"carpinteria_a.m|3||6837|1129",
+"pilatesfusion.tuc|0|Tucumán|4748|2222",
+"gimnasioclubmoron|0|Morón|4720|3577",
+"castellazzijunin|4|Junín|2087|1135",
+"funcionalfit.roo|0|Monte Grande|4676|1049",
+"corralonsantaclara|3||6588|1471",
+"corpo360.gym.yb|0|Yerba Buena, Tucumán|4481|4270",
+"arteypasioncba|10|Córdoba|4632|2813",
+"elcoliseopadel|9||6743|2272",
+"merakirafting|11||5337|4794",
+"veterinariadelsurmdp|8|Mar del Plata|2623|1816",
+"boxster_polarizados|4|Rosario|2052|7111",
+"meganewsalta|0|Salta|4347|2910",
+"quebracho.home|3||6574|3838",
+"hpgympilar|0|Pilar|4242|5122",
+"teseo_gym_rosario|0|Rosario|4188|4941",
+"corralonlarivera|3||6297|1660",
+"pulidos_mingue|4||6646|2245",
+"arenas_gym_rosario|0|Rosario|4155|5187",
+"gymcenter_|0|Pergamino|4132|6592",
+"centromascota.rio4|8|Río Cuarto|2517|3419",
+"piletas_facundo|3||5939|3518",
+"gogym.lp|0|La Plata|4076|3704",
+"ibmmotors.argentina|4||6149|1003",
+"fitnessclubgoya|0|Goya, Corrientes|3960|2273",
+"castellaniaberturas|3||5422|1854",
+"gimnasio_oasis|0|Monte Grande|3880|1781",
+"estudioflexopilates|0|Mendoza|3609|1617",
+"raina.automotores|4||6069|1623",
+"horusgymtuc|0|Tucumán|3517|2341",
+"piletas_reparaciones_brunetti|3||5411|3281",
+"veterinaria_elcaburei|8|Santa Fe|2050|1531",
+"kingdomviedma|0|Viedma|3427|2982",
+"ilquattrocomplejo|9||4738|4679",
+"aerogymsf|0|Santa Fe|3405|1562",
+"oliveroautomotores|4||5853|5582",
+"estudiod3b|3||5321|1102",
+"polkgym|0|Rosario|3360|5010",
+"costabox_|0|Posadas|3249|1008",
+"artsillones|3||5270|4691",
+"automotoresmr|4||5577|2776",
+"kulma.gym|0|Pergamino|3220|5469",
+"elveteencasa|8||6754|2991",
+"fenixgym_lanus|0|Lanús|3203|2409",
+"placidosillones|3||5269|3338",
+"gymquilmes|0|Quilmes|3127|1098",
+"bpcar.usados|4||4774|3095",
+"goldgymtucuman|0|Tucumán|3022|1043",
+"norte.pilates|0|Tucumán|2998|3793",
+"alum.ev|3||4921|7574",
+"institutoartedance|10||5494|1814",
+"sonrio_aventuras|11||4346|4537",
+"centroactivomerlo|0|Merlo, San Luis|2998|2270",
+"rosalesautomotores|4||4393|2432",
+"sanjuanpilates|0|San Juan|2924|3260",
+"aviveterinaria|8||3776|1507",
+"stilomuebles|3||4892|2073",
+"wondergymmoron|0|Morón|2902|1651",
+"universofitness.2y3|0|Posadas|2876|3947",
+"complejoracing|9||3245|4570",
+"mr_buenosaires|4||3995|1534",
+"fotia.mueblesindustriales|3||4821|3664",
+"gymsport.time|0|Santa Rosa|2840|3091",
+"sanrafaelfitnessgym|0|San Rafael, Mendoza|2735|3438",
+"almacendemuebless|3||4702|2448",
+"citagym_mercedes|0|Mercedes, Buenos Aires|2726|2925",
+"adasa.accesorios|4||3830|1041",
+"medexvet|8||3415|1366",
+"vitapilatesneuquen|0|Neuquén|2588|1462",
+"viviendas.losnogales|3||4599|2212",
+"sportsgymbahia|0|Bahía Blanca|2502|1788",
+"lubricentroroman|4||3807|2523",
+"gimnasiofusionmdp|0|Mar del Plata|2435|1739",
+"gimnasiocenad|0|Santa Fe|2339|2570",
+"lomasartmuebles|3||4452|7202",
+"mysticalpilates|0|Quilmes|2328|1056",
+"tiendanimalpetshop|8||3246|2360",
+"munoz.automotores|4||3676|1749",
+"gladiadoresfitnesscomodoro|0|Comodoro Rivadavia|2301|1945",
+"ivanacolchoneria|3||4422|1350",
+"meraki.espacio.dm|0|Adrogué|2189|1010",
+"gimnasio_moreno|0|Moreno|2108|1991",
+"vidalumaberturas|3||4204|1189",
+"cars_polarizados_|4||3657|1108",
+"clublascurvas|9||2756|2281",
+"fitnesssalonsalta|0|Salta|2079|2218",
+"coopefriocuarto|0|Río Cuarto|2061|1670",
+"dormicentro.colchones.ar|3||4150|1747",
+"emmervet|8||3197|3342",
+"universopilatesclasico|0|Mendoza|2052|1407",
+"gioda.automotores|4||3652|1220",
+"gimnasiobw|0||6805|6127",
+"jmestudio1|10||4776|5097",
+"rutayaventuraviajes|11||4342|1091",
+"3aconstructora|3||4089|2881",
+"saludymovimientopilates|0||6332|1495",
+"lang_gym|0||6307|3966",
+"automotores9dejulio|4||3650|6034",
+"gimnasiotiamaria|0||6237|5618",
+"alu.libertad|3||3971|4839",
+"run_gimnasio|0||6013|7610",
+"pets_mart_veterinaria|8||3038|1706",
+"romatrainingclub|0||5753|2696",
+"repuestosya.arg|4||3580|1640",
+"mitiendamueble|3||3678|3898",
+"p.m.gym|0||5434|1734",
+"cftemplebox_|0||5329|1649",
+"aberturasag|3||3643|1345",
+"sb_detailshop|4||3525|1655",
+"up_gym|0||5202|7659",
+"complejocenter|9||2498|1236",
+"gym.evolution.fitness|0||5156|6064",
+"vtr_centromedicoveterinario|8||2726|1407",
+"viviendasroble|3||3626|4726",
+"mazovia_gimnasio|0||5142|3603",
+"rectaautomotores|4||3426|1840",
+"anubis.gym|0||4860|6427",
+"fitfam_integral|0||4834|1279",
+"duoarquitectura|3||3305|4903",
+"body.fitnessyestetica|0||4672|3784",
+"automotores.solis|4||3379|1339",
+"gimnasiofitup|0||4504|4340",
+"arquitectura.fam|3||3235|2198",
+"veterinarianuevaestrada|8||2541|1176",
+"mr.garage_gym|0||4492|4042",
+"breathe_wellness_studio|0||4320|2385",
+"neumaticos_el_triangulo|4||3085|2025",
+"vidrieriadinleo|3||3092|4023",
+"plenitudpilatesok|0||4318|1020",
+"ringo_gym|0||4168|1605",
+"charpintero|3||3056|3957",
+"trainingupgym|0||4160|5819",
+"automotores.roez|4||2955|4600",
+"airestudiodanza|10||3862|1669",
+"padelcenter__|9||2391|2360",
+"belviso.rafting|11||4265|4241",
+"federicoguzmanveterinario|8||2537|5723",
+"gym.werm|0||4147|3940",
+"iaia_deco|3||2990|1244",
+"altosroca|0||4058|2098",
+"la_roca_automotores|4||2657|3092",
+"altosdebalcarcegym|0||3952|1502",
+"bodynamic.tumomento|0||3653|1535",
+"vitcristales|3||2983|1647",
+"delbarrio.gym|0||3651|2134",
+"tallerautomotrizargentina|4||2657|4243",
+"veterinariaadaro|8||2495|5121",
+"cesarangelinopilatesok|0||3470|2203",
+"garabicasas|3||2927|4506",
+"aero.pilates|0||3390|2704",
+"grow.gym|0||3373|1403",
+"rossi_automotores|4||2636|2394",
+"arkonconstructora|3||2870|2224",
+"loscedrosgimnasio|0||3311|3918",
+"horusfitnesscenter|0||3309|5724",
+"bigmar_comercial|3||2856|1339",
+"adrenalina.centroentrenamiento|0||3298|1679",
+"med.veterinario_en_tu_casa|8||2437|6173",
+"lumaxcarwash|4||2601|1486",
+"upper.gym|0||3041|1615",
+"lostiloscd|9||2111|1811",
+"mundocortinasar|3||2826|2529",
+"indoorclub|0||3029|3234",
+"squatgimnasio|0||2851|3329",
+"santosautomotores_|4||2403|1607",
+"clubfitness.bb|0||2780|7537",
+"a.s.herreriaok|3||2626|6274",
+"pilatesmilemoreno|0||2775|2260",
+"centroveterinariooeste|8||2283|2535",
+"patinoautomotores|4||2114|7602",
+"sinergia.gym|0||2674|1792",
+"fabricadehogares|3||2618|1562",
+"estacion_hiit|0||2608|2676",
+"wellness.gym|0||2542|1400",
+"tapiceria_javier1|3||2368|4230",
+"cuelloautomotores|4||2058|2089",
+"balletestudiobg|10||2839|5478",
+"pescayexcursionessanjavier|11||4237|7413",
+"arenagymm|0||2509|1359",
+"puestapuntoo|0||2416|1302",
+"dermatologiaveterinaria.andrea|8||2150|4721",
+"durlocklosamigos|3||2147|1851",
+"apachegym_|0||2329|1092",
+"santa.ana.autos.martinstrauss|4||2045|1032",
+"gimnasio_st|0||2284|3108",
+"complejof5|9||2089|4032",
+"mobilisamoblamientos|3||2124|1097",
+"ibizagym.ok|0||2247|1574",
+"the.pilates.studio|0||2233|1313",
+"marconautomotores|4||2025|4422",
+"gimnasiomuevetefitness|0||2232|2604",
+"monterovidrios|3||2114|1933",
+"manzitos.petshop|8||2117|3464",
+"elparralgimnasio|0||2216|1065",
+"fisico_gym|0||2167|1166",
+"vsautomotores|4||2021|1928",
+"_el.tucan_|3||2068|7373",
+"sanmartingym|0||2162|3833",
+"mary.beauty.rosario|12|Rosario|6797|3431",
+"cervezasrosario|15|Rosario|4170|2656",
+"grafica.seta|16||6541|7438",
+"panaderialosandes.maschwitz|17|Maschwitz|3166|4458",
+"barberos_rosario|12|Rosario|6786|1041",
+"ms.servicios.ros|18||4916|2879",
+"buongiorno.bf|19|General Pico|3831|1938",
+"colegiointegraldelhuerto|20||5166|2175",
+"natacion.marianela.donofrio|21||2223|1310",
+"estilistasdelpaseo|12|Rosario|3870|4703",
+"commers_seguridad|22||2318|6607",
+"sushiumami.nqn|15|Neuquén|3631|2211",
+"dqfotografo|16||4748|2648",
+"vertebienlanus|12|Lanús|3566|1403",
+"mariatoscanatuc|17|Tucumán|2424|1198",
+"santos.peluqueria|12|San Juan|2545|1806",
+"bicicleteria.laser|23||2020|2302",
+"fusion.sushi.nqn|15|Neuquén|3547|1353",
+"estudiocontable_az|24||3504|3709",
+"graficapointargentina|16||4312|7502",
+"viveronaturaleza|25||4381|4771"];
+const base=RAW.map(s=>{const[h,r,c,n,f]=s.split('|');return{h,r:RUB[r],c,n:+n,f:+f}});
+const E={pend:'Sin seguir',seg:'Seguido, esperando',lead:'Para escribirle',esc:'Le escribí',resp:'Respondió',cli:'Cliente',no:'No me siguió',baja:'No compró',desc:'No me sirve'};
+const MSG='¡Hola! Vi su perfil y me gustó lo que hacen. Soy de ZEK, hacemos páginas web para negocios. Vi que no tienen una a la vista y se me ocurrieron un par de ideas para ustedes. ¿Les muestro un ejemplo, sin compromiso?';
+const DIAS=5,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),mil=n=>Number(n).toLocaleString('es-AR');
+const ls={g(k,d){try{return JSON.parse(localStorage.getItem('zek-'+k))??d}catch{return d}},s(k,v){try{localStorage.setItem('zek-'+k,JSON.stringify(v))}catch{}}};
+let R={},P=ls.g('pend',{}),db=null,listo=false,vista='seguir',ult=null,extra=false,cuantos=40,actual='',luego=[],ocupado={},fallo='';
+const id=h=>'n-'+h.replace(/\./g,'-'),est=h=>{const i=id(h);return i in P?P[i]:R[i]},de=h=>est(h)?.e||'pend';
+const aj=()=>('ajustes' in P?P.ajustes:R.ajustes)||{};
+const todos=()=>{const v=new Set(base.map(o=>o.h)),x=[];for(const i of new Set([...Object.keys(R),...Object.keys(P)])){const o=i in P?P[i]:R[i];if(!o?.c||!i.startsWith('n-'))continue;const h=i.slice(2).replace(/-/g,'.');if(!v.has(h))x.push({h,r:'Agregado por mí',c:'',n:0,f:0})}return x.concat(base)};
+
+/* Guardado: todo pasa por una cola local, así nada se pierde al saltar a Instagram */
+async function sube(i){
+  if(!db||ocupado[i])return;ocupado[i]=1;
+  try{while(i in P){const v=P[i],d=db.doc('estado/'+i);v?await d.set(v):await d.delete();if(P[i]===v){v?R[i]=v:delete R[i];delete P[i];ls.s('pend',P)}}fallo=''}
+  catch(e){fallo='No se pudo guardar en tu cuenta. Quedó guardado en este dispositivo y se reintenta solo.';setTimeout(()=>sube(i),15000)}
+  ocupado[i]=0;estado()}
+function pon(i,v){P[i]=v;ls.s('pend',P);sube(i)}
+function marca(h,cambio,texto){const a=est(h)||null;ult={h,a,texto};const v=cambio&&{...(a||{}),...cambio,u:Date.now()};
+  pon(id(h),!v||v.e==='pend'?(a?.c?{c:1,e:'pend',u:Date.now()}:null):v)}
+function estado(){const solo=!db&&listo,m=fallo||(solo?'Ahora se guarda solo en este dispositivo. Si ya lo usaste en otro, esperá a que conecte para no repetir negocios.':'');
+  $('av').hidden=!m;$('av').firstChild.textContent=m;$('red').textContent=!listo?'Cargando…':solo?'En este dispositivo':Object.keys(P).length?'Guardando…':'Guardado'}
+
+const mismo=(a,b)=>new Date(a).toDateString()===new Date(b).toDateString();
+const url=h=>'https://www.instagram.com/'+encodeURIComponent(h)+'/';
+const link=h=>`<a class="h" href="${url(h)}" target="_blank" rel="noopener">@${esc(h)}</a>`;
+const dato=o=>esc([o.r,o.c,o.n?mil(o.n)+' seguidores':''].filter(Boolean).join(' · '));
+const haceD=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<1?'hoy':d===1?'hace 1 día':`hace ${d} días`};
+const vac=(t,p)=>`<div class="vac"><h2>${t}</h2><p>${p}</p></div>`;
+
+function cola(){const r=$('rubro').value;let l=todos().filter(o=>de(o.h)==='pend'&&(!r||o.r===r));
+  if($('orden').value==='d'){const p=o=>o.f>7200||!o.n?0:o.f/o.n;l.sort((a,b)=>p(b)-p(a))}
+  return l.filter(o=>!luego.includes(o.h)).concat(luego.map(h=>l.find(o=>o.h===h)).filter(Boolean))}
+function dibuja(){
+  estado();
+  const T=todos(),rev=T.filter(o=>de(o.h)==='seg'),lis=rev.filter(o=>Date.now()-est(o.h).t>=DIAS*864e5).sort((a,b)=>est(a.h).t-est(b.h).t),ven=T.filter(o=>/^(lead|esc|resp|cli)$/.test(de(o.h)));
+  const n={seguir:0,revisar:listo?lis.length:0,escribir:listo?ven.filter(o=>de(o.h)==='lead').length:0,todos:0};
+  $('nav').innerHTML=Object.entries({seguir:'Seguir',revisar:'Revisar',escribir:'Escribir',todos:'Todos'}).map(([k,t])=>`<button data-v="${k}" aria-current="${k===vista}"><span>${t}${n[k]?`<b>${n[k]}</b>`:''}</span></button>`).join('');
+  for(const k in n)$('v-'+k).hidden=k!==vista;
+  $('des').hidden=!ult;if(ult)$('des').firstChild.textContent=ult.texto;
+  if(!listo)return;
+  if(vista==='seguir'){
+    const meta=aj().meta||25,hoy=T.filter(o=>est(o.h)?.t&&mismo(est(o.h).t,Date.now())).length,l=cola(),o=l[0];
+    $('meta').value=meta;$('hoy').innerHTML=`${hoy} <small>de ${meta}</small>`;
+    $('tics').innerHTML=Array.from({length:meta},(_,i)=>`<i class="${i<hoy?'x':''}"></i>`).join('');
+    const c=$('carta');let k,h;
+    if(!o){k='fin';h=`<h2>No queda ninguno acá</h2><p class="sub">${$('rubro').value?'Elegí otro rubro para seguir.':'Seguiste toda la lista. Podés agregar negocios nuevos en Todos.'}</p>`}
+    else if(hoy>=meta&&!extra){k='meta';h=`<h2>Listo por hoy</h2><p class="sub">Llegaste a tu meta. Seguí mañana, así Instagram no te limita la cuenta. Quedan ${mil(l.length)}.</p><div class="par"><button data-a="extra">Seguir algunos más</button></div>`}
+    else{k=o.h;h=`<div class="sub">${esc([o.r,o.c].filter(Boolean).join(' · '))}</div><h2>@${esc(o.h)}</h2>${o.n?`<div class="duo"><div><b class="num">${mil(o.n)}</b><span>seguidores</span></div><div><b class="num">${mil(o.f)}</b><span>seguidos</span></div></div>`:''}
+      <a class="b p" data-a="seguir" data-h="${esc(o.h)}" href="${url(o.h)}" target="_blank" rel="noopener">Abrir y seguir</a><div class="par"><button data-a="luego" data-h="${esc(o.h)}">Más tarde</button><button data-a="desc" data-h="${esc(o.h)}">No me sirve</button></div>`}
+    if(c.dataset.k!==k+meta+l.length){c.innerHTML=h;if(actual&&actual!==k){c.classList.remove('entra');void c.offsetWidth;c.classList.add('entra')}actual=k;c.dataset.k=k+meta+l.length}
+    $('luego').innerHTML=o&&k===o.h?l.slice(1,4).map(x=>`<li><b>@${esc(x.h)}</b><span>${esc(x.r)}</span></li>`).join('')+`<li><span>Quedan ${mil(l.length)} para seguir</span></li>`:'';
+  }
+  if(vista==='revisar'){
+    const x=T.map(o=>est(o.h)).filter(Boolean),si=x.filter(o=>o.b===1).length,no=x.filter(o=>o.b===0).length;
+    $('res').innerHTML=[[rev.length-lis.length,'todavía esperando'],[si,'te siguieron'],[si+no?Math.round(si/(si+no)*100)+'%':'–','devuelve el follow']].map(([a,b])=>`<div><b class="num">${a}</b><span>${b}</span></div>`).join('');
+    const pr=rev.length&&Math.min(...rev.map(o=>est(o.h).t))+DIAS*864e5;
+    $('l-revisar').innerHTML=lis.slice(0,10).map(o=>`<div class="it">${link(o.h)}<p>${dato(o)} · seguido ${haceD(est(o.h).t)}</p><div class="ac"><button class="si" data-a="si" data-h="${esc(o.h)}">Me siguió</button><button class="ng" data-a="no" data-h="${esc(o.h)}">No me siguió</button><button data-a="igual" data-h="${esc(o.h)}">No, le escribo igual</button></div></div>`).join('')+(lis.length>10?`<p class="sub">Y ${lis.length-10} más después de estos.</p>`:'')||
+      vac('Nada para revisar',pr?`Los próximos aparecen el ${new Date(pr).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})}. Si alguno te sigue antes, cambialo en Todos.`:'Cuando sigas negocios, a los 5 días aparecen acá.');
+  }
+  if(vista==='escribir'){
+    const B={lead:h=>`<a class="b p" data-a="copia" data-h="${h}" href="${url(h)}" target="_blank" rel="noopener">Copiar mensaje y abrir</a><button data-a="esc" data-h="${h}">Ya le escribí</button>`,esc:h=>`<button class="si" data-a="resp" data-h="${h}">Me respondió</button><button class="ng" data-a="baja" data-h="${h}">No contestó</button>`,resp:h=>`<button class="si" data-a="cli" data-h="${h}">Cerré la venta</button><button class="ng" data-a="baja" data-h="${h}">No quiso</button>`,cli:()=>''};
+    $('l-escribir').innerHTML=['resp','lead','esc','cli'].map(e=>{const l=ven.filter(o=>de(o.h)===e).sort((a,b)=>(est(a.h).u||0)-(est(b.h).u||0));return l.length?`<h3>${{resp:'Te respondieron',lead:'Para escribirles',esc:'Esperando respuesta',cli:'Clientes'}[e]} (${l.length})</h3>`+l.slice(0,e==='lead'?10:50).map(o=>`<div class="it">${link(o.h)}<p>${dato(o)}${e==='esc'?' · le escribiste '+haceD(est(o.h).u):''}</p><div class="ac">${B[e](esc(o.h))}</div></div>`).join(''):''}).join('')||vac('Todavía no hay nadie','Cuando en Revisar marques que alguien te siguió, aparece acá para escribirle.');
+    if(document.activeElement!==$('msg')&&!$('msg').dataset.t)$('msg').value=aj().msg||MSG;
+  }
+  if(vista==='todos')lista(T)}
+function lista(T=todos()){const q=$('q').value.trim().toLowerCase().replace(/^@/,''),f=$('fe').value,l=T.filter(o=>(!f||de(o.h)===f)&&(!q||(o.h+' '+o.r+' '+o.c).toLowerCase().includes(q)));
+  $('l-todos').innerHTML=`<p class="sub">${mil(l.length)} negocios</p>`+l.slice(0,cuantos).map(o=>`<div class="fila"><div><a href="${url(o.h)}" target="_blank" rel="noopener">@${esc(o.h)}</a><small>${dato(o)}</small></div><select data-h="${esc(o.h)}" aria-label="Estado de ${esc(o.h)}">${Object.entries(E).map(([k,t])=>`<option value="${k}"${k===de(o.h)?' selected':''}>${t}</option>`).join('')}</select></div>`).join('')+(l.length>cuantos?'<div class="par"><button data-a="mas">Ver más</button></div>':'')}
+
+document.addEventListener('click',ev=>{
+  const v=ev.target.closest('[data-v]');if(v){vista=v.dataset.v;ult=null;scrollTo(0,0);return dibuja()}
+  const b=ev.target.closest('[data-a]');if(!b)return;const h=b.dataset.h,a=b.dataset.a;
+  if(a==='seguir'){if(de(h)!=='pend'){ev.preventDefault();return}marca(h,{e:'seg',t:Date.now()},`Seguiste a @${h}`);luego=luego.filter(x=>x!==h);setTimeout(dibuja,250);return}
+  if(a==='copia'){const t=aj().msg||MSG,m=x=>{ult={texto:x};dibuja();$('undo').hidden=true};try{navigator.clipboard.writeText(t).then(()=>m('Mensaje copiado. Pegalo en el chat.'),()=>m('No se pudo copiar. El mensaje está abajo, en Cambiar el mensaje.'))}catch{m('No se pudo copiar. El mensaje está abajo, en Cambiar el mensaje.')}return}
+  if(a==='extra')extra=true;
+  if(a==='mas')cuantos+=40;
+  if(a==='luego'){luego=luego.filter(x=>x!==h).concat(h);ult=null}
+  const M={desc:[{e:'desc'},'Sacaste a'],si:[{e:'lead',b:1},'Te siguió'],no:[{e:'no',b:0},'No te siguió'],igual:[{e:'lead',b:0},'Para escribirle a'],esc:[{e:'esc'},'Le escribiste a'],resp:[{e:'resp'},'Te respondió'],cli:[{e:'cli'},'Venta cerrada con'],baja:[{e:'baja'},'Sin venta con']}[a];
+  if(M)marca(h,M[0],`${M[1]} @${h}`);
+  dibuja()});
+$('carta').onanimationend=()=>$('carta').classList.remove('entra');
+$('undo').onclick=()=>{if(ult?.h)pon(id(ult.h),ult.a);ult=null;dibuja()};
+new MutationObserver(()=>{if(ult?.h)$('undo').hidden=false}).observe($('des').firstChild,{childList:true});
+document.addEventListener('change',ev=>{const t=ev.target;
+  if(t.id==='meta')pon('ajustes',{...aj(),meta:+t.value});
+  else if(t.id==='rubro'||t.id==='orden')ls.s(t.id,t.value);
+  else if(t.id==='fe')cuantos=40;
+  else if(t.dataset.h){const h=t.dataset.h,e=t.value,a=est(h)||{},c={e};if(!/pend|desc/.test(e)&&!a.t)c.t=Date.now();if(e==='no')c.b=0;if(e==='lead'&&a.b===undefined)c.b=1;marca(h,c,`@${h}: ${E[e]}`)}
+  else return;dibuja()});
+$('q').oninput=()=>{cuantos=40;lista()};
+$('msg').oninput=()=>{$('msg').dataset.t=1;ls.s('borr',$('msg').value)};
+$('gmsg').onclick=()=>{pon('ajustes',{...aj(),msg:$('msg').value.trim()||MSG});delete $('msg').dataset.t;ls.s('borr','');ult={texto:'Mensaje guardado'};dibuja();$('undo').hidden=true};
+$('nuevos').value=ls.g('nuevos','');$('nuevos').oninput=()=>ls.s('nuevos',$('nuevos').value);
+$('gnue').onclick=()=>{const ya=new Set(todos().map(o=>o.h));let n=0,rep=0;
+  for(const r of $('nuevos').value.split(/[\s,]+/)){const m=r.trim().toLowerCase().match(/^(?:(?:https?:\/\/)?(?:www\.)?instagram\.com\/|@)?([a-z0-9._]{2,30})(?:[/?].*)?$/);if(!m)continue;const h=m[1];if(ya.has(h)){rep++;continue}ya.add(h);pon(id(h),{c:1,e:'pend',u:Date.now()});n++}
+  $('nuevos').value='';ls.s('nuevos','');ult={texto:`Agregaste ${n}.${rep?` ${rep} ya estaban.`:''}`};dibuja();$('undo').hidden=true};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)dibuja()});
+
+$('rubro').innerHTML='<option value="">Todos</option>'+RUB.map(r=>`<option>${esc(r)}</option>`).join('')+'<option>Agregado por mí</option>';
+$('fe').innerHTML='<option value="">Todos</option>'+Object.entries(E).map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
+$('rubro').value=ls.g('rubro','');$('orden').value=ls.g('orden','v');
+const bo=ls.g('borr','');if(bo){$('msg').value=bo;$('msg').dataset.t=1}
+dibuja();
+const abre=()=>{if(!listo){listo=true;dibuja()}},reloj=setTimeout(abre,10000);
+(async()=>{
+  const d=window.claude?.use?await window.claude.use('db').catch(()=>null):null;
+  if(!d){clearTimeout(reloj);return abre()}
+  d.collection('estado').limit(1000).onSnapshot(s=>{
+    if(s.metadata.fromCache&&!s.docs.length)return;
+    const n={};for(const x of s.docs)n[x.id]=x.data();R=n;
+    if(!s.metadata.fromCache){clearTimeout(reloj);if(!db){db=d;Object.keys(P).forEach(sube)}abre();dibuja()}
+  },()=>{clearTimeout(reloj);fallo='Se cortó la conexión con tu cuenta. Cerrá y volvé a abrir la página.';abre();dibuja()});
+})();
+}
+</script>
+</body>
+</html>
