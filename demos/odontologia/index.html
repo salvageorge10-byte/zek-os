@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Nácar odontología</title>
+<meta name="claude:search" content="Sitio de muestra de un consultorio odontológico ficticio. Al bajar, una boca en 3D endereza sus dientes con brackets, se aclara y arma un implante por partes. Incluye tratamientos, primera visita, equipo, preguntas y un pedido de turno que escribe el mensaje de WhatsApp. Colores rosa, vino y azul. Web de dentista, landing dental.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ortodoncia, estética dental e implantes. Sitio de muestra.">
+<meta name="theme-color" content="#f7a9a7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#tratamientos">Ir a los tratamientos</a>
+<canvas id="boca" aria-hidden="true"></canvas>
+
+<header id="barra">
+  <a class="marca" href="#inicio" aria-label="Nácar, ir al inicio"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3c0 12 8 19 18 19S38 15 38 3c-3 0-4 2-6 2s-3-2-6-2-4 2-6 2-3-2-6-2-4 2-6 2-3-2-6-2Z"/></svg>Nácar</a>
+  <nav aria-label="Principal"><a href="#tratamientos">Tratamientos</a><a href="#visita">Primera visita</a><a href="#equipo">Equipo</a><a href="#preguntas">Preguntas</a></nav>
+  <a class="boton" href="#turno">Pedir turno</a>
+</header>
+
+<main>
+<section class="escena" id="inicio">
+  <div class="fijo">
+    <h1>Bajá y enderezá esta sonrisa</h1>
+    <div class="lado">
+      <p>Ortodoncia, estética dental e implantes en Buenos Aires. Te mostramos cómo funciona cada uno antes de que te sientes en el sillón.</p>
+      <a class="boton" href="#turno">Pedir turno</a>
+    </div>
+  </div>
+</section>
+
+<section class="escena" id="ortodoncia">
+  <div class="fijo"><div class="texto">
+    <h2>Los brackets mueven cada diente de a poco</h2>
+    <p>El arco de metal quiere volver a su forma y arrastra los dientes con él. En cada control, una vez por mes, lo ajustamos y seguimos.</p>
+    <div class="medidor" aria-hidden="true"><b id="mes">Mes 1</b><i><u id="mesBarra"></u></i><small>Ejemplo de un caso de 18 meses. El tuyo puede ser más corto o más largo.</small></div>
+    <a class="enlace" href="#turno" data-elige="t-orto">Preguntar por ortodoncia</a>
+  </div></div>
+</section>
+
+<section class="escena" id="estetica">
+  <div class="fijo"><div class="texto">
+    <h2>El blanco se elige con una guía, no a ojo</h2>
+    <p>Comparamos tus dientes con una escala de 16 tonos y acordamos hasta dónde llegar. Las coronas y los arreglos no cambian de color, por eso los revisamos antes.</p>
+    <div class="medidor" aria-hidden="true"><b id="tono">Tono A3,5</b><div id="guia"></div><small>De más claro a más oscuro. El resultado depende de cada diente.</small></div>
+    <a class="enlace" href="#turno" data-elige="t-est">Preguntar por blanqueamiento</a>
+  </div></div>
+</section>
+
+<section class="escena" id="implantes">
+  <div class="fijo"><div class="texto">
+    <h2>Un implante son tres piezas</h2>
+    <ol id="partes">
+      <li><b>Implante</b><span>Un tornillo de titanio que ocupa el lugar de la raíz. El hueso tarda unos meses en unirse a él.</span></li>
+      <li><b>Pilar</b><span>El conector que asoma por la encía y sostiene la pieza nueva.</span></li>
+      <li><b>Corona</b><span>El diente que se ve, hecho con la forma y el color de los de al lado.</span></li>
+    </ol>
+    <a class="enlace" href="#turno" data-elige="t-imp">Preguntar por implantes</a>
+  </div></div>
+  <div id="marcas" aria-hidden="true"><span data-p="corona">Corona</span><span data-p="pilar">Pilar</span><span data-p="implante">Implante</span></div>
+</section>
+
+<section class="banda" id="tratamientos">
+  <div class="cabeza"><h2>Todo lo que hacemos</h2><p>Tocá un tratamiento para ver en qué consiste y cuántas visitas suele llevar.</p></div>
+  <div id="lista"></div>
+</section>
+
+<section class="banda rosa" id="visita">
+  <div class="cabeza"><h2>Tu primera visita dura 50 minutos</h2><p>Salís sabiendo qué tenés, qué conviene hacer y cuánto cuesta. Ese día no empezamos ningún tratamiento, salvo que vengas con dolor.</p></div>
+  <ol id="minutos">
+    <li style="--m:10"><b>10 min</b><strong>Charla</strong><span>Qué te molesta, qué remedios tomás y qué te gustaría cambiar.</span></li>
+    <li style="--m:15"><b>15 min</b><strong>Fotos y radiografía</strong><span>Miramos toda la boca, no solo el diente que duele.</span></li>
+    <li style="--m:15"><b>15 min</b><strong>Lo vemos juntos</strong><span>En la pantalla, diente por diente y en palabras simples.</span></li>
+    <li style="--m:10"><b>10 min</b><strong>Plan y presupuesto</strong><span>Por escrito, con opciones y en orden de urgencia.</span></li>
+  </ol>
+</section>
+
+<section id="ventana"><div class="marco"><img src="fotos/explica.webp" width="1400" height="1050" alt="Un odontólogo le muestra a una paciente su radiografía en la pantalla del consultorio"></div></section>
+
+<section class="banda" id="equipo">
+  <div class="cabeza"><h2>Siempre te atiende la misma persona</h2><p>Cada especialista sigue tu caso de principio a fin. Si hace falta otro, lo charlan entre ellos y te lo cuentan.</p></div>
+  <div class="gente">
+    <ul>
+      <li><strong>Dra. Julia Ferrante</strong><span>Ortodoncia</span><small>Lunes, miércoles y viernes</small></li>
+      <li><strong>Dr. Tomás Aguirre</strong><span>Implantes y cirugía</span><small>Martes y jueves</small></li>
+      <li><strong>Dra. Carla Benítez</strong><span>Estética y odontología general</span><small>Lunes a jueves</small></li>
+      <li><strong>Dr. Nicolás Sosa</strong><span>Chicos y adolescentes</span><small>Miércoles y sábados</small></li>
+    </ul>
+    <img src="fotos/manos.webp" width="900" height="1350" loading="lazy" alt="Profesional con barbijo y cofia trabajando con un paciente">
+    <img src="fotos/sala.webp" width="1200" height="800" loading="lazy" alt="Sala luminosa con dos sillones odontológicos junto a la ventana">
+  </div>
+</section>
+
+<section class="banda vino" id="miedo">
+  <h2>Si te da miedo, decilo al pedir el turno</h2>
+  <div class="tratos">
+    <p><b>Levantás la mano y paramos.</b> Siempre, aunque falte poco.</p>
+    <p><b>Avisamos antes de cada paso.</b> Qué vas a sentir y cuánto dura.</p>
+    <p><b>Podés venir con alguien.</b> Se queda al lado tuyo todo el tiempo.</p>
+  </div>
+</section>
+
+<section class="banda" id="preguntas">
+  <h2>Lo que más nos preguntan</h2>
+  <div class="dudas">
+    <details open><summary>¿Atienden por obra social?</summary><p>Atendemos de forma particular y te damos la factura y los informes para que pidas el reintegro. Antes de empezar te conviene consultar con tu obra social qué cubre.</p></details>
+    <details><summary>¿Duele ponerse un implante?</summary><p>Se hace con anestesia local, así que durante la colocación no deberías sentir dolor. Los días siguientes puede haber molestia e hinchazón, y te indicamos qué tomar.</p></details>
+    <details><summary>¿El blanqueamiento da sensibilidad?</summary><p>Puede dar sensibilidad al frío, que suele irse en pocos días. Si ya la tenés, lo vemos antes y ajustamos el tratamiento.</p></details>
+    <details><summary>¿Se puede usar ortodoncia de adulto?</summary><p>Sí. Lo importante es que encías y hueso estén sanos. En muchos casos también se puede hacer con alineadores transparentes.</p></details>
+    <details><summary>¿Puedo pagar en cuotas?</summary><p>Los tratamientos largos se pagan por etapas. El presupuesto dice cuánto es cada una y cuándo se abona.</p></details>
+    <details><summary>Me duele hoy, ¿qué hago?</summary><p>Escribinos y elegí “Tengo dolor”. Guardamos lugar todos los días para urgencias. Si tenés fiebre, mucha hinchazón o te cuesta tragar o respirar, andá a una guardia.</p></details>
+  </div>
+</section>
+
+<section class="banda rosa" id="turno">
+  <div class="pedido">
+    <form id="form">
+      <h2>Pedí tu turno</h2>
+      <fieldset><legend>¿Qué necesitás?</legend><div class="fichas" id="motivos"></div></fieldset>
+      <fieldset><legend>¿Cuándo te queda bien?</legend><div class="fichas" id="horas"></div></fieldset>
+      <label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" placeholder="Nombre y apellido">
+      <label class="tilde" for="miedoso"><input type="checkbox" id="miedoso"> Me da un poco de miedo ir al dentista</label>
+    </form>
+    <div class="chat">
+      <p class="de">Así nos llega tu mensaje</p>
+      <p class="globo" id="mensaje" aria-live="polite"></p>
+      <button class="boton" type="submit" form="form">Enviar por WhatsApp</button>
+      <p id="aviso" role="status"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="escena" id="final">
+  <div class="fijo">
+    <p class="grande">Nos vemos en Nácar</p>
+    <div class="datos">
+      <p><b>Dónde</b>Calle de Muestra 555<br>Buenos Aires</p>
+      <p><b>Cuándo</b>Lunes a viernes, 9 a 19<br>Sábados, 9 a 13</p>
+      <p><b>Contacto</b>11 5555-0142<br>hola@nacar.example</p>
+    </div>
+    <p class="nota">Sitio de muestra. Nácar, su equipo y sus datos son ficticios. Fotos de Unsplash.</p>
+  </div>
+</footer>
+
+<script src="three.min.js"></script>
+<script src="boca.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
