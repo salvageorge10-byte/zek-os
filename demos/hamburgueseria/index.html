@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Trocha hamburguesas</title>
+<meta name="claude:search" content="Sitio de muestra de Trocha, una hamburguesería ficticia de tema ferroviario, en negro y naranja. El encabezado tiene una hamburguesa que se desarma: se sacan ingredientes, se eligen uno, dos o tres medallones y cambia el precio. Tiene tablero de promos por día y hora, un tren que trae las hamburguesas al bajar, carta con buscador, pedido por WhatsApp, reserva de mesa con boleto y tres locales.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Hamburguesas a la plancha en Palermo, Caballito y Quilmes. Armá la tuya, pedila por WhatsApp o reservá mesa.">
+<meta name="theme-color" content="#120d0a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Outfit:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="marca" viewBox="0 0 64 60"><path d="M4 25C4 11 16 3 32 3s28 8 28 22H4Z"/><path d="M0 31h64v4H0zM0 41h64v4H0z"/><path d="M7 29h6v18H7zM21 29h6v18h-6zM37 29h6v18h-6zM51 29h6v18h-6z"/><path d="M4 51h56c0 5-4 8-9 8H13c-5 0-9-3-9-8Z"/></symbol>
+<symbol id="loco" viewBox="0 0 44 24"><path d="M1 20h42v-3H1zM3 16V8h22V3h14v13zM29 6v5h6V6zM7 8V2h5v6z" fill-rule="evenodd"/><circle cx="9" cy="20" r="4"/><circle cx="20" cy="20" r="4"/><circle cx="35" cy="20" r="4"/></symbol>
+<symbol id="i-bolsa" viewBox="0 0 24 24"><path d="M7 8V6a5 5 0 0 1 10 0v2h3l1 14H3L4 8h3Zm2 0h6V6a3 3 0 0 0-6 0v2Z" fill-rule="evenodd"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="3" fill="none"/></symbol>
+<symbol id="i-lupa" viewBox="0 0 24 24"><path d="M10.500 4a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13ZM15.500 15.500 21 21" stroke="currentColor" stroke-width="2.600" fill="none"/></symbol>
+<symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3.200" fill="none"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2ZM8.500 6.800c.3 0 .5 0 .7.500l.8 1.900c.1.200 0 .4-.1.600l-.7.900c.8 1.500 1.900 2.500 3.500 3.200l.9-1.100c.2-.2.400-.3.700-.2l1.900.9c.3.100.4.300.4.600 0 1.500-1.200 2.600-2.600 2.600-3.700-.2-7.700-4-7.700-7.300 0-1.400 1-2.600 2.200-2.600Z"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.300-3.500a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400Z"/></symbol>
+<symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M13 2h3.500c.2 2.400 1.700 4 4 4.300V10c-1.500 0-2.900-.5-4-1.300V15.500A6.500 6.500 0 1 1 10 9v3.700a2.800 2.800 0 1 0 3 2.800V2Z"/></symbol>
+<symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 22v-8h3l.6-3.700H14V8c0-1.100.4-1.800 2-1.800h1.800V2.900C17.400 2.800 16.400 2.700 15.300 2.700 12.200 2.700 10 4.500 10 7.700v2.600H7V14h3v8h4Z"/></symbol>
+</defs></svg>
+<a class="saltar" href="#carta">Ir a la carta</a>
+
+<header id="cab">
+  <p class="estado"><i></i><span data-estado></span></p>
+  <a class="logo" href="#armala"><svg><use href="#marca"/></svg><b data-nombre>Trocha</b></a>
+  <div class="der">
+    <span class="redes" data-redes></span>
+    <button class="bolsa" data-pedido><svg><use href="#i-bolsa"/></svg><span>Tu pedido</span><b data-cuenta>0</b></button>
+    <button class="abre" id="abre" aria-label="Abrir menú"><i></i><i></i></button>
+  </div>
+  <nav class="linea" aria-label="Secciones">
+    <span class="via"><i></i></span><svg class="tren"><use href="#loco"/></svg>
+    <a href="#armala" data-foto="c-carne" data-txt="Elegí el tamaño y sacá lo que no te gusta.">Armala</a>
+    <a href="#promos" data-foto="pinta" data-txt="">Promos</a>
+    <a href="#carta" data-foto="rapido" data-txt="Nueve hamburguesas, papas, pintas y batidos.">Carta</a>
+    <a href="#casa" data-foto="muerta" data-txt="Ocho minutos desde que pedís hasta que sale.">La casa</a>
+    <a href="#reserva" data-foto="chocolate" data-txt="Elegí local, día y hora. Te armamos el boleto.">Reservas</a>
+    <a href="#locales" data-foto="papas" data-txt="Tres locales, todos al lado de una estación.">Locales</a>
+    <div class="vista" aria-hidden="true"><img alt="" width="150" height="110"><p></p></div>
+  </nav>
+</header>
+
+<main>
+<section id="armala" class="hero" data-parada>
+ <div class="pega">
+  <canvas id="escena" aria-hidden="true"></canvas>
+  <div class="faro" aria-hidden="true"></div>
+  <h1><span>Próxima</span> <span>parada</span></h1>
+  <div class="intro">
+    <p>Tu hamburguesa. Tocá los ingredientes para sacarlos o ponerlos y elegí la <span data-tamano>trocha</span>.</p>
+    <div><a class="b hueco" href="#carta">Ver la carta</a><button class="b liso" id="apretar" aria-pressed="false">Cerrala</button></div>
+  </div>
+  <div class="mesa" id="mesa" aria-hidden="true"><span class="cartelito" hidden></span></div>
+  <form class="boleto armador" id="armador" aria-label="Armá tu hamburguesa">
+    <fieldset class="trochas"><legend>Elegí la <span data-tamano>trocha</span></legend></fieldset>
+    <div class="ings"></div>
+    <p class="suma"><span id="aNombre">Trocha media</span><b class="giro" id="aPrecio"></b></p>
+    <button class="b lleno">Sumar al pedido</button>
+  </form>
+ </div>
+</section>
+
+<section id="promos" data-parada>
+  <div class="ancho cabezal"><div><h2>Salidas de hoy</h2><p>Promos por día y por hora. Cuando una está en andén se descuenta sola de tu pedido.</p></div>
+  <div class="dias" role="group" aria-label="Elegí el día"></div></div>
+  <div class="ancho"><div class="tablero"><div class="cols" aria-hidden="true"><span>Hora</span><span>Salida</span><span>Beneficio</span><span>Estado</span></div><ul id="tablero"></ul></div></div>
+</section>
+
+<section id="tren" aria-labelledby="t-tren">
+ <div class="fijo">
+  <h2 id="t-tren">Llegan recién hechas</h2>
+  <div class="formacion" id="formacion"></div>
+  <div class="riel" aria-hidden="true"></div>
+ </div>
+</section>
+
+<section id="carta" data-parada>
+  <div class="ancho">
+    <div class="cabezal"><div><h2>La carta</h2><p>Elegí una y cambiala como quieras: medallones, lo que sacás y lo que sumás.</p></div>
+    <label class="busca"><svg><use href="#i-lupa"/></svg><input id="busca" type="search" placeholder="Panceta, palta, papas" aria-label="Buscar en la carta"></label></div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar la carta"></div>
+    <div class="platos" id="platos"></div>
+    <p class="nada" id="nada" hidden>No hay nada con esa búsqueda. <button class="enlace" id="limpiar">Ver toda la carta</button></p>
+  </div>
+</section>
+
+<section id="casa" data-parada>
+  <div class="trio"><img src="fotos/salon.webp" width="1200" height="900" alt="Barra de madera de un local con banquetas y pizarras" loading="lazy"><img src="fotos/chef.webp" width="900" height="1385" alt="Cocinero terminando platos bajo lámparas de cobre" loading="lazy"><img src="fotos/mano.webp" width="1000" height="648" alt="Dos hamburguesas sobre una tabla de madera" loading="lazy"></div>
+  <div class="ancho dos">
+    <div><h2>Ocho minutos de viaje</h2></div>
+    <div><p>La trocha es el ancho que separa los rieles. En el sur hay un tren de trocha angosta que todos conocemos, y de ahí sacamos el nombre y la forma de pedir.</p><p>Angosta es un medallón, media son dos y ancha son tres. Lo demás es una plancha bien caliente y no hacerte esperar.</p></div>
+  </div>
+  <ol class="itinerario ancho" id="itinerario"></ol>
+</section>
+
+<section id="reserva" data-parada>
+  <div class="ancho">
+    <h2>Sacá tu boleto</h2><p class="baja">Reservá mesa en un minuto. El boleto se va llenando con lo que elegís.</p>
+    <div class="venta">
+      <form id="fReserva" novalidate>
+        <fieldset><legend>Local</legend><div class="opc" id="rLocal"></div></fieldset>
+        <fieldset><legend>Día</legend><div class="opc corre" id="rDia"></div></fieldset>
+        <fieldset><legend>Hora</legend><div class="opc corre" id="rHora"></div></fieldset>
+        <div class="par">
+          <fieldset><legend>Personas</legend><div class="paso" id="rGente"><button type="button" data-n="-1" aria-label="Una persona menos">−</button><output>2</output><button type="button" data-n="1" aria-label="Una persona más">+</button></div></fieldset>
+          <label>A nombre de<input id="rNombre" autocomplete="name" maxlength="40"></label>
+        </div>
+        <p class="error" id="rErr" role="alert" hidden></p>
+      </form>
+      <div class="boleto pasaje" id="pasaje" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="locales" data-parada>
+  <div class="ancho"><h2>Bajate en</h2>
+    <div class="carteles" id="carteles" role="group" aria-label="Elegí un local"></div>
+    <div class="ficha-local" id="fichaLocal" aria-live="polite"></div>
+  </div>
+  <div class="ancho resenas"><h2>Lo que dicen en el andén</h2><p class="baja" id="resNota"></p><div id="resenas"></div></div>
+</section>
+
+<section id="franquicia">
+  <img src="fotos/anden.webp" width="1000" height="1499" alt="Tren naranja y negro esperando en una estación" loading="lazy">
+  <div class="ancho"><h2>Llevá una Trocha a tu ciudad</h2><p>Buscamos gente con ganas de plancha y un local cerca de una estación. También vamos a eventos con cocina propia.</p>
+  <div><a class="b lleno" data-wa="Hola, quiero información para abrir una franquicia de {nombre}.">Quiero una franquicia</a><a class="b hueco" data-wa="Hola, quiero contratar a {nombre} para un evento.">Es para un evento</a></div></div>
+</section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <a class="logo" href="#armala"><svg><use href="#marca"/></svg><b data-nombre>Trocha</b></a>
+    <div><h3>Recorrido</h3><a href="#armala">Armala</a><a href="#promos">Promos</a><a href="#carta">Carta</a><a href="#casa">La casa</a><a href="#reserva">Reservas</a></div>
+    <div><h3>Locales</h3><span data-locales></span></div>
+    <div><h3>Horarios</h3><span data-horarios></span></div>
+    <p class="legal" data-legal></p>
+  </div>
+</footer>
+
+<button class="barra" id="barra" data-pedido hidden><span></span><b></b></button>
+<p class="aviso" id="aviso" role="status"></p>
+
+<dialog id="menu" aria-label="Menú"><button class="x" data-cerrar aria-label="Cerrar"><svg><use href="#i-x"/></svg></button><nav></nav><p class="estado"><i></i><span data-estado></span></p></dialog>
+<dialog id="ficha" aria-labelledby="fNombre"><button class="x" data-cerrar aria-label="Cerrar"><svg><use href="#i-x"/></svg></button><div id="fCaja"></div></dialog>
+<dialog id="pedido" aria-labelledby="pTit"><div class="ptapa"><h2 id="pTit">Tu pedido</h2><button class="x" data-cerrar aria-label="Cerrar"><svg><use href="#i-x"/></svg></button></div><div id="pCaja"></div></dialog>
+
+<script src="negocio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
