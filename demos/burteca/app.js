@@ -76,7 +76,7 @@
     caer(nuevaB, 230);
 
     $$('.suelto', fijo).forEach(s => s.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(.2)', opacity: 0 }], { duration: 220, fill: 'both' }));
-    cambiando = setTimeout(() => { pintarSueltos(q); mover(); saltar(); }, 520);
+    cambiando = setTimeout(() => { pintarSueltos(q); atarSueltos(); mover(); saltar(); }, 520);
   }
 
   // cae sobre la mesa y rebota apenas
@@ -115,25 +115,61 @@
   sonda.style.cssText = 'position:absolute;visibility:hidden;width:0;height:var(--alto)'; fijo.append(sonda);
   function medir() {
     const alto = sonda.offsetHeight, corte = mando.offsetTop, apoyo = plato.offsetTop + plato.offsetHeight;
-    med = { alto, horizonte: corte - (corte - apoyo) / .3, baja: mando.offsetHeight + 20, fondo: escena.offsetHeight, persp: alto * 1.34, compu: innerWidth >= 900 };
+    const antes = med.clave;
+    med = { alto, horizonte: corte - (corte - apoyo) / .3, baja: mando.offsetHeight + 20, fondo: escena.offsetHeight, compu: innerWidth >= 900 };
+    med.clave = [alto, med.horizonte, med.baja, med.compu, quieto.matches].join();
+    if (med.clave !== antes) atar(); // la barra del navegador también avisa "resize": si nada cambió, no se toca
     mover();
+  }
+  // dónde va cada cosa: t = 0 es el inicio, t = 1 la mesa vista de arriba
+  function pose(t) {
+    const e = t * t * (3 - 2 * t);
+    return {
+      tela: `translate3d(0,${(med.horizonte * (1 - e) - med.alto * .06 * e).toFixed(1)}px,0) perspective(${(med.alto * 1.34).toFixed(0)}px) rotateX(${(67 * (1 - e)).toFixed(2)}deg) scale(${(1 + e * (med.compu ? .12 : .3)).toFixed(3)})`,
+      fondo: (1 - e).toFixed(2),
+      plato: `translate3d(0,${(-Math.pow(t, 1.25) * med.alto * 1.12).toFixed(1)}px,0) rotate(${(-9 * t).toFixed(2)}deg) scale(${(1 + t * .16).toFixed(3)})`,
+      sombra: limitar(1 - t * 4.5).toFixed(2),
+      palabra: `translate3d(0,${(-med.horizonte * e * 1.05).toFixed(1)}px,0)`,
+      mando: `translate3d(0,${(limitar(t * 1.7) * med.baja).toFixed(1)}px,0)`
+    };
+  }
+  const corre = (s, t) => `-50% calc(-50% + ${(-t * med.alto * (.75 + s.dataset.v * .55)).toFixed(1)}px)`;
+
+  /* Donde se puede, el movimiento queda atado al scroll y lo hace el navegador: va pegado al dedo aunque el
+     celular le baje los cuadros al JavaScript (el iPhone lo hace dentro de otra página y con ahorro de batería).
+     En los navegadores más viejos lo mueve mover(), cuadro por cuadro. */
+  const puede = 'ScrollTimeline' in window && CSS.supports('animation-range', '0px 100px');
+  const PASOS = Array.from({ length: 33 }, (_, k) => k / 32);
+  let nativo = false, atados = [], atadosSueltos = [];
+  const atarUno = (el, cuadros, mas) => el.animate(cuadros, { timeline: new ScrollTimeline({ source: document.documentElement, axis: 'block' }), rangeStart: '0px', rangeEnd: `${(med.alto * .82).toFixed(1)}px`, fill: 'both', ...mas });
+  const soltar = l => { l.forEach(a => a.cancel()); return []; };
+  function atarSueltos() {
+    atadosSueltos = soltar(atadosSueltos);
+    if (nativo) atadosSueltos = $$('.suelto', fijo).map(s => atarUno(s, [{ translate: corre(s, 0) }, { translate: corre(s, 1) }]));
+  }
+  function atar() {
+    atados = soltar(atados); nativo = puede && !quieto.matches;
+    if (nativo) {
+      const p = PASOS.map(pose), una = (el, k, prop, mas) => atarUno(el, p.map(x => ({ [prop]: x[k] })), mas);
+      try {
+        atados = [una(tela, 'tela', 'transform'), una(tela, 'fondo', 'opacity', { pseudoElement: '::after' }), una(plato, 'plato', 'transform'), una(sombra, 'sombra', 'opacity'), una(palabra, 'palabra', 'transform'), una(mando, 'mando', 'transform')];
+      } catch (_) { nativo = false; }
+    }
+    atarSueltos();
   }
   function mover() {
     pendiente = false;
     const y = scrollY;
     if (y > med.fondo + 80) return;
     const crudo = limitar(y / (med.alto * .82)), t = quieto.matches ? (crudo > .5 ? 1 : 0) : crudo;
-    const e = t * t * (3 - 2 * t);
-    const ang = 67 * (1 - e), escala = 1 + e * (med.compu ? .12 : .3);
-    tela.style.transform = `translate3d(0,${(med.horizonte * (1 - e) - med.alto * .06 * e).toFixed(1)}px,0) perspective(${med.persp.toFixed(0)}px) rotateX(${ang.toFixed(2)}deg) scale(${escala.toFixed(3)})`;
-    tela.style.setProperty('--sombra', (1 - e).toFixed(2));
-    const sube = -Math.pow(t, 1.25) * med.alto * 1.12;
-    plato.style.transform = `translate3d(0,${sube.toFixed(1)}px,0) rotate(${(-9 * t).toFixed(2)}deg) scale(${(1 + t * .16).toFixed(3)})`;
-    sombra.style.opacity = limitar(1 - t * 4.5).toFixed(2);
-    palabra.style.transform = `translate3d(0,${(-med.horizonte * e * 1.05).toFixed(1)}px,0)`;
-    mando.style.transform = `translate3d(0,${(limitar(t * 1.7) * med.baja).toFixed(1)}px,0)`;
+    if (!nativo) {
+      const p = pose(t);
+      tela.style.transform = p.tela; tela.style.setProperty('--sombra', p.fondo);
+      plato.style.transform = p.plato; sombra.style.opacity = p.sombra;
+      palabra.style.transform = p.palabra; mando.style.transform = p.mando;
+      for (const s of $$('.suelto', fijo)) s.style.translate = corre(s, t);
+    }
     mando.style.visibility = t > .62 ? 'hidden' : '';
-    for (const s of $$('.suelto', fijo)) { const v = +s.dataset.v; s.style.translate = `-50% calc(-50% + ${(-t * med.alto * (.75 + v * .55)).toFixed(1)}px)`; }
     fijo.toggleAttribute('data-lejos', t > .97);
   }
   const pedirCuadro = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(mover); } };
