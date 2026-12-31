@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Burteca: hamburguesas bien chanchas en La Plata</title>
+<meta name="description" content="La carta de Burteca, hamburguesería de La Plata. Elegí tus hamburguesas y mandá el pedido armado por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b31a20">
+<link rel="icon" href="fotos/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/holtwoodonesc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/chivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="fotos/cantimpalo-680.webp" imagesrcset="fotos/cantimpalo-680.webp 680w, fotos/cantimpalo-1180.webp 1180w" imagesizes="(min-width: 900px) 34vw, 50vw">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cruz" viewBox="0 0 189 308"><path d="M83 306L82 304L81 290C81 282 81 265 80 252C77 198 76 157 76 140C76 122 75 116 73 115C71 114 49 120 28 127L11 132L9 131C6 129 5 124 5 102L4 82L2 75L-0 68L1 66L3 65L11 68C23 71 37 73 53 71L66 70L68 68L70 66L69 59C67 28 67 25 62 15C59 8 59 3 61 3C62 3 71 3 81 3C91 2 106 2 114 1L128 -0L129 1C132 3 131 5 129 11C121 29 121 60 128 64C134 67 149 65 169 59C182 56 184 55 186 58L187 59L186 76L185 92L187 100C187 105 188 111 189 114L189 119L187 121L184 122L176 121C172 120 166 117 162 115L156 112L143 112C130 112 127 113 127 116C125 124 124 140 125 144C125 147 127 155 128 161C131 179 135 221 137 259C138 269 138 283 139 290L139 302L137 303C133 306 125 307 103 307L85 308L83 306Z"/></symbol></svg>
+
+<a class="saltar" href="#carta">Ir a la carta</a>
+
+<header class="tope">
+  <a class="tope__logo" href="#inicio" aria-label="Burteca, volver al inicio"><img src="fotos/logo.svg" alt="" width="1312" height="472"></a>
+  <nav class="tope__nav" aria-label="Secciones">
+    <a href="#carta">La carta</a>
+    <a href="#pedidas">Las más pedidas</a>
+    <a href="#local">El local</a>
+    <a href="#donde">Dónde estamos</a>
+  </nav>
+  <button class="tope__pedido" type="button" data-abrir-pedido aria-haspopup="dialog"><span>Tu pedido</span> <b data-cuenta>0</b></button>
+</header>
+
+<main>
+  <div class="escena" id="inicio">
+    <section class="fijo" data-escenario aria-roledescription="carrusel" aria-label="Hamburguesas de Burteca">
+      <h1 class="oculto">Burteca, hamburguesería en La Plata</h1>
+      <div class="pared" data-pared></div>
+      <div class="palabra" data-palabra aria-hidden="true"></div>
+      <div class="mesa" aria-hidden="true"><div class="mesa__tela" data-tela><div class="mesa__papel"></div></div></div>
+      <div class="sueltos sueltos--atras" data-sueltos-atras aria-hidden="true"></div>
+      <div class="plato" data-plato>
+        <div class="plato__sombra" data-sombra></div>
+        <div class="plato__burger" data-burger></div>
+      </div>
+      <div class="sueltos" data-sueltos aria-hidden="true"></div>
+      <div class="mando" data-mando>
+        <div class="mando__texto" data-ficha aria-live="polite"></div>
+        <div class="mando__elegir" data-elegir role="group" aria-label="Elegí una hamburguesa"></div>
+        <div class="mando__compra">
+          <p class="mando__precio" data-precio></p>
+          <button class="boton boton--claro" type="button" data-sumar-actual><svg class="cruz" aria-hidden="true"><use href="#cruz"/></svg>Sumar al pedido</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="carta" id="carta" aria-labelledby="t-carta">
+      <div class="papel">
+        <header class="papel__tope">
+          <h2 class="titulo" id="t-carta">La cart<i class="g">a</i></h2>
+          <p>Todas llevan doble medallón de 120 g y vienen con papas y dips. Podés pedirlas de carne, de pollo o veggie.</p>
+        </header>
+        <ul class="lista" data-lista></ul>
+        <p class="papel__pie" data-a-confirmar="carta">Esta carta se publicó en 2023. Los productos y los precios de hoy están a confirmar con el local.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="pedidas" id="pedidas" aria-labelledby="t-pedidas">
+    <header class="pedidas__tope">
+      <h2 class="titulo" id="t-pedidas">Las más pedida<i class="g">s</i></h2>
+      <p data-a-confirmar="masPedidas">Selección de muestra. Cuáles salen más, lo confirma el local.</p>
+    </header>
+    <div data-pedidas></div>
+  </section>
+
+  <section class="local" id="local" aria-labelledby="t-local">
+    <div class="local__texto">
+      <h2 class="titulo desliza" id="t-local"><span>Tiene qu<i class="g">e</i></span> <span>sobrar y</span> <span>mancharte</span> <span>los dedo<i class="g">s</i></span></h2>
+      <p>Esa es la idea desde enero de 2022, cuando Sofía Carlini empezó a cocinar hamburguesas “bien chanchas y desprolijas” y a mandarlas por delivery. Hoy Burteca tiene su local en Avenida 13.</p>
+      <p>Los toppings le dan una vuelta de rosca, pero sigue siendo comida rápida: papas, dips y servilletas a mano.</p>
+      <ul class="local__datos">
+        <li>Compitió en los festivales de hamburguesas Morder 2025 y La Plata Muerde 2026.</li>
+        <li>Tiene 4,5 de 5 en Rappi, con 89 opiniones.</li>
+      </ul>
+    </div>
+    <figure class="local__foto"><img src="fotos/local.webp" alt="Una hamburguesa de Burteca sobre papel madera, con papas fritas y gaseosa" width="1000" height="1080" loading="lazy" decoding="async"></figure>
+  </section>
+
+  <section class="donde" id="donde" aria-labelledby="t-donde">
+    <div class="donde__mapa">
+      <img src="fotos/mapa.webp" alt="Mapa de La Plata con el local marcado en Avenida 13 al 142" width="1200" height="1000" loading="lazy" decoding="async">
+      <svg class="donde__pin" aria-hidden="true"><use href="#cruz"/></svg>
+      <small>Mapa: © OpenStreetMap</small>
+    </div>
+    <div class="donde__texto">
+      <h2 class="titulo" id="t-donde">Dónde estamo<i class="g">s</i></h2>
+      <p class="donde__calle" data-direccion>Avenida 13 N° 142, La Plata</p>
+      <p class="nota" data-a-confirmar="direccion">La altura está a confirmar: en Rappi figura 146.</p>
+      <a class="boton boton--negro" data-como-llegar href="#" target="_blank" rel="noopener">Cómo llegar</a>
+      <table class="horarios">
+        <caption>Horarios <span class="nota" data-a-confirmar="horarios">a confirmar</span></caption>
+        <tbody data-horarios></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto" aria-labelledby="t-contacto">
+    <h2 class="titulo desliza" id="t-contacto"><span>¿Hay</span> <span>hambr<i class="g">e</i>?</span></h2>
+    <p>Armá el pedido acá y mandalo por WhatsApp. Si tenés una duda, escribí directo.</p>
+    <div class="contacto__botones">
+      <button class="boton boton--claro boton--grande" type="button" data-abrir-pedido aria-haspopup="dialog">Ver tu pedido</button>
+      <a class="boton boton--negro boton--grande" data-whatsapp href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+    <dl class="contacto__datos">
+      <div><dt>WhatsApp</dt><dd><span data-whatsapp-visible></span> <span class="nota" data-a-confirmar="whatsapp">a confirmar</span></dd></div>
+      <div><dt>Instagram</dt><dd><a data-instagram href="#" target="_blank" rel="noopener"></a></dd></div>
+      <div><dt>Dirección</dt><dd data-direccion>Avenida 13 N° 142, La Plata</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="pie">
+  <img src="fotos/logo.svg" alt="Burteca" width="1312" height="472" loading="lazy">
+  <nav aria-label="Secciones, al pie">
+    <a href="#carta">La carta</a>
+    <a href="#pedidas">Las más pedidas</a>
+    <a href="#local">El local</a>
+    <a href="#donde">Dónde estamos</a>
+  </nav>
+  <p>Propuesta de diseño de ZEK.WEBS. No es el sitio oficial de Burteca. Fotos de Burteca publicadas por Tuco.</p>
+</footer>
+
+<dialog class="pedido" id="pedido" aria-labelledby="t-pedido">
+  <form class="ticket" method="dialog" data-form novalidate>
+    <header class="ticket__tope">
+      <h2 class="titulo" id="t-pedido" tabindex="-1">Tu pedid<i class="g">o</i></h2>
+      <button class="ticket__cerrar" type="button" data-cerrar>Cerrar</button>
+    </header>
+    <div class="ticket__vacio" data-vacio>
+      <p>Todavía no sumaste ninguna hamburguesa.</p>
+      <button class="boton boton--negro" type="button" data-ir-carta>Ver la carta</button>
+    </div>
+    <div class="ticket__lleno" data-lleno hidden>
+      <ul class="renglones" data-renglones></ul>
+      <fieldset class="entrega">
+        <legend>¿Cómo lo querés?</legend>
+        <label><input type="radio" name="entrega" value="retiro" checked><span>Lo paso a buscar</span></label>
+        <label><input type="radio" name="entrega" value="envio"><span>Con envío</span></label>
+      </fieldset>
+      <p class="campo"><label for="c-nombre">Tu nombre</label><input id="c-nombre" name="nombre" autocomplete="given-name" maxlength="60"><small class="error" id="e-nombre" hidden>Poné tu nombre para que sepan de quién es el pedido.</small></p>
+      <p class="campo" data-campo-direccion hidden><label for="c-direccion">Dirección para el envío</label><input id="c-direccion" name="direccion" autocomplete="street-address" maxlength="120"><small class="error" id="e-direccion" hidden>Poné la dirección para que te lo puedan llevar.</small></p>
+      <p class="campo"><label for="c-nota">Aclaraciones <span class="nota">opcional</span></label><textarea id="c-nota" name="nota" rows="2" maxlength="240" placeholder="Sin cebolla, bien cocida…"></textarea></p>
+      <div class="ticket__total"><span>Total</span><b data-total></b></div>
+      <button class="boton boton--rojo boton--ancho" type="submit" data-mandar>Mandar pedido por WhatsApp</button>
+      <p class="ticket__ayuda">Se abre WhatsApp con el pedido escrito. Lo revisás y lo mandás vos.</p>
+    </div>
+  </form>
+</dialog>
+
+<div class="aviso" data-aviso role="status" aria-live="polite"></div>
+
+<script src="negocio.js" defer></script>
+<script src="dibujos.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

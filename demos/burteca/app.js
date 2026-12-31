@@ -1,0 +1,329 @@
+(function () {
+  'use strict';
+  const N = window.NEGOCIO;
+  const $ = (s, d = document) => d.querySelector(s);
+  const $$ = (s, d = document) => [...d.querySelectorAll(s)];
+  const porId = Object.fromEntries(N.carta.map(b => [b.id, b]));
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const plata = n => '$' + n.toLocaleString('es-AR');
+  const textoPrecio = b => b.precio == null ? 'Precio a confirmar' : plata(b.precio);
+  const cruz = '<svg class="cruz" aria-hidden="true"><use href="#cruz"/></svg>';
+  const limitar = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  /* ---------- Inicio ---------- */
+  const escena = $('.escena'), fijo = $('[data-escenario]'), palabra = $('[data-palabra]'), tela = $('[data-tela]');
+  const plato = $('[data-plato]'), burger = $('[data-burger]'), sombra = $('[data-sombra]'), mando = $('[data-mando]');
+  const ficha = $('[data-ficha]'), precio = $('[data-precio]'), elegir = $('[data-elegir]');
+  const adelante = $('[data-sueltos]'), atras = $('[data-sueltos-atras]');
+  let actual = 0, cambiando;
+
+  const fuente = (b, q) => `<img style="--esc:${q.escala || 1}" src="fotos/${b.foto.archivo}-680.webp" srcset="fotos/${b.foto.archivo}-680.webp 680w, fotos/${b.foto.archivo}-1180.webp 1180w" sizes="(min-width: 900px) 34vw, 50vw" width="${b.foto.w}" height="${b.foto.h}" alt="${b.nombre}" draggable="false">`;
+  const bloques = q => {
+    const r = l => l.map(([t, em]) => `<span class="palabra__renglon" style="--em:${em}">${t}</span>`).join('');
+    return `<div class="palabra__bloque palabra__bloque--una">${r([q.palabra])}</div><div class="palabra__bloque palabra__bloque--dos">${r(q.renglones)}</div>`;
+  };
+  const pintarSueltos = q => {
+    const caja = l => l.map(s => `<div class="suelto" data-v="${s.v || 1}" style="--x:${s.celu[0]}%;--y:${s.celu[1]}%;--s:${s.celu[2]}px;--cx:${s.compu[0]}%;--cy:${s.compu[1]}%;--cs:${s.compu[2]}px;--r:${s.gira || 0}deg;--t:${s.t || 6}s;--d:-${s.d || 0}s"><img src="fotos/${s.i}.webp" alt="" draggable="false"></div>`).join('');
+    adelante.innerHTML = caja(q.sueltos.filter(s => !s.atras));
+    atras.innerHTML = caja(q.sueltos.filter(s => s.atras));
+  };
+  const pintarFicha = b => {
+    ficha.innerHTML = `<h2>${b.nombre}</h2><p>${b.texto}</p>`;
+    precio.textContent = textoPrecio(b);
+  };
+
+  elegir.innerHTML = N.protagonistas.map((q, i) => `<button class="mini" type="button" data-i="${i}" aria-pressed="${i === 0}" aria-label="${porId[q.id].nombre}" style="--c:${q.pared}"><img src="fotos/${porId[q.id].foto.archivo}-mini.webp" alt="" width="75" height="75"></button>`).join('');
+
+  function mostrar(i, sentido = 1) {
+    const total = N.protagonistas.length; i = (i + total) % total;
+    if (i === actual && burger.firstElementChild) return;
+    const q = N.protagonistas[i], b = porId[q.id], anim = !quieto.matches && burger.firstElementChild;
+    // si tocan muy rápido, lo que ya estaba saliendo se va de una
+    $$('[data-sale]', fijo).forEach(x => x.remove()); clearTimeout(cambiando);
+    actual = i;
+    $$('.mini', elegir).forEach((m, k) => m.setAttribute('aria-pressed', k === i));
+    pintarFicha(b);
+
+    const pared = $('[data-pared]');
+    const viejaB = burger.firstElementChild, viejosBloques = $$('.palabra__bloque', palabra);
+    [viejaB, ...viejosBloques].forEach(x => x && x.setAttribute('data-sale', ''));
+    palabra.insertAdjacentHTML('beforeend', bloques(q));
+    burger.insertAdjacentHTML('beforeend', fuente(b, q));
+    const nuevaB = burger.lastElementChild;
+    document.querySelector('meta[name=theme-color]').content = q.pared;
+    if (!anim) {
+      viejosBloques.forEach(x => x.remove()); if (viejaB) viejaB.remove();
+      pared.style.setProperty('--c', q.pared); pintarSueltos(q); return;
+    }
+
+    // la pared nueva entra empujando, como un cartel
+    const nuevaPared = pared.cloneNode(); nuevaPared.style.setProperty('--c', q.pared); pared.after(nuevaPared);
+    pared.removeAttribute('data-pared');
+    const ancho = innerWidth, suave = 'cubic-bezier(.7,0,.2,1)';
+    nuevaPared.animate([{ transform: `translateX(${sentido * 130}%) skewX(${sentido * -9}deg)` }, { transform: 'none' }], { duration: 620, easing: suave }).finished.then(() => pared.remove(), () => pared.remove());
+
+    viejosBloques.forEach(bl => {
+      $$('.palabra__renglon', bl).forEach((r, k) => r.animate([{ transform: 'none' }, { transform: `translateX(${-sentido * 115}%)` }], { duration: 440, delay: k * 50, easing: 'cubic-bezier(.6,0,.9,.5)', fill: 'both' }));
+      setTimeout(() => bl.remove(), 560);
+    });
+    $$('.palabra__bloque', palabra).filter(x => !viejosBloques.includes(x)).forEach(bl => $$('.palabra__renglon', bl).forEach((r, k) =>
+      r.animate([{ transform: `translateX(${sentido * 115}%)` }, { transform: 'none' }], { duration: 680, delay: 130 + k * 80, easing: 'cubic-bezier(.16,.9,.24,1)', fill: 'backwards' })));
+
+    viejaB.animate([{ transform: 'none' }, { transform: 'translateY(3%) scale(1.05,.92)', offset: .22 }, { transform: `translate(${-sentido * ancho * .9}px,-34%) rotate(${-sentido * 26}deg)` }], { duration: 480, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'both' });
+    setTimeout(() => viejaB.remove(), 490);
+    caer(nuevaB, 230);
+
+    $$('.suelto', fijo).forEach(s => s.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(.2)', opacity: 0 }], { duration: 220, fill: 'both' }));
+    cambiando = setTimeout(() => { pintarSueltos(q); mover(); saltar(); }, 520);
+  }
+
+  // cae sobre la mesa y rebota apenas
+  function caer(img, demora = 0) {
+    const fuera = Math.round(plato.getBoundingClientRect().bottom + 60); // arranca arriba del borde de la pantalla
+    img.animate([
+      { transform: `translateY(-${fuera}px) rotate(-7deg)`, easing: 'cubic-bezier(.55,0,.9,.55)' },
+      { transform: 'none', offset: .5, easing: 'ease-out' },
+      { transform: 'scale(1.09,.86)', offset: .62, easing: 'ease-in-out' },
+      { transform: 'scale(.97,1.045)', offset: .78, easing: 'ease-in-out' },
+      { transform: 'none' }
+    ], { duration: 760, delay: demora, fill: 'backwards' });
+    sombra.animate([{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1)', opacity: 1, offset: .5 }, { transform: 'scale(1.1)', opacity: 1, offset: .62 }, { transform: 'none', opacity: 1 }], { duration: 760, delay: demora, fill: 'backwards' });
+  }
+  function saltar() {
+    $$('.suelto', fijo).forEach((s, k) => s.animate([{ transform: 'translateY(90px) scale(0)', opacity: 0 }, { transform: 'translateY(-14px) scale(1.1)', opacity: 1, offset: .62 }, { transform: 'none', opacity: 1 }], { duration: 620, delay: k * 45, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' }));
+  }
+
+  elegir.addEventListener('click', e => { const m = e.target.closest('.mini'); if (m) mostrar(+m.dataset.i, +m.dataset.i >= actual ? 1 : -1); });
+  elegir.addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+    e.preventDefault(); mostrar(actual + d, d); $$('.mini', elegir)[actual].focus();
+  });
+  let toque = null;
+  fijo.addEventListener('pointerdown', e => { toque = e.target.closest('.mando') ? null : { x: e.clientX, y: e.clientY }; });
+  addEventListener('pointerup', e => {
+    if (!toque) return; const dx = e.clientX - toque.x, dy = e.clientY - toque.y; toque = null;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.3) mostrar(actual + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  });
+  addEventListener('pointercancel', () => { toque = null; }); // el dedo estaba bajando la página, no pasando hamburguesas
+  $('[data-sumar-actual]').addEventListener('click', () => sumar(N.protagonistas[actual].id));
+
+  /* Al bajar, la cámara sube: la mesa se para y queda vista desde arriba. */
+  let med = {}, pendiente = false;
+  const sonda = document.createElement('div');
+  sonda.style.cssText = 'position:absolute;visibility:hidden;width:0;height:var(--alto)'; fijo.append(sonda);
+  function medir() {
+    const alto = sonda.offsetHeight, corte = mando.offsetTop, apoyo = plato.offsetTop + plato.offsetHeight;
+    med = { alto, horizonte: corte - (corte - apoyo) / .3, baja: mando.offsetHeight + 20, fondo: escena.offsetHeight, persp: alto * 1.34, compu: innerWidth >= 900 };
+    mover();
+  }
+  function mover() {
+    pendiente = false;
+    const y = scrollY;
+    if (y > med.fondo + 80) return;
+    const crudo = limitar(y / (med.alto * .82)), t = quieto.matches ? (crudo > .5 ? 1 : 0) : crudo;
+    const e = t * t * (3 - 2 * t);
+    const ang = 67 * (1 - e), escala = 1 + e * (med.compu ? .12 : .3);
+    tela.style.transform = `translate3d(0,${(med.horizonte * (1 - e) - med.alto * .06 * e).toFixed(1)}px,0) perspective(${med.persp.toFixed(0)}px) rotateX(${ang.toFixed(2)}deg) scale(${escala.toFixed(3)})`;
+    tela.style.setProperty('--sombra', (1 - e).toFixed(2));
+    const sube = -Math.pow(t, 1.25) * med.alto * 1.12;
+    plato.style.transform = `translate3d(0,${sube.toFixed(1)}px,0) rotate(${(-9 * t).toFixed(2)}deg) scale(${(1 + t * .16).toFixed(3)})`;
+    sombra.style.opacity = limitar(1 - t * 4.5).toFixed(2);
+    palabra.style.transform = `translate3d(0,${(-med.horizonte * e * 1.05).toFixed(1)}px,0)`;
+    mando.style.transform = `translate3d(0,${(limitar(t * 1.7) * med.baja).toFixed(1)}px,0)`;
+    mando.style.visibility = t > .62 ? 'hidden' : '';
+    for (const s of $$('.suelto', fijo)) { const v = +s.dataset.v; s.style.translate = `-50% calc(-50% + ${(-t * med.alto * (.75 + v * .55)).toFixed(1)}px)`; }
+    fijo.toggleAttribute('data-lejos', t > .97);
+  }
+  const pedirCuadro = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(mover); } };
+  addEventListener('scroll', pedirCuadro, { passive: true });
+  let anchoPrevio = innerWidth, espera;
+  addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { anchoPrevio = innerWidth; medir(); }, anchoPrevio === innerWidth ? 160 : 60); });
+  if ('ResizeObserver' in window) new ResizeObserver(() => { med.fondo = escena.offsetHeight; }).observe(escena);
+
+  /* ---------- Carta ---------- */
+  $('[data-lista]').innerHTML = N.carta.map(b => `
+    <li class="item" data-item="${b.id}">
+      <div class="item__dibujo">${window.dibujarBurger(b.id, b.capas)}</div>
+      <div class="item__texto">
+        <h3>${b.nombre}</h3>
+        <p>${b.texto}</p>
+        <div class="item__pie"><span class="item__precio">${textoPrecio(b)}</span><button class="mas" type="button" data-sumar="${b.id}" aria-label="Sumar ${b.nombre} al pedido">${cruz}<span data-n></span></button></div>
+      </div>
+    </li>`).join('');
+
+  /* ---------- Las más pedidas ---------- */
+  $('[data-pedidas]').innerHTML = N.masPedidas.map(q => {
+    const b = porId[q.id], p = N.protagonistas.find(x => x.id === q.id);
+    const [ini, ...resto] = b.nombre.split(' '); const previo = resto.length > 1 ? `${ini} ${resto[0]}` : ini;
+    return `<article class="pedida">
+      <img src="fotos/${q.foto}.webp" alt="${q.alt}" width="1066" height="1600" loading="lazy" decoding="async">
+      <div class="pedida__texto">
+        <h3 class="pedida__nombre" aria-label="${b.nombre}"><small>${previo}</small><span style="--em:${p.palabra[1]}">${p.palabra[0]}</span></h3>
+        <p>${q.frase}</p>
+      </div>
+      <button class="boton boton--claro" type="button" data-sumar="${b.id}">${cruz}Sumar al pedido</button>
+    </article>`;
+  }).join('');
+
+  document.addEventListener('click', e => {
+    const s = e.target.closest('[data-sumar]'); if (s) { sumar(s.dataset.sumar); aplastar(s.dataset.sumar); return; }
+    if (e.target.closest('[data-abrir-pedido]')) abrirPedido();
+  });
+  function aplastar(id) {
+    const d = $(`[data-item="${id}"] .item__dibujo`); if (!d || quieto.matches) return;
+    d.animate([{ transform: 'none' }, { transform: 'scale(1.1,.78)', offset: .3 }, { transform: 'scale(.95,1.08)', offset: .62 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
+  }
+
+  /* ---------- Horarios y contacto ---------- */
+  const hoy = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Argentina/Buenos_Aires' })).getDay();
+  $('[data-horarios]').innerHTML = N.horarios.map(h => `<tr${h.n === hoy ? ' class="hoy"' : ''}><th scope="row">${h.dia}</th><td>${h.horas || 'Cerrado'}</td></tr>`).join('');
+  $('[data-como-llegar]').href = N.comoLlegar;
+  $('[data-whatsapp]').href = `https://wa.me/${N.whatsapp}?text=${encodeURIComponent('¡Hola Burteca! Quería hacerles una consulta.')}`;
+  $('[data-whatsapp-visible]').textContent = N.whatsappVisible;
+  $$('[data-direccion]').forEach(e => { e.textContent = N.direccion; });
+  $$('[data-a-confirmar]').forEach(e => { e.hidden = N.confirmado[e.dataset.aConfirmar]; });
+  const ig = $('[data-instagram]'); ig.href = `https://www.instagram.com/${N.instagram}/`; ig.textContent = '@' + N.instagram;
+
+  /* ---------- Pedido ---------- */
+  const CLAVE = 'burteca-pedido';
+  let pedido = [];
+  try { pedido = (JSON.parse(localStorage.getItem(CLAVE)) || []).filter(r => porId[r.id] && N.opciones.includes(r.forma) && r.n > 0); } catch (_) { pedido = []; }
+  const dialogo = $('#pedido'), form = $('[data-form]'), aviso = $('[data-aviso]');
+  const cantidadTotal = () => pedido.reduce((s, r) => s + r.n, 0);
+
+  function guardar() {
+    try { localStorage.setItem(CLAVE, JSON.stringify(pedido)); } catch (_) { /* navegación privada: el pedido vive mientras la página esté abierta */ }
+    const n = cantidadTotal();
+    $$('[data-cuenta]').forEach(c => { c.textContent = n; });
+    $('.tope__pedido').toggleAttribute('data-con-algo', n > 0);
+    $$('.mas').forEach(m => {
+      const q = pedido.filter(r => r.id === m.dataset.sumar).reduce((s, r) => s + r.n, 0);
+      $('[data-n]', m).textContent = q || ''; m.toggleAttribute('data-n', q > 0);
+    });
+    pintarPedido();
+  }
+  function sumar(id, forma = N.opciones[0]) {
+    const r = pedido.find(x => x.id === id && x.forma === forma);
+    if (r) r.n++; else pedido.push({ id, forma, n: 1 });
+    guardar();
+    avisar(`Sumaste ${porId[id].nombre}`);
+    const c = $('.tope__pedido'); if (!quieto.matches) c.animate([{ transform: 'none' }, { transform: 'scale(1.16) rotate(-3deg)' }, { transform: 'none' }], { duration: 340, easing: 'ease-out' });
+  }
+  let apagar;
+  function avisar(t) { aviso.textContent = t; aviso.setAttribute('data-ver', ''); clearTimeout(apagar); apagar = setTimeout(() => aviso.removeAttribute('data-ver'), 1900); }
+
+  function pintarPedido() {
+    const hay = pedido.length > 0;
+    $('[data-vacio]').hidden = hay; $('[data-lleno]').hidden = !hay;
+    $('[data-renglones]').innerHTML = pedido.map((r, i) => {
+      const b = porId[r.id];
+      return `<li class="renglon" data-r="${i}">
+        <div><h3>${b.nombre}</h3><span class="renglon__precio">${b.precio == null ? 'Precio a confirmar' : plata(b.precio * r.n)}</span></div>
+        <div class="cantidad"><button type="button" data-menos aria-label="${r.n === 1 ? 'Sacar' : 'Uno menos de'} ${b.nombre}">−</button><output>${r.n}</output><button type="button" data-otra aria-label="Uno más de ${b.nombre}">+</button></div>
+        <div class="formas" role="radiogroup" aria-label="De qué querés ${b.nombre}">${N.opciones.map(o => `<label><input type="radio" name="forma-${i}" value="${o}"${o === r.forma ? ' checked' : ''}><span>${o}</span></label>`).join('')}</div>
+      </li>`;
+    }).join('');
+    const sinPrecio = pedido.some(r => porId[r.id].precio == null);
+    $('[data-total]').textContent = sinPrecio ? 'A confirmar' : plata(pedido.reduce((s, r) => s + porId[r.id].precio * r.n, 0));
+  }
+  $('[data-renglones]').addEventListener('click', e => {
+    const li = e.target.closest('[data-r]'), menos = e.target.closest('[data-menos]'), otra = e.target.closest('[data-otra]'); if (!li || !(menos || otra)) return;
+    const i = +li.dataset.r, r = pedido[i]; r.n += otra ? 1 : -1; if (r.n < 1) pedido.splice(i, 1);
+    guardar();
+    const sig = $(`[data-r="${Math.min(i, pedido.length - 1)}"] ${otra ? '[data-otra]' : '[data-menos]'}`); (sig || $('[data-ir-carta]')).focus();
+  });
+  $('[data-renglones]').addEventListener('change', e => {
+    const li = e.target.closest('[data-r]'); if (!li) return; const i = +li.dataset.r, r = pedido[i], forma = e.target.value;
+    const igual = pedido.findIndex((x, k) => k !== i && x.id === r.id && x.forma === forma);
+    if (igual > -1) { pedido[igual].n += r.n; pedido.splice(i, 1); } else r.forma = forma;
+    guardar();
+    const k = pedido.findIndex(x => x.id === r.id && x.forma === forma); const foco = $(`[data-r="${k}"] input:checked`); if (foco) foco.focus();
+  });
+
+  function abrirPedido() { if (!dialogo.open) { dialogo.showModal(); if (innerWidth === document.documentElement.clientWidth) document.documentElement.style.overflow = 'hidden'; $('#t-pedido').focus({ preventScroll: true }); dialogo.scrollTop = 0; } }
+  const cerrarPedido = () => dialogo.close();
+  dialogo.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  dialogo.addEventListener('click', e => { if (e.target === dialogo) cerrarPedido(); });
+  $('[data-cerrar]').addEventListener('click', cerrarPedido);
+  $('[data-ir-carta]').addEventListener('click', () => { cerrarPedido(); $('#carta').scrollIntoView(); });
+
+  const campoDir = $('[data-campo-direccion]');
+  form.addEventListener('change', e => { if (e.target.name === 'entrega') { campoDir.hidden = e.target.value !== 'envio'; marcar('direccion', false); } });
+  form.addEventListener('input', e => { if (e.target.name === 'nombre' || e.target.name === 'direccion') marcar(e.target.name, false); });
+  function marcar(n, mal) { const c = form.elements[n], er = $('#e-' + n); er.hidden = !mal; if (mal) { c.setAttribute('aria-invalid', 'true'); c.setAttribute('aria-describedby', er.id); } else { c.removeAttribute('aria-invalid'); c.removeAttribute('aria-describedby'); } }
+
+  function armarMensaje() {
+    const d = form.elements, envio = d.entrega.value === 'envio';
+    const l = ['¡Hola Burteca! Quiero hacer este pedido:', ''];
+    pedido.forEach(r => l.push(`• ${r.n} x ${porId[r.id].nombre} (${r.forma.toLowerCase()})${porId[r.id].precio == null ? '' : ' ' + plata(porId[r.id].precio * r.n)}`));
+    l.push('', `Nombre: ${d.nombre.value.trim()}`, envio ? `Envío a: ${d.direccion.value.trim()}` : 'Lo paso a buscar por el local');
+    if (d.nota.value.trim()) l.push(`Aclaraciones: ${d.nota.value.trim()}`);
+    const sinPrecio = pedido.some(r => porId[r.id].precio == null);
+    l.push('', sinPrecio ? '¿Me pasan el total y cuánto demora?' : `Total: ${$('[data-total]').textContent}. ¿Cuánto demora?`);
+    return l.join('\n');
+  }
+  form.addEventListener('submit', e => e.preventDefault());
+  $('[data-mandar]').addEventListener('click', e => {
+    e.preventDefault(); if (!pedido.length) return;
+    const sinNombre = !form.elements.nombre.value.trim(), sinDir = form.elements.entrega.value === 'envio' && !form.elements.direccion.value.trim();
+    marcar('nombre', sinNombre); marcar('direccion', sinDir);
+    if (sinNombre || sinDir) { form.elements[sinNombre ? 'nombre' : 'direccion'].focus(); return; }
+    // un link de verdad: abre la app directo, también desde el navegador de Instagram
+    const l = document.createElement('a');
+    l.href = `https://wa.me/${N.whatsapp}?text=${encodeURIComponent(armarMensaje())}`; l.target = '_blank'; l.rel = 'noopener'; l.hidden = true;
+    form.append(l); l.click(); l.remove();
+  });
+
+  /* ---------- Barra ---------- */
+  const tope = $('.tope'); let ultimo = scrollY;
+  const marcarTope = () => {
+    const y = scrollY; tope.toggleAttribute('data-abajo', y > 24);
+    // en el celular el logo se corre al bajar, así no tapa la carta, y vuelve al subir
+    if (Math.abs(y - ultimo) > 6) { tope.toggleAttribute('data-bajando', y > ultimo && y > med.alto * .9); ultimo = y; }
+  };
+  addEventListener('scroll', marcarTope, { passive: true }); marcarTope();
+
+  /* ---------- Entradas ---------- */
+  if ('IntersectionObserver' in window && !quieto.matches) {
+    const entrar = (el, margen, alEntrar) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.setAttribute('data-espera', '');
+      const o = new IntersectionObserver(([x]) => {
+        if (!x.isIntersecting) return;
+        o.disconnect(); el.removeAttribute('data-espera');
+        if (alEntrar) alEntrar(el);
+      }, { rootMargin: `0px 0px -${margen}% 0px` });
+      o.observe(el);
+    };
+    $$('.desliza').forEach(t => entrar(t, 18));
+    // la cruz cae y queda clavada en el mapa
+    entrar($('.donde__pin'), 25, p => p.animate([
+      { transform: 'translateY(-46vh) rotate(-14deg)', easing: 'cubic-bezier(.5,0,.9,.6)' },
+      { transform: 'none', offset: .5, easing: 'ease-out' },
+      { transform: 'translateY(7px) scale(1.12,.84)', offset: .62, easing: 'ease-in-out' },
+      { transform: 'none' }
+    ], { duration: 640 }));
+  }
+
+  /* ---------- Arranque ---------- */
+  mostrar(0); guardar(); medir();
+  if (!quieto.matches && scrollY < 40) {
+    const img = burger.firstElementChild, listo = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+    const letras = document.fonts ? document.fonts.ready : 0, limite = ms => new Promise(r => setTimeout(r, ms));
+    const sigue = () => burger.lastElementChild === img; // si ya tocaron otra, manda la que eligieron
+    for (const x of [burger, sombra, palabra, adelante, atras]) x.style.visibility = 'hidden';
+    // la palabra entra apenas está la letra; la hamburguesa cae cuando ya bajó la foto
+    Promise.race([letras, limite(1200)]).then(() => {
+      palabra.style.visibility = '';
+      if (!sigue()) return;
+      $$('.palabra__renglon', palabra).forEach((r, k) => r.animate([{ transform: `translateX(${k % 2 ? 110 : -110}%)` }, { transform: 'none' }], { duration: 720, easing: 'cubic-bezier(.16,.9,.24,1)', fill: 'backwards' }));
+    });
+    Promise.race([Promise.all([listo, letras]), limite(2500)]).then(() => {
+      for (const x of [burger, sombra, adelante, atras]) x.style.visibility = '';
+      if (sigue()) { caer(img, 120); saltar(); }
+    });
+  }
+  // las otras dos protagonistas se bajan después, sin frenar la primera carga
+  addEventListener('load', () => setTimeout(() => N.protagonistas.slice(1).forEach(q => { const i = new Image(); i.sizes = '(min-width: 900px) 34vw, 50vw'; i.srcset = `fotos/${porId[q.id].foto.archivo}-680.webp 680w, fotos/${porId[q.id].foto.archivo}-1180.webp 1180w`; }), 600));
+  addEventListener('load', medir);
+})();
