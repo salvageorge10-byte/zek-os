@@ -1,0 +1,24 @@
+/* Porta: colores, letras y formas de la marca */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#b557f2; --c1-t:#0c0810; --fondo:#d3d1d3; --fondo-t:#0c0810;
+  --mando:#0c0810; --mando-t:#fff; --bot:#0c0810; --bot-t:#fff; --bot2:#b557f2; --bot2-t:#0c0810;
+  --papel:url(fotos/papel.webp) 0 0/400px #efedf0; --papel-t:#0c0810; --papel-forma:polygon(0.0% 3px,4.5% 5px,9.1% 6px,13.6% 2px,18.2% 3px,22.7% 11px,27.3% 0px,31.8% 1px,36.4% 2px,40.9% 3px,45.5% 12px,50.0% 8px,54.5% 3px,59.1% 6px,63.6% 10px,68.2% 0px,72.7% 7px,77.3% 7px,81.8% 7px,86.4% 6px,90.9% 7px,95.5% 9px,100.0% 3px,100.0% calc(100% - 6px),95.5% calc(100% - 1px),90.9% calc(100% - 7px),86.4% calc(100% - 3px),81.8% calc(100% - 12px),77.3% calc(100% - 0px),72.7% calc(100% - 11px),68.2% calc(100% - 4px),63.6% calc(100% - 8px),59.1% calc(100% - 6px),54.5% calc(100% - 7px),50.0% calc(100% - 6px),45.5% calc(100% - 11px),40.9% calc(100% - 1px),36.4% calc(100% - 10px),31.8% calc(100% - 4px),27.3% calc(100% - 1px),22.7% calc(100% - 1px),18.2% calc(100% - 6px),13.6% calc(100% - 9px),9.1% calc(100% - 6px),4.5% calc(100% - 1px),0.0% calc(100% - 10px)); --placa:#b557f2; --placa-t:#0c0810; --raya:4px solid #0c0810;
+  --ped:#0c0810; --ped-t:#fff; --loc:#0c0810; --loc-t:#fff; --don:#efedf0; --don-t:#0c0810; --con:#b557f2; --con-t:#0c0810;
+  --inter:.98; --inter-p:.9; --alto-p:.215; --alto-p2:.4; --mini-forma:none; --max-t:6.4rem;
+  --etiqueta:polygon(1% 12%,30% 5%,62% 9%,99% 0,100% 55%,98% 93%,66% 97%,31% 92%,2% 100%,0 50%);
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:480px; --mesa-t2:720px; --logo:104px; --logo2:150px; --logo-pie:150px;
+}
+body{font-size:1.1875rem}
+/* tira a cuadros, como el piso de la barra */
+.mando::before,.local::before{content:"";position:absolute;inset:-19px 0 auto;height:20px;clip-path:none;background:repeating-conic-gradient(#0c0810 0 25%,#fff 0 50%) 0 0/20px 20px}
+.local::before{inset:0 0 auto}
+.mesa__papel{display:none}
+.palabra__bloque{transform:rotate(-4deg)}
+.local .titulo span:last-child{color:#c884f7}
+.pedidas__tope{padding-bottom:64px!important;background:linear-gradient(#0c0810,#0c0810) 0 0/100% calc(100% - 20px) no-repeat,repeating-conic-gradient(#0c0810 0 25%,#fff 0 50%) 0 0/20px 20px}
+.pedida .boton--claro,.contacto .boton--claro{--relleno:#0c0810;--tinta:#fff}
+.contacto .boton:not(.boton--claro){--relleno:#fff;--tinta:#0c0810}
+.tope__logo{padding:9px 12px;background:#b557f2;clip-path:var(--etiqueta)}

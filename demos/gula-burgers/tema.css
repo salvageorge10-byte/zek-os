@@ -1,0 +1,28 @@
+/* Gula Burgers: colores, letras y formas de la marca */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:Neon;src:url(fuentes/neon.woff2) format("woff2");font-display:swap}
+:root{
+  --c1:#e39a1c; --c1-t:#1a0f07; --fondo:#100c0a; --fondo-t:#fff6e6;
+  --mando:#100c0a; --mando-t:#fff6e6; --bot:#e39a1c; --bot-t:#1a0f07; --bot2:#e39a1c; --bot2-t:#1a0f07;
+  --papel:url(fotos/papel.webp) 0 0/400px #131110; --papel-t:#fff6e6; --placa:#6b3519; --placa-t:#fff6e6; --raya:1px solid rgba(227,154,28,.45);
+  --ped:#100c0a; --ped-t:#e8a22b; --loc:#1c100a; --loc-t:#fff6e6; --don:#e39a1c; --don-t:#1a0f07; --con:#100c0a; --con-t:#fff6e6;
+  --inter:1.04; --inter-p:.98; --alto-p:.215; --alto-p2:.38; --etiqueta:none; --radio:2px; --mini-forma:none; --espacio:.005em; --max-t:8rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:520px; --mesa-t2:820px; --pal:74px; --logo:96px; --logo2:136px; --logo-pie:150px; --pin:#e39a1c;
+}
+.tope{--bot:#100c0a;--bot-t:#e8a22b}
+.tope__logo{padding:8px 10px;background:#100c0a}
+.mando{border-top:2px solid #e39a1c}
+.mando::before{display:none}
+.papel{box-shadow:inset 0 0 0 1px #e39a1c}
+.papel__tope .titulo,.contacto .titulo{color:#e8a22b}
+.mesa__papel{border-radius:50%;background:radial-gradient(closest-side,#26262a 0 84%,#3a3a40 85% 95%,#1a1a1d);height:calc(var(--bh)*.72)}
+/* la pared: madera arriba y chapa acanalada abajo, como su barra */
+.local{background:linear-gradient(rgba(16,8,4,.35),rgba(16,8,4,.72)),url(fotos/mesa.webp) 0 0/620px}
+.local .titulo{--max-t:6rem;font-family:Neon,cursive;text-transform:none;letter-spacing:0;line-height:1.08;color:#fff7d6;text-shadow:0 0 .06em #fff3b0,0 0 .22em #ffc94d,0 0 .6em rgba(255,176,32,.85)}
+.local__foto img{clip-path:none}
+.donde{--bot:#100c0a;--bot-t:#e8a22b}
+.contacto{background:linear-gradient(#100c0a,rgba(16,12,10,.84)),repeating-linear-gradient(90deg,#1b1613 0 9px,#3b322b 14px,#544840 18px,#2a231e 24px,#1b1613 30px)}
+.contacto .boton:not(.boton--claro){--relleno:#fff6e6;--tinta:#1a0f07}
+.pedida .boton--claro{--relleno:#100c0a;--tinta:#f6c25a}

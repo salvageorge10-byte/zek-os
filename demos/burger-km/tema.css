@@ -1,0 +1,24 @@
+/* Burger Km: colores, letras y formas de la marca */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#f0431c; --c1-t:#141414; --fondo:#141414; --fondo-t:#fff;
+  --mando:#141414; --mando-t:#fff; --bot:#141414; --bot-t:#fff; --bot2:#fff; --bot2-t:#141414;
+  --papel:url(fotos/papel.webp) 0 0/400px #fbf7ee; --papel-t:#141414; --placa:#ffc629; --placa-t:#141414; --raya:3px dashed #141414;
+  --ped:#141414; --ped-t:#fff; --loc:#2f3033; --loc-t:#fff; --don:#ffc629; --don-t:#141414; --con:#f0431c; --con-t:#141414;
+  --inter:.9; --inter-p:.84; --alto-p:.18; --etiqueta:none; --radio:9px; --mini-forma:none; --max-t:6.4rem;
+  --mesa-t:380px; --mesa-t2:560px; --logo:116px; --logo2:176px; --logo-pie:180px; --pin:#141414; --pin-t:#ffc629;
+}
+/* la mesa es una ruta: asfalto, doble línea amarilla y banquina blanca */
+.mesa__tela{background:linear-gradient(90deg,transparent calc(50% - 17px),#ffc629 0 calc(50% - 7px),transparent 0 calc(50% + 7px),#ffc629 0 calc(50% + 17px),transparent 0),repeating-linear-gradient(transparent 0 70px,#e9e6df 70px 190px) 13% 0/12px 100% no-repeat,repeating-linear-gradient(transparent 0 70px,#e9e6df 70px 190px) 87% 0/12px 100% no-repeat,url(fotos/mesa.webp) 50% 0/380px!important}
+.mesa__papel{background:repeating-conic-gradient(#d3202a 0 25%,#fff 0 50%) 0 0/26px 26px}
+.mando::before{inset:-9px 0 auto;height:10px;clip-path:none;background:repeating-linear-gradient(-55deg,#ffc629 0 16px,#141414 16px 32px)}
+/* botones con el filete de los carteles de ruta */
+.boton::after,.tope__pedido::after{content:"";position:absolute;inset:4px;border:2px solid currentColor;border-radius:6px;pointer-events:none;opacity:.9}
+.tope__logo{padding:9px 11px;background:#141414;border-radius:9px}
+.papel{border-radius:14px}
+.local{background:linear-gradient(90deg,transparent calc(100% - 14px),#ffc629 0 calc(100% - 8px),transparent 0),url(fotos/mesa.webp) 0 0/420px}
+.local .titulo{color:#ffc629}
+.local__foto img{clip-path:none}
+.contacto .boton:not(.boton--claro){--relleno:#141414;--tinta:#fff}

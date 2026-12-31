@@ -1,0 +1,26 @@
+/* Milo Burger: colores, letras y formas de la marca */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#f76b1c; --c1-t:#2b0f03; --fondo:#fff4e0; --fondo-t:#401804;
+  --mando:#fff4e0; --mando-t:#401804; --bot:#401804; --bot-t:#fff4e0; --bot2:#f76b1c; --bot2-t:#2b0f03;
+  --papel:#fffaf0; --papel-t:#401804; --papel-forma:polygon(0.00% 9px,2.94% 0px,5.88% 9px,8.82% 0px,11.76% 9px,14.71% 0px,17.65% 9px,20.59% 0px,23.53% 9px,26.47% 0px,29.41% 9px,32.35% 0px,35.29% 9px,38.24% 0px,41.18% 9px,44.12% 0px,47.06% 9px,50.00% 0px,52.94% 9px,55.88% 0px,58.82% 9px,61.76% 0px,64.71% 9px,67.65% 0px,70.59% 9px,73.53% 0px,76.47% 9px,79.41% 0px,82.35% 9px,85.29% 0px,88.24% 9px,91.18% 0px,94.12% 9px,97.06% 0px,100.00% 9px,100.00% calc(100% - 9px),97.06% 100%,94.12% calc(100% - 9px),91.18% 100%,88.24% calc(100% - 9px),85.29% 100%,82.35% calc(100% - 9px),79.41% 100%,76.47% calc(100% - 9px),73.53% 100%,70.59% calc(100% - 9px),67.65% 100%,64.71% calc(100% - 9px),61.76% 100%,58.82% calc(100% - 9px),55.88% 100%,52.94% calc(100% - 9px),50.00% 100%,47.06% calc(100% - 9px),44.12% 100%,41.18% calc(100% - 9px),38.24% 100%,35.29% calc(100% - 9px),32.35% 100%,29.41% calc(100% - 9px),26.47% 100%,23.53% calc(100% - 9px),20.59% 100%,17.65% calc(100% - 9px),14.71% 100%,11.76% calc(100% - 9px),8.82% 100%,5.88% calc(100% - 9px),2.94% 100%,0.00% calc(100% - 9px)); --placa:#f76b1c; --placa-t:#2b0f03; --raya:3px solid #f7a35c;
+  --ped:#fff4e0; --ped-t:#d14d06; --loc:#f76b1c; --loc-t:#2b0f03; --don:#fff4e0; --don-t:#401804; --con:#401804; --con-t:#fff4e0;
+  --inter:.96; --inter-p:.9; --alto-p:.175; --etiqueta:none; --radio:14px; --mini-forma:none; --max-t:6rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:520px; --mesa-t2:820px; --logo:100px; --logo2:150px; --logo-pie:150px;
+}
+.tope__logo{padding:9px 10px;background:#f76b1c;border-radius:14px}
+/* el papel blanco con el logo repetido, como el de sus bandejas */
+.papel{position:relative;background:#fffaf0}
+.mesa__papel{--ap:1.02;height:calc(var(--bh)*.86);top:60px;background:url(fotos/papelito.svg) 0 0/92px #fffdf8}
+.mando::before{inset:-17px 0 auto;height:18px;clip-path:none;background:radial-gradient(circle at 50% 100%,#fff4e0 0 11px,transparent 11.500px) 0 0/22px 18px repeat-x}
+.local .titulo{color:#fff4e0}
+.local{overflow:clip}
+.local::after{content:"";position:absolute;right:-30px;bottom:-26px;width:min(62vw,430px);aspect-ratio:710/743;background:url(fotos/cara.svg) 50%/contain no-repeat;transform:rotate(-8deg)}
+.local--solo .local__texto{padding-bottom:min(64vw,440px)}
+.pedida:not(.pedida--corte)::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(43,15,3,.72),rgba(43,15,3,.1) 46%,transparent 70%)}
+.pedida:not(.pedida--corte)>*:not(img){z-index:2}
+.pedida .boton--claro{--relleno:#fff4e0;--tinta:#401804}
+.contacto .boton:not(.boton--claro){--relleno:#fff4e0;--tinta:#401804}
+@media (min-width:900px){.local--solo .local__texto{padding-bottom:110px}.local::after{right:4vw;bottom:-40px;width:36vw}}

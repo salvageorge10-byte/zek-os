@@ -1,0 +1,23 @@
+/* Adriano Burgers: colores, letras y formas de la marca */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#d7301c; --c1-t:#fff3d6; --fondo:#fbeed3; --fondo-t:#451407;
+  --mando:#fff3dc; --mando-t:#451407; --bot:#451407; --bot-t:#fff3d6; --bot2:#d7301c; --bot2-t:#fff;
+  --papel:url(fotos/papel.webp) 0 0/400px #fdf3dd; --papel-t:#451407; --placa:#f58a1f; --placa-t:#451407; --raya:4px dotted #f58a1f;
+  --ped:#fbeed3; --ped-t:#cf2a14; --loc:#d7301c; --loc-t:#fff3d6; --don:#fff3dc; --don-t:#451407; --con:#451407; --con-t:#fff3d6;
+  --inter:.96; --inter-p:.88; --alto-p:.185; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:190px; --mesa-t2:300px; --pal:80px; --logo:62px; --logo2:104px; --logo-pie:120px;
+}
+.mini{border-radius:16px}
+/* el damero del logo hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:repeating-conic-gradient(#f58a1f 0 25%,#fff3dc 0 50%) 0 0/16px 16px}
+.local::before{inset:0 0 auto}
+.palabra__renglon,.pedida__nombre{text-shadow:.035em .045em 0 rgba(69,20,7,.9)}
+.papel{border-radius:26px}
+.pedida .boton--claro{--relleno:#451407;--tinta:#fff3d6}
+.contacto .boton--claro{--relleno:#ffc53a;--tinta:#451407}
+.contacto .boton:not(.boton--claro){--relleno:#d7301c}
+.mesa__papel{border-radius:50%;background:#fff8e8;height:calc(var(--bh)*.7)}
+.local__foto img{clip-path:none}

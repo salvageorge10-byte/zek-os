@@ -1,0 +1,35 @@
+/* Jazz Burgers: colores, letras y formas de la marca */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --vinilo:radial-gradient(closest-side,#fff3dc 0 5%,#ff6a13 5.5% 31%,#8c2f12 31.5% 34%,transparent 34.5%),conic-gradient(from 40deg,transparent,rgba(255,255,255,.2) 6%,transparent 13% 50%,rgba(255,255,255,.2) 56%,transparent 63%),repeating-radial-gradient(circle closest-side,#1b0d08 0 2px,#2c1710 3px 4px);
+  --c1:#ff6a13; --c1-t:#2a0d03; --fondo:#fff3dc; --fondo-t:#3b1407;
+  --mando:#fff3dc; --mando-t:#3b1407; --bot:#3b1407; --bot-t:#fff3dc; --bot2:#ff6a13; --bot2-t:#2a0d03;
+  --papel:url(fotos/papel.webp) 0 0/400px #fff3dc; --papel-t:#3b1407; --placa:#1b0d08; --placa-t:#fff3dc; --raya:3px solid #ff6a13;
+  --ped:#fff3dc; --ped-t:#d2480a; --loc:#8c2f12; --loc-t:#fff3dc; --don:#ffb02e; --don-t:#3b1407; --con:#3b1407; --con-t:#fff3dc;
+  --inter:.98; --inter-p:.88; --alto-p:.19; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:420px; --mesa-t2:640px; --pal:78px; --logo:66px; --logo2:104px; --logo-pie:120px;
+}
+.tope__logo{padding:7px;background:#fff3dc;border-radius:18px}
+.pie img{padding:10px;background:#fff3dc;border-radius:22px}
+.mini{border-radius:50%;height:50px}
+.mini[aria-pressed=true]::after{display:none}
+.mini[aria-pressed=true]{outline:3px solid #3b1407;outline-offset:2px}
+/* rayas de los 70 en el filo de la mesa */
+.mando::before,.local::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:linear-gradient(#ff6a13 0 25%,#ffb02e 0 50%,#8c2f12 0 75%,#fff3dc 0)}
+.local::before{inset:0 0 auto}
+/* el plato es un disco */
+.mesa__papel{--ap:1.25;height:calc(var(--bh)*1.25);border-radius:50%;background:var(--vinilo);top:22px}
+.item__foto::before,.lista[data-pocas] .item__foto::before{inset:auto 5% -4%;aspect-ratio:1;height:auto;border-radius:50%;background:var(--vinilo)}
+.lista[data-pocas] .item__foto{aspect-ratio:1.05}
+.lista[data-pocas] .item__foto img:not(.item__foto--entera img){bottom:22%;height:78%}
+.papel{border-radius:30px;overflow:hidden}
+.pedida .boton--claro,.contacto .boton:not(.boton--claro){--relleno:#fff3dc;--tinta:#3b1407}
+.local__foto img{clip-path:none}
+.contacto{position:relative;overflow:clip}
+.contacto::after{content:"";position:absolute;right:-34vw;bottom:-30vw;width:88vw;aspect-ratio:1;border-radius:50%;background:var(--vinilo);opacity:.55;animation:girar 5s linear infinite}
+.contacto>*{position:relative;z-index:1}
+@keyframes girar{to{transform:rotate(1turn)}}
+@media (min-width:900px){.mesa__papel{--ap:1.3;height:calc(var(--bh)*1.3);top:20px}.contacto::after{right:-6vw;bottom:-18vw;width:52vw;opacity:1}.mini{width:74px;height:74px}}
+@media (prefers-reduced-motion:reduce){.contacto::after{animation:none}}

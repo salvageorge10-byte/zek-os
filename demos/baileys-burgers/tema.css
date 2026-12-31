@@ -1,0 +1,21 @@
+/* Bailey's Smash Burgers: colores, letras y formas de la marca */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#8c1116; --c1-t:#fff; --fondo:#140405; --fondo-t:#fff;
+  --mando:#140405; --mando-t:#fff; --mando-forma:polygon(0 40%,100% 0,100% 100%,0 100%); --bot:#140405; --bot-t:#fff; --bot2:#fff; --bot2-t:#8c1116;
+  --papel:url(fotos/papel.webp) 0 0/400px #f3f1ef; --papel-t:#210608; --placa:#8c1116; --placa-t:#fff; --raya:3px solid #210608;
+  --ped:#f3f1ef; --ped-t:#140405; --loc:#8c1116; --loc-t:#fff; --don:#f3f1ef; --don-t:#210608; --con:#140405; --con-t:#fff;
+  --inter:.98; --inter-p:.94; --alto-p:.18; --etiqueta:polygon(0 10%,99% 0,100% 90%,1.5% 100%); --mini-forma:polygon(4% 4%,100% 0,96% 100%,0 96%); --max-t:6rem;
+  --mesa-img:url(fotos/patron.svg); --mesa-t:330px; --mesa-t2:520px; --pal:80px; --logo:78px; --logo2:138px; --logo-pie:150px;
+}
+.tope{--nav:#fff!important}
+.tope__nav a{color:#fff}
+/* letras negras con borde blanco, como el sticker del logo */
+.palabra__renglon,.pedida__nombre span{-webkit-text-stroke:.085em #fff;paint-order:stroke fill;letter-spacing:.01em}
+.pedida p{color:#fff}
+.contacto .titulo{color:#140405;-webkit-text-stroke:.085em #fff;paint-order:stroke fill}
+.contacto .boton:not(.boton--claro){--relleno:#8c1116}
+.mesa__papel{background:url(fotos/papel.webp) 0 0/300px #f3f1ef}
+.local{background:linear-gradient(rgba(140,17,22,.82),rgba(140,17,22,.82)),url(fotos/patron.svg) 0 0/330px #8c1116}

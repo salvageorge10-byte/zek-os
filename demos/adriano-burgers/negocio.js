@@ -1,0 +1,23 @@
+/* Adriano Burgers: todo lo que cambia seguido está acá.
+   Precio en null muestra "Precio a confirmar". WhatsApp en null abre WhatsApp para elegir a quién mandarlo. */
+window.NEGOCIO = {
+  id: "adriano-burgers", nombre: "Adriano Burgers",
+  muestra: true, // en false saca los carteles de "Muestra de ZEK.WEBS"
+  whatsapp: "5491149756609", // con 549 adelante, sin espacios
+  carta: [
+    {"id": "cheeseburger", "nombre": "Cheeseburger", "texto": "Medallones de carne, cheddar, mayonesa, ketchup y mostaza en pan de papa. Con papas.", "formas": [{"nombre": "Simple", "precio": 12500}, {"nombre": "Doble", "precio": 15800}], "foto": {"archivo": "cheeseburger", "w": 780, "h": 613}, "imagen": "carta-cheeseburger", "precio": null},
+    {"id": "big-adriano", "nombre": "Big Adriano", "texto": "Cheddar, lechuga capuchina, cebolla, pepinillos y salsa Big en pan de papa. Con papas.", "formas": [{"nombre": "Simple", "precio": 12900}, {"nombre": "Doble", "precio": 15900}], "foto": {"archivo": "big-adriano", "w": 1180, "h": 1010}, "imagen": "carta-big-adriano", "precio": null},
+    {"id": "oklahoma", "nombre": "Oklahoma", "texto": "Doble smash con cheddar y cebolla grillada, mayonesa, ketchup y mostaza. Con papas.", "precio": 14900, "foto": {"archivo": "oklahoma", "w": 1020, "h": 600}, "imagen": "carta-oklahoma"}
+  ],
+  // las del inicio. El número al lado de cada palabra es su ancho, para que llene la pantalla
+  protagonistas: [
+    {"id": "cheeseburger", "escala": 0.94, "pared": "#e2351d", "tinta": "#ffe9bd", "palabra": ["Cheeseburger", 7.709], "renglones": [["Cheese", 3.892], ["burger", 3.857]], "sueltos": [{"i": "cheddar.svg", "celu": [10, 38, 66], "compu": [28, 42, 130], "gira": -34, "v": 1.3, "t": 6.0, "d": 0, "atras": false}, {"i": "papa.svg", "celu": [92, 44, 58], "compu": [72, 46, 112], "gira": 13, "v": 1.6, "t": 6.7, "d": 1, "atras": false}, {"i": "tomate.svg", "celu": [7, 52, 48], "compu": [21.5, 58, 98], "gira": -10, "v": 0.9, "t": 7.4, "d": 2, "atras": false}, {"i": "papa.svg", "celu": [91, 31, 62], "compu": [78, 33, 112], "gira": -33, "v": 0.5, "t": 6.0, "d": 3, "atras": true}, {"i": "cheddar.svg", "celu": [93, 56, 44], "compu": [78, 60, 90], "gira": 14, "v": 1.2, "t": 6.7, "d": 4, "atras": false}, {"i": "pepino.svg", "celu": [11, 29, 50], "compu": [22, 30, 96], "gira": -9, "v": 0.6, "t": 7.4, "d": 5, "atras": true}]},
+    {"id": "big-adriano", "escala": 1, "pared": "#f58a1f", "tinta": "#fff3d6", "palabra": ["Big Adriano", 6.339], "renglones": [["Big Adriano", 6.339]], "sueltos": [{"i": "pepino.svg", "celu": [10, 38, 66], "compu": [28, 42, 130], "gira": -34, "v": 1.3, "t": 6.0, "d": 0, "atras": false}, {"i": "lechuga.svg", "celu": [92, 44, 58], "compu": [72, 46, 112], "gira": 13, "v": 1.6, "t": 6.7, "d": 1, "atras": false}, {"i": "cheddar.svg", "celu": [7, 52, 48], "compu": [21.5, 58, 98], "gira": -10, "v": 0.9, "t": 7.4, "d": 2, "atras": false}, {"i": "pepino.svg", "celu": [91, 31, 62], "compu": [78, 33, 112], "gira": -33, "v": 0.5, "t": 6.0, "d": 3, "atras": true}, {"i": "papa.svg", "celu": [93, 56, 44], "compu": [78, 60, 90], "gira": 14, "v": 1.2, "t": 6.7, "d": 4, "atras": false}, {"i": "lechuga.svg", "celu": [11, 29, 50], "compu": [22, 30, 96], "gira": -9, "v": 0.6, "t": 7.4, "d": 5, "atras": true}]},
+    {"id": "oklahoma", "escala": 0.9, "pared": "#ffc53a", "tinta": "#cf2a14", "palabra": ["Oklahoma", 5.431], "renglones": [["Oklahoma", 5.431]], "sueltos": [{"i": "papa.svg", "celu": [10, 38, 66], "compu": [28, 42, 130], "gira": -34, "v": 1.3, "t": 6.0, "d": 0, "atras": false}, {"i": "cheddar.svg", "celu": [92, 44, 58], "compu": [72, 46, 112], "gira": 13, "v": 1.6, "t": 6.7, "d": 1, "atras": false}, {"i": "cheddar.svg", "celu": [7, 52, 48], "compu": [21.5, 58, 98], "gira": -10, "v": 0.9, "t": 7.4, "d": 2, "atras": false}, {"i": "papa.svg", "celu": [91, 31, 62], "compu": [78, 33, 112], "gira": -33, "v": 0.5, "t": 6.0, "d": 3, "atras": true}, {"i": "tomate.svg", "celu": [93, 56, 44], "compu": [78, 60, 90], "gira": 14, "v": 1.2, "t": 6.7, "d": 4, "atras": false}, {"i": "papa.svg", "celu": [11, 29, 50], "compu": [22, 30, 96], "gira": -9, "v": 0.6, "t": 7.4, "d": 5, "atras": true}]}
+  ],
+  masPedidas: [
+    {"id": "big-adriano", "titulo": [["Big", 1.754], ["Adriano", 4.4]], "frase": "La de la casa: pepinillos, lechuga y salsa Big.", "fondo": "#f58a1f", "tinta": "#fff3d6"},
+    {"id": "oklahoma", "titulo": [["Okla", 2.436], ["homa", 3.035]], "frase": "Dos carnes bien aplastadas y mucha cebolla grillada.", "fondo": "#ffc53a", "tinta": "#cf2a14"}
+  ],
+  lugares: []
+};

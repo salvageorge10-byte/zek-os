@@ -1,0 +1,23 @@
+/* Perez Burger: colores, letras y formas de la marca */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#d0021b; --c1-t:#fff; --fondo:#1c2a78; --fondo-t:#fff;
+  --mando:#f8f4ea; --mando-t:#1c2a78; --bot:#1c2a78; --bot-t:#fff; --bot2:#d0021b; --bot2-t:#fff;
+  --papel:url(fotos/papel.webp) 0 0/400px #fbf8f1; --papel-t:#16205c; --placa:#1c2a78; --placa-t:#fff; --raya:2px solid #1c2a78;
+  --ped:#1c2a78; --ped-t:#fff; --loc:#d0021b; --loc-t:#fff; --don:#f8f4ea; --don-t:#1c2a78; --con:#1c2a78; --con-t:#fff;
+  --inter:.94; --inter-p:.88; --alto-p:.18; --etiqueta:none; --radio:6px; --mini-forma:none;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:230px; --mesa-t2:360px; --pal:78px; --foto-top:26%; --logo:62px; --logo2:104px; --logo-pie:120px;
+}
+.tope{--bot:#fff;--bot-t:#1c2a78}
+/* filo de barra americana: rojo, blanco y azul */
+.mando::before,.donde::before{content:"";display:block;position:absolute;inset:-14px 0 auto;height:15px;clip-path:none;background:linear-gradient(#d0021b 0 33%,#fff 0 66%,#1c2a78 0)}
+.donde{position:relative}
+.donde::before{inset:0 0 auto;z-index:2}
+.papel{border-radius:8px;box-shadow:inset 0 0 0 6px #fbf8f1,inset 0 0 0 9px #d0021b}
+.mesa__papel{border-radius:50%;background:radial-gradient(closest-side,#fff 0 72%,#1c2a78 72.5% 78%,#fff 78.5% 90%,#d0021b 90.5%);height:calc(var(--bh)*.7)}
+.pedida .boton--claro,.contacto .boton--claro{--relleno:#d0021b}
+.contacto .boton:not(.boton--claro){--relleno:#fff;--tinta:#1c2a78}
+.local{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23fff' fill-opacity='.07' d='M25 5l5.900 12.100 13.300 1.900-9.600 9.400 2.300 13.300L25 35.400 13.100 41.700l2.300-13.300L5.800 19l13.300-1.900zM75 55l5.900 12.100 13.300 1.900-9.600 9.400 2.300 13.300L75 85.400 63.100 91.700l2.300-13.300L55.800 69l13.300-1.900z'/%3E%3C/svg%3E") 0 0/88px,#d0021b}
+.local__foto img{clip-path:none}
