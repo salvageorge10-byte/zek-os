@@ -9,74 +9,59 @@ window.NEGOCIO = {
   muestra: true,
 
   /* Cuando el local confirme un dato, poné true y se va el "a confirmar" de la web. */
-  confirmado: { whatsapp: false, direccion: false, horarios: false, carta: false, masPedidas: false },
+  confirmado: { whatsapp: true, direccion: true, horarios: false, carta: false, masPedidas: false },
 
-  /* Número publicado por Tuco en 2024. Falta confirmarlo con el local. */
+  /* WhatsApp y dirección: del almanaque 2027 que publicó el local. */
   whatsapp: '5492216948515',
   whatsappVisible: '221 694-8515',
 
   instagram: 'burteca_',
-  direccion: 'Avenida 13 N° 142, La Plata',
-  comoLlegar: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Avenida 13 142, La Plata, Buenos Aires'),
+  direccion: '13 N° 146, entre 34 y 35, La Plata',
+  comoLlegar: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Avenida 13 146, La Plata, Buenos Aires'),
 
-  /* Horario que figura en sus redes. 0 = domingo. */
-  horarios: [
-    { dia: 'Lunes', n: 1, horas: null },
-    { dia: 'Martes', n: 2, horas: null },
-    { dia: 'Miércoles', n: 3, horas: '19:30 a 23:00' },
-    { dia: 'Jueves', n: 4, horas: '19:30 a 23:00' },
-    { dia: 'Viernes', n: 5, horas: '19:30 a 23:00' },
-    { dia: 'Sábado', n: 6, horas: '19:30 a 23:00' },
-    { dia: 'Domingo', n: 0, horas: '19:30 a 23:00' }
-  ],
+  /* De su Instagram, diciembre de 2026. Falta la hora de cierre: ponela en "hasta" y confirmado.horarios en true. */
+  horario: { dias: 'De lunes a lunes', desde: '19:30', hasta: null },
 
   /* Cada hamburguesa se puede pedir de cualquiera de estas formas. */
   opciones: ['Carne', 'Pollo', 'Veggie'],
 
-  /* Carta publicada en 2023. "capas" va de arriba hacia abajo y arma el dibujo. */
+  /* Menú de diciembre de 2026, más las dos últimas, que son de la carta de 2023.
+     "imagen" es la foto de la carta; null muestra "Foto a confirmar". "foto" es la grande del inicio. */
   carta: [
     {
-      id: 'cantimpalo', nombre: 'La de Cantimpalo', precio: null,
-      texto: 'Cantimpalo, cheddar, barbacoa, rúcula, aros de cebolla y tomates confitados. En pan de queso.',
-      capas: ['panQueso', 'aros', 'hojas', 'fetas', 'medallon', 'queso', 'tomate', 'medallon', 'base'],
+      id: 'roque', nombre: 'La de Roque', precio: null, imagen: 'carta-roque',
+      texto: 'Queso roque y cremoso, nuez, portobellos, panceta y salsa de morrón.'
+    },
+    {
+      id: 'huevito', nombre: 'La de Huevito', precio: null, imagen: 'carta-huevito',
+      texto: 'Huevo, cheddar, panceta, cebolla crispy y barbacoa.'
+    },
+    {
+      id: 'crispy', nombre: 'La Crispy', precio: null, imagen: 'carta-crispy',
+      texto: 'Cheddar, panceta, cebolla crispy y salsa mil islas.'
+    },
+    {
+      id: 'mielcita', nombre: 'La Mielcita', precio: null, imagen: 'carta-mielcita',
+      texto: 'Cheddar, salsa picante y panceta caramelizada con cebolla y miel. Agridulce y picantona.'
+    },
+    {
+      id: 'cantimpalo', nombre: 'La de Cantimpalo', precio: null, imagen: 'carta-cantimpalo',
+      texto: 'Cantimpalo, cheddar, rúcula, aros de cebolla y barbacoa. En pan brioche, por tiempo limitado.',
       foto: { archivo: 'cantimpalo', w: 1180, h: 1375 }
     },
     {
-      id: 'hummus', nombre: 'La de Hummus', precio: null,
-      texto: 'Hummus, cheddar y cremoso, cebolla crispy, coleslaw y salsa de morrones asados. En pan de papa.',
-      capas: ['pan', 'crispy', 'repollo', 'queso', 'medallon', 'queso', 'medallon', 'crema', 'base'],
+      id: 'cheese', nombre: 'La Cheese', precio: null, imagen: null,
+      texto: 'Cheddar y nada más.'
+    },
+    {
+      id: 'hummus', nombre: 'La de Hummus', precio: null, imagen: 'carta-hummus',
+      texto: 'Hummus, cheddar y cremoso, cebolla crispy, coleslaw y salsa de morrones asados.',
       foto: { archivo: 'hummus', w: 1180, h: 1091 }
     },
     {
-      id: 'fresca', nombre: 'La Fresca', precio: null,
-      texto: 'Cheddar, panceta, lechuga capuchina, cebolla, pepinillos y alioli. En pan de papa.',
-      capas: ['pan', 'lechuga', 'pepinos', 'cebolla', 'medallon', 'queso', 'panceta', 'medallon', 'crema', 'base'],
+      id: 'fresca', nombre: 'La Fresca', precio: null, imagen: 'carta-fresca',
+      texto: 'Cheddar, panceta, lechuga capuchina, cebolla, pepinillos y alioli.',
       foto: { archivo: 'fresca', w: 1180, h: 1138 }
-    },
-    {
-      id: 'provo', nombre: 'La de Provo', precio: null,
-      texto: 'Doble provoleta, chimi, criolla y aros de cebolla. En pan de queso.',
-      capas: ['panQueso', 'aros', 'criolla', 'provoleta', 'medallon', 'provoleta', 'medallon', 'chimi', 'base']
-    },
-    {
-      id: 'huevito', nombre: 'La de Huevito', precio: null,
-      texto: 'Huevo, cheddar, panceta, cebolla crispy y caramelizada, y barbacoa. En pan de papa.',
-      capas: ['pan', 'huevo', 'crispy', 'panceta', 'queso', 'medallon', 'queso', 'medallon', 'salsa', 'base']
-    },
-    {
-      id: 'roque', nombre: 'La de Roque', precio: null,
-      texto: 'Queso azul y cremoso, portobellos a la provenzal, nuez, panceta y salsa de morrones asados. En pan de queso.',
-      capas: ['panQueso', 'nueces', 'hongos', 'azul', 'medallon', 'panceta', 'medallon', 'salsa', 'base']
-    },
-    {
-      id: 'nachos', nombre: 'La de Nachos', precio: null,
-      texto: 'Doritos, cheddar, panceta, guacamole y salsa picante. En pan de papa.',
-      capas: ['pan', 'nachos', 'crema', 'panceta', 'queso', 'medallon', 'queso', 'medallon', 'salsa', 'base']
-    },
-    {
-      id: 'cheese', nombre: 'La Cheese', precio: null,
-      texto: 'Cheddar, salsa de ajo y barbacoa. En pan de queso.',
-      capas: ['panQueso', 'salsa', 'queso', 'medallon', 'queso', 'medallon', 'crema', 'base']
     }
   ],
 
@@ -113,7 +98,7 @@ window.NEGOCIO = {
   /* El local tiene que confirmar cuáles se piden más. Hummus es la que nombró su creadora en la nota de Tuco. */
   masPedidas: [
     { id: 'hummus', foto: 'pedida-hummus', alt: 'La de Hummus: el coleslaw violeta y la cebolla crispy se escapan del pan', frase: 'Se desarma de lo cargada que viene. Coleslaw y crispy por todos lados.' },
-    { id: 'cantimpalo', foto: 'pedida-cantimpalo', alt: 'La de Cantimpalo en pan de queso, con aros de cebolla y tomates confitados', frase: 'Pan de queso tostado, aros de cebolla y barbacoa que chorrea.' },
+    { id: 'cantimpalo', foto: 'pedida-cantimpalo', alt: 'La de Cantimpalo en pan de queso, con aros de cebolla y tomates confitados', frase: 'Rúcula, aros de cebolla y barbacoa que chorrea. Por tiempo limitado.' },
     { id: 'fresca', foto: 'pedida-fresca', alt: 'La Fresca con papas fritas y un vaso de gaseosa sobre el mantel a cuadros', frase: 'Pepinillos, lechuga y alioli. Con las papas al lado, como corresponde.' }
   ]
 };

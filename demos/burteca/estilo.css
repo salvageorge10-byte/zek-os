@@ -41,7 +41,7 @@ button{cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-c
 .desliza>span:nth-child(4){transition-delay:.21s}
 .desliza[data-espera]>span{transform:translateX(-105vw)}
 .desliza[data-espera]>span:nth-child(even){transform:translateX(105vw)}
-.donde__pin[data-espera]{opacity:0}
+.donde__mapa[data-espera] :is(.donde__foto,.donde__pin,.via){opacity:0}
 .saltar{position:fixed;left:12px;top:-80px;z-index:60;background:#fff;color:#000;padding:12px 18px}
 .saltar:focus{top:12px}
 
@@ -122,9 +122,12 @@ button{cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-c
 .papel__tope .titulo{font-size:min(calc((100vw - 64px)/5.9),7.4rem)}
 .papel__tope p{max-width:46ch;font-size:1.125rem;font-weight:500}
 .papel__pie{margin-top:24px;font-size:.9375rem;max-width:52ch}
-.item{position:relative;display:grid;grid-template-columns:clamp(74px,25vw,104px) minmax(0,1fr);column-gap:14px;align-items:center;padding:20px 0;border-top:3px solid #000}
-.item__dibujo{transform-origin:50% 100%}
-.item__dibujo svg{display:block;width:100%;height:auto;overflow:visible}
+.item{position:relative;display:grid;grid-template-columns:clamp(88px,29vw,124px) minmax(0,1fr);column-gap:12px;align-items:center;padding:20px 0;border-top:3px solid #000}
+.item__foto{position:relative;aspect-ratio:1;margin-left:-12px}
+/* la etiqueta negra del logo hace de plato: la hamburguesa la desborda */
+.item__foto::before{content:"";position:absolute;inset:45% 0 0;background:#000;clip-path:var(--etiqueta)}
+.item__foto img{position:absolute;left:4%;bottom:9%;width:92%;height:auto;transform-origin:50% 100%}
+.item__foto--falta span{position:absolute;inset:45% 14% 0;display:grid;place-items:center;color:#fff;font-size:.875rem;font-weight:700;line-height:1.15;text-align:center}
 .item h3{font:400 min(1.375rem,5.9vw)/1.1 var(--letrero);text-wrap:balance}
 .item__texto>p{margin-top:6px;font-size:1rem;line-height:1.38;text-wrap:pretty}
 .item__pie{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
@@ -160,20 +163,30 @@ button{cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-c
 .local__foto img{width:100%;clip-path:polygon(0 5%,100% 0,100% 100%,0 100%)}
 
 /* Dónde estamos */
-.donde{background:#fff;color:#000;display:grid}
-.donde__mapa{position:relative;overflow:hidden;background:#e4e4e4}
-.donde__mapa img{width:100%;height:min(78vw,60vh);object-fit:cover}
-.donde__mapa small{position:absolute;right:8px;bottom:6px;padding:1px 6px;font-size:.75rem;background:#fff}
-.donde__pin{position:absolute;left:50%;top:50%;width:44px;height:72px;margin:-70px 0 0 -22px;fill:var(--rojo);stroke:#fff;stroke-width:14;paint-order:stroke;overflow:visible}
-.donde__texto{padding:44px var(--borde) 72px;display:grid;gap:10px;justify-items:start}
-.donde__calle{margin-top:8px;font-size:1.375rem;font-weight:800;line-height:1.2}
-.donde .boton{margin-top:12px}
-.horarios{width:100%;max-width:440px;margin-top:34px;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.horarios caption{text-align:left;font-weight:800;font-size:1.25rem;padding-bottom:8px}
-.horarios th,.horarios td{padding:9px 0;border-top:1px solid #000;text-align:left;font-weight:400}
-.horarios td{text-align:right}
-.horarios .hoy th,.horarios .hoy td{font-weight:900}
-.horarios .hoy th::after{content:" (hoy)"}
+.donde{--an:min(calc(100vw - 2*var(--borde)),560px);--amarillo:#f4c613;background:var(--amarillo);color:#000;display:grid}
+.donde .titulo{padding:76px var(--borde) 0;font-size:1rem;letter-spacing:0}
+.donde .titulo span:first-child{font-size:calc(var(--an)/7.75)}
+.donde .titulo span:last-child{font-size:calc(var(--an)/4.4);line-height:.92}
+/* el punto 50%, --y es el lugar exacto del local; --m son los píxeles por metro */
+.donde__mapa{--m:.68px;--f:min(66vw,330px);--c:54px;--y:270px;position:relative;height:430px;overflow:hidden;contain:paint}
+.donde__plano{position:absolute;left:50%;top:var(--y);width:calc(var(--m)*1400);height:calc(var(--m)*1400);max-width:none;translate:-50% -50%}
+.cuadras{fill:#e3ae0c}
+.calles{fill:none;stroke:#000;stroke-width:5}
+.avenidas{fill:none;stroke:#000;stroke-width:34}
+.numeros{fill:#000;stroke:var(--amarillo);stroke-width:9;paint-order:stroke;stroke-linejoin:round;font:400 21px var(--letrero);text-anchor:middle;dominant-baseline:central}
+.numeros .av{fill:var(--amarillo);stroke:none;font-size:24px}
+.via path{fill:none;stroke:var(--rojo);stroke-width:48;stroke-dasharray:1}
+.via text{fill:#fff;font:400 38px var(--letrero);text-anchor:middle;dominant-baseline:central}
+.donde__foto{position:absolute;left:50%;bottom:calc(100% - var(--y) + var(--c)*.72);width:var(--f);margin-left:calc(var(--f)*-.5);padding:7px;background:#fff;rotate:-3deg;clip-path:polygon(0 2.5%,98.5% 0,100% 97%,1.5% 100%)}
+.donde__foto img{width:100%}
+.donde__pin{position:absolute;left:50%;top:var(--y);width:var(--c);height:calc(var(--c)*1.63);margin:calc(var(--c)*-1.63) 0 0 calc(var(--c)*-.59);fill:#fff;stroke:#000;stroke-width:22;paint-order:stroke;overflow:visible;transform-origin:59% 100%}
+.donde__mapa small{position:absolute;right:0;bottom:0;padding:2px 8px;font-size:.75rem;background:var(--amarillo)}
+.donde__texto{padding:30px var(--borde) 76px;display:grid;gap:8px;justify-items:start}
+.donde__calle{font-size:1.375rem;font-weight:800;line-height:1.2;text-wrap:balance}
+.donde__hora{margin-top:22px;font:400 1rem/1.06 var(--letrero)}
+.donde__hora span{display:block;white-space:nowrap;font-size:calc(var(--an)/11.1)}
+.donde__hora span:last-child{font-size:calc(var(--an)/10.05)}
+.donde .boton{margin-top:16px}
 
 /* Contacto y pie */
 .contacto{background:#000;color:#fff;padding:96px var(--borde) 64px;display:grid;gap:22px}
@@ -253,7 +266,8 @@ button{cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-c
   .papel{padding:56px 48px 40px}
   .papel__tope .titulo{font-size:min(15vw,7.6rem)}
   .lista{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
-  .item{grid-template-columns:124px minmax(0,1fr)}
+  .item{grid-template-columns:132px minmax(0,1fr)}
+  .donde__mapa{--m:1.05px;--f:390px;--c:82px;--y:420px;height:640px}
   .item__precio{font-size:.9688rem}
   .contacto__botones{grid-auto-flow:column;justify-content:start}
 }
@@ -288,7 +302,7 @@ button{cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-c
   .carta{scroll-margin-top:96px}
   .papel{padding:72px 72px 56px}
   .papel__tope{grid-template-columns:auto 1fr;align-items:end;gap:48px;padding-bottom:34px}
-  .item{padding:28px 0}
+  .item{grid-template-columns:168px minmax(0,1fr);column-gap:20px;padding:28px 0}
   .item h3{font-size:1.625rem}
   .pedidas__tope{padding:130px var(--borde) 60px;grid-template-columns:auto 1fr;align-items:end;gap:48px}
   .local{grid-template-columns:minmax(0,11fr) minmax(0,10fr);gap:64px;align-items:end;padding-top:140px}
@@ -296,10 +310,10 @@ button{cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-c
   .local__texto{padding-bottom:110px}
   .local__foto{margin:0 calc(var(--borde)*-1) 0 0;align-self:stretch}
   .local__foto img{height:100%;object-fit:cover;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%)}
-  .donde{grid-template-columns:minmax(0,23fr) minmax(0,17fr)}
-  .donde__mapa img{height:100%;min-height:680px}
-  .donde__texto{padding:140px var(--borde) 90px 56px;align-content:center}
-  .donde .titulo{font-size:min(6vw,6rem)}
+  .donde{--an:calc(42.5vw - 64px - var(--borde));grid-template:"mapa titulo" 1fr "mapa texto" 1.15fr/minmax(0,23fr) minmax(0,17fr)}
+  .donde .titulo{grid-area:titulo;align-self:end;padding:110px var(--borde) 0 56px}
+  .donde__mapa{--f:min(31vw,470px);--y:64%;grid-area:mapa;height:auto;min-height:780px}
+  .donde__texto{grid-area:texto;padding:34px var(--borde) 90px 56px;align-content:start}
   .contacto{padding:150px var(--borde) 90px}
   .contacto .titulo{font-size:calc((100vw - 2*var(--borde))/9.9);line-height:1}
   .contacto .titulo>span{display:inline-block}

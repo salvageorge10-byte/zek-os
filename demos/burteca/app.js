@@ -145,7 +145,7 @@
   /* ---------- Carta ---------- */
   $('[data-lista]').innerHTML = N.carta.map(b => `
     <li class="item" data-item="${b.id}">
-      <div class="item__dibujo">${window.dibujarBurger(b.id, b.capas)}</div>
+      ${b.imagen ? `<div class="item__foto"><img src="fotos/${b.imagen}.webp" alt="Foto de ${b.nombre}" width="440" height="440" loading="lazy" decoding="async"></div>` : '<div class="item__foto item__foto--falta"><span>Foto a confirmar</span></div>'}
       <div class="item__texto">
         <h3>${b.nombre}</h3>
         <p>${b.texto}</p>
@@ -172,13 +172,13 @@
     if (e.target.closest('[data-abrir-pedido]')) abrirPedido();
   });
   function aplastar(id) {
-    const d = $(`[data-item="${id}"] .item__dibujo`); if (!d || quieto.matches) return;
+    const d = $(`[data-item="${id}"] .item__foto > *`); if (!d || quieto.matches) return;
     d.animate([{ transform: 'none' }, { transform: 'scale(1.1,.78)', offset: .3 }, { transform: 'scale(.95,1.08)', offset: .62 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
   }
 
   /* ---------- Horarios y contacto ---------- */
-  const hoy = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Argentina/Buenos_Aires' })).getDay();
-  $('[data-horarios]').innerHTML = N.horarios.map(h => `<tr${h.n === hoy ? ' class="hoy"' : ''}><th scope="row">${h.dia}</th><td>${h.horas || 'Cerrado'}</td></tr>`).join('');
+  const h = N.horario;
+  $('[data-horario]').innerHTML = `<span>${h.dias}</span> <span>${h.hasta ? `de ${h.desde} a ${h.hasta}` : `desde las ${h.desde}`}</span>`;
   $('[data-como-llegar]').href = N.comoLlegar;
   $('[data-whatsapp]').href = `https://wa.me/${N.whatsapp}?text=${encodeURIComponent('¡Hola Burteca! Quería hacerles una consulta.')}`;
   $('[data-whatsapp-visible]').textContent = N.whatsappVisible;
@@ -302,13 +302,24 @@
       o.observe(el);
     };
     $$('.desliza').forEach(t => entrar(t, 18));
-    // la cruz cae y queda clavada en el mapa
-    entrar($('.donde__pin'), 25, p => p.animate([
-      { transform: 'translateY(-46vh) rotate(-14deg)', easing: 'cubic-bezier(.5,0,.9,.6)' },
-      { transform: 'none', offset: .5, easing: 'ease-out' },
-      { transform: 'translateY(7px) scale(1.12,.84)', offset: .62, easing: 'ease-in-out' },
-      { transform: 'none' }
-    ], { duration: 640 }));
+    // se marcan las dos calles, cae la foto y la cruz la clava en el lugar
+    entrar($('.donde__mapa'), 30, m => {
+      const caida = 'cubic-bezier(.5,0,.9,.6)';
+      $$('.via path', m).forEach((v, k) => v.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 420, delay: k * 130, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'backwards' }));
+      $$('.via text', m).forEach(t => t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, delay: 420, fill: 'backwards' }));
+      $('.donde__foto', m).animate([
+        { transform: 'translateY(-70vh) rotate(-13deg)', easing: caida },
+        { transform: 'none', offset: .58, easing: 'ease-out' },
+        { transform: 'translateY(-9px) rotate(1.4deg)', offset: .76, easing: 'ease-in' },
+        { transform: 'none' }
+      ], { duration: 620, delay: 330, fill: 'backwards' });
+      $('.donde__pin', m).animate([
+        { transform: 'translateY(-75vh) rotate(-14deg)', easing: caida },
+        { transform: 'none', offset: .5, easing: 'ease-out' },
+        { transform: 'translateY(6px) scale(1.12,.84)', offset: .64, easing: 'ease-in-out' },
+        { transform: 'none' }
+      ], { duration: 600, delay: 860, fill: 'backwards' });
+    });
   }
 
   /* ---------- Arranque ---------- */
