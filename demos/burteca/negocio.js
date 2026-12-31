@@ -4,6 +4,10 @@
 window.NEGOCIO = {
   nombre: 'Burteca',
 
+  /* Mientras sea una propuesta, la web aclara arriba de todo que no es la oficial.
+     Cuando el local la apruebe, poné false y se va el cartel. */
+  muestra: true,
+
   /* Cuando el local confirme un dato, poné true y se va el "a confirmar" de la web. */
   confirmado: { whatsapp: false, direccion: false, horarios: false, carta: false, masPedidas: false },
 

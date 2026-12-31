@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-AR">
+<html lang="es-AR" data-muestra>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -19,6 +19,7 @@
 <a class="saltar" href="#carta">Ir a la carta</a>
 
 <header class="tope">
+  <p class="franja" data-solo-muestra>Muestra de ZEK.WEBS. No es la web oficial.</p>
   <a class="tope__logo" href="#inicio" aria-label="Burteca, volver al inicio"><img src="fotos/logo.svg" alt="" width="1312" height="472"></a>
   <nav class="tope__nav" aria-label="Secciones">
     <a href="#carta">La carta</a>
@@ -126,7 +127,7 @@
     <a href="#local">El local</a>
     <a href="#donde">Dónde estamos</a>
   </nav>
-  <p>Propuesta de diseño de ZEK.WEBS. No es el sitio oficial de Burteca. Fotos de Burteca publicadas por Tuco.</p>
+  <p><span data-solo-muestra>Propuesta de diseño de ZEK.WEBS. No es el sitio oficial de Burteca. </span>Fotos de Burteca publicadas por Tuco.</p>
 </footer>
 
 <dialog class="pedido" id="pedido" aria-labelledby="t-pedido">
@@ -143,15 +144,15 @@
       <ul class="renglones" data-renglones></ul>
       <fieldset class="entrega">
         <legend>¿Cómo lo querés?</legend>
-        <label><input type="radio" name="entrega" value="retiro" checked><span>Lo paso a buscar</span></label>
-        <label><input type="radio" name="entrega" value="envio"><span>Con envío</span></label>
+        <label><input id="c-retiro" type="radio" name="entrega" value="retiro" checked><span>Lo paso a buscar</span></label>
+        <label><input id="c-envio" type="radio" name="entrega" value="envio"><span>Con envío</span></label>
       </fieldset>
       <p class="campo"><label for="c-nombre">Tu nombre</label><input id="c-nombre" name="nombre" autocomplete="given-name" maxlength="60"><small class="error" id="e-nombre" hidden>Poné tu nombre para que sepan de quién es el pedido.</small></p>
       <p class="campo" data-campo-direccion hidden><label for="c-direccion">Dirección para el envío</label><input id="c-direccion" name="direccion" autocomplete="street-address" maxlength="120"><small class="error" id="e-direccion" hidden>Poné la dirección para que te lo puedan llevar.</small></p>
       <p class="campo"><label for="c-nota">Aclaraciones <span class="nota">opcional</span></label><textarea id="c-nota" name="nota" rows="2" maxlength="240" placeholder="Sin cebolla, bien cocida…"></textarea></p>
       <div class="ticket__total"><span>Total</span><b data-total></b></div>
-      <button class="boton boton--rojo boton--ancho" type="submit" data-mandar>Mandar pedido por WhatsApp</button>
-      <p class="ticket__ayuda">Se abre WhatsApp con el pedido escrito. Lo revisás y lo mandás vos.</p>
+      <a class="boton boton--rojo boton--ancho" data-mandar href="#pedido" target="_blank" rel="noopener">Mandar pedido por WhatsApp</a>
+      <p class="ticket__ayuda">Se abre WhatsApp con el pedido escrito. Lo revisás y lo mandás vos.<span data-solo-muestra> Aunque esto es una muestra, si lo mandás le llega al local.</span></p>
     </div>
   </form>
 </dialog>

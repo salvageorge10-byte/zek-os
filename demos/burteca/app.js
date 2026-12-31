@@ -10,6 +10,8 @@
   const cruz = '<svg class="cruz" aria-hidden="true"><use href="#cruz"/></svg>';
   const limitar = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
+  if (N.muestra === false) { document.documentElement.removeAttribute('data-muestra'); $$('[data-solo-muestra]').forEach(e => e.remove()); }
+
   /* ---------- Inicio ---------- */
   const escena = $('.escena'), fijo = $('[data-escenario]'), palabra = $('[data-palabra]'), tela = $('[data-tela]');
   const plato = $('[data-plato]'), burger = $('[data-burger]'), sombra = $('[data-sombra]'), mando = $('[data-mando]');
@@ -225,6 +227,7 @@
     }).join('');
     const sinPrecio = pedido.some(r => porId[r.id].precio == null);
     $('[data-total]').textContent = sinPrecio ? 'A confirmar' : plata(pedido.reduce((s, r) => s + porId[r.id].precio * r.n, 0));
+    prepararLink();
   }
   $('[data-renglones]').addEventListener('click', e => {
     const li = e.target.closest('[data-r]'), menos = e.target.closest('[data-menos]'), otra = e.target.closest('[data-otra]'); if (!li || !(menos || otra)) return;
@@ -248,8 +251,8 @@
   $('[data-ir-carta]').addEventListener('click', () => { cerrarPedido(); $('#carta').scrollIntoView(); });
 
   const campoDir = $('[data-campo-direccion]');
-  form.addEventListener('change', e => { if (e.target.name === 'entrega') { campoDir.hidden = e.target.value !== 'envio'; marcar('direccion', false); } });
-  form.addEventListener('input', e => { if (e.target.name === 'nombre' || e.target.name === 'direccion') marcar(e.target.name, false); });
+  form.addEventListener('change', e => { if (e.target.name === 'entrega') { campoDir.hidden = form.elements.entrega.value !== 'envio'; marcar('direccion', false); } prepararLink(); });
+  form.addEventListener('input', e => { if (e.target.name === 'nombre' || e.target.name === 'direccion') marcar(e.target.name, false); prepararLink(); });
   function marcar(n, mal) { const c = form.elements[n], er = $('#e-' + n); er.hidden = !mal; if (mal) { c.setAttribute('aria-invalid', 'true'); c.setAttribute('aria-describedby', er.id); } else { c.removeAttribute('aria-invalid'); c.removeAttribute('aria-describedby'); } }
 
   function armarMensaje() {
@@ -262,17 +265,20 @@
     l.push('', sinPrecio ? '¿Me pasan el total y cuánto demora?' : `Total: ${$('[data-total]').textContent}. ¿Cuánto demora?`);
     return l.join('\n');
   }
-  form.addEventListener('submit', e => e.preventDefault());
+  // El botón es un link común con el pedido ya escrito: así abre la app directo, también desde Instagram.
+  function faltan() { const d = form.elements; return { nombre: !d.nombre.value.trim(), direccion: d.entrega.value === 'envio' && !d.direccion.value.trim() }; }
+  function prepararLink() {
+    const f = faltan(), listo = pedido.length > 0 && !f.nombre && !f.direccion;
+    $('[data-mandar]').href = listo ? `https://wa.me/${N.whatsapp}?text=${encodeURIComponent(armarMensaje())}` : '#pedido';
+  }
   $('[data-mandar]').addEventListener('click', e => {
-    e.preventDefault(); if (!pedido.length) return;
-    const sinNombre = !form.elements.nombre.value.trim(), sinDir = form.elements.entrega.value === 'envio' && !form.elements.direccion.value.trim();
-    marcar('nombre', sinNombre); marcar('direccion', sinDir);
-    if (sinNombre || sinDir) { form.elements[sinNombre ? 'nombre' : 'direccion'].focus(); return; }
-    // un link de verdad: abre la app directo, también desde el navegador de Instagram
-    const l = document.createElement('a');
-    l.href = `https://wa.me/${N.whatsapp}?text=${encodeURIComponent(armarMensaje())}`; l.target = '_blank'; l.rel = 'noopener'; l.hidden = true;
-    form.append(l); l.click(); l.remove();
+    const f = faltan(); marcar('nombre', f.nombre); marcar('direccion', f.direccion); prepararLink();
+    if (pedido.length && !f.nombre && !f.direccion) return;
+    e.preventDefault(); if (pedido.length) form.elements[f.nombre ? 'nombre' : 'direccion'].focus();
   });
+  form.addEventListener('submit', e => e.preventDefault());
+  // "Ir" en el teclado del celular: lo cierra y deja el botón a la vista
+  form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.campo input')) { e.preventDefault(); e.target.blur(); } });
 
   /* ---------- Barra ---------- */
   const tope = $('.tope'); let ultimo = scrollY;
