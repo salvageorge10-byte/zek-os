@@ -1,0 +1,25 @@
+/* Doctor Burger: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#fdf6df; --c1-t:#1b6b41; --fondo:#0f2e1e; --fondo-t:#fdf6df;
+  --mando:#0f2e1e; --mando-t:#fdf6df; --bot:#0f2e1e; --bot-t:#fdf9ec; --bot2:#fdf6df; --bot2-t:#1b6b41;
+  --papel:#fdf9ec; --papel-t:#123c26; --papel-forma:none; --placa:#1f7a4a; --placa-t:#fdf6df; --raya:3px dotted rgba(18,60,38,0.4);
+  --ped:#0f2e1e; --ped-t:#fdf6df; --loc:#1f7a4a; --loc-t:#fdf6df; --don:#f7d34a; --don-t:#123c26; --con:#0f2e1e; --con-t:#fdf9ec;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:none; --radio:16px; --mini-forma:none; --espacio:0em; --mayus:uppercase; --max-t:6.5rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:520px; --mesa-t2:820px; --pal:81px; --pal2:118px; --logo:132px; --logo2:198px; --logo-pie:190px; --pin:#0f2e1e; --pin-t:#fdf9ec;
+}
+.papel{--bot:#0f2e1e;--bot-t:#fdf9ec}
+.papel__tope .titulo{color:#1f7a4a}
+.pedidas__tope .titulo{color:#fdf6df}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#0f2e1e;--bot-t:#fdf9ec}
+.contacto{--bot2:#fdf6df;--bot2-t:#0f2e1e}
+.contacto .titulo{color:#fdf6df}
+.contacto .boton:not(.boton--claro){--relleno:#fdf9ec;--tinta:#0f2e1e}
+.donde__mapa--falta{display:grid;place-items:center;background:#fdf6df}
+.papel{border-radius:30px}
+.mesa__papel{border-radius:50%;--papelito:radial-gradient(closest-side,#fdf9ec 0 80%,rgba(15,46,30,0.25) 81% 83%,#fdf9ec 84%);height:calc(var(--bh)*.72)}
+.mando::before{inset:-17px 0 auto;height:18px;clip-path:none;background:radial-gradient(circle at 50% 100%,#0f2e1e 0 11px,transparent 11.500px) 0 0/22px 18px repeat-x}

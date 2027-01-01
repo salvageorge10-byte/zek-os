@@ -1,0 +1,25 @@
+/* Golden Delivery: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffe3a0; --c1-t:#6b2d00; --fondo:#201005; --fondo-t:#ffeecb;
+  --mando:#201005; --mando-t:#ffeecb; --bot:#201005; --bot-t:#fff3d4; --bot2:#ffe3a0; --bot2-t:#6b2d00;
+  --papel:#fff3d4; --papel-t:#2b1600; --papel-forma:none; --placa:#f2a900; --placa-t:#2b1600; --raya:3px dotted rgba(43,22,0,0.4);
+  --ped:#201005; --ped-t:#ffeecb; --loc:#f2a900; --loc-t:#2b1600; --don:#4a220c; --don-t:#ffd57a; --con:#201005; --con-t:#fff3d4;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:none; --radio:16px; --mini-forma:none; --espacio:0em; --mayus:none; --max-t:6.5rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:520px; --mesa-t2:820px; --pal:82px; --pal2:118px; --logo:99px; --logo2:147px; --logo-pie:161px; --pin:#201005; --pin-t:#fff3d4;
+}
+.papel{--bot:#201005;--bot-t:#fff3d4}
+.papel__tope .titulo{color:#4a220c}
+.pedidas__tope .titulo{color:#ffe3a0}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#fff3d4;--bot-t:#201005}
+.contacto{--bot2:#ffe3a0;--bot2-t:#201005}
+.contacto .titulo{color:#ffe3a0}
+.contacto .boton:not(.boton--claro){--relleno:#fff3d4;--tinta:#201005}
+.donde__mapa--falta{display:grid;place-items:center;background:#ffe3a0}
+.papel{border-radius:30px}
+.mesa__papel{border-radius:50%;--papelito:radial-gradient(closest-side,#fff3d4 0 80%,rgba(32,16,5,0.25) 81% 83%,#fff3d4 84%);height:calc(var(--bh)*.72)}
+.mando::before{inset:-17px 0 auto;height:18px;clip-path:none;background:radial-gradient(circle at 50% 100%,#201005 0 11px,transparent 11.500px) 0 0/22px 18px repeat-x}

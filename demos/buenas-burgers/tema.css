@@ -1,0 +1,25 @@
+/* Buenas Burgers: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ff9d80; --c1-t:#4a0d12; --fondo:#fff3ea; --fondo-t:#4a0d12;
+  --mando:#fff3ea; --mando-t:#4a0d12; --bot:#4a0d12; --bot-t:#ffffff; --bot2:#5c141a; --bot2-t:#ffc4b0;
+  --papel:#ffffff; --papel-t:#4a0d12; --papel-forma:none; --placa:#ff9d80; --placa-t:#4a0d12; --raya:3px dotted rgba(74,13,18,0.4);
+  --ped:#fff3ea; --ped-t:#4a0d12; --loc:#5c141a; --loc-t:#ffc4b0; --don:#ffe9d6; --don-t:#8c1f1f; --con:#4a0d12; --con-t:#ffffff;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:none; --radio:16px; --mini-forma:none; --espacio:0em; --mayus:none; --max-t:6.5rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:520px; --mesa-t2:820px; --pal:82px; --pal2:118px; --logo:131px; --logo2:194px; --logo-pie:190px; --pin:#4a0d12; --pin-t:#ffffff;
+}
+.papel{--bot:#4a0d12;--bot-t:#ffffff}
+.papel__tope .titulo{color:#5c141a}
+.pedidas__tope .titulo{color:#5c141a}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#4a0d12;--bot-t:#ffffff}
+.contacto{--bot2:#ffe9d6;--bot2-t:#4a0d12}
+.contacto .titulo{color:#ffe9d6}
+.contacto .boton:not(.boton--claro){--relleno:#ffffff;--tinta:#4a0d12}
+.donde__mapa--falta{display:grid;place-items:center;background:#ff9d80}
+.papel{border-radius:30px}
+.mesa__papel{border-radius:50%;--papelito:radial-gradient(closest-side,#ffffff 0 80%,rgba(74,13,18,0.25) 81% 83%,#ffffff 84%);height:calc(var(--bh)*.72)}
+.mando::before{inset:-17px 0 auto;height:18px;clip-path:none;background:radial-gradient(circle at 50% 100%,#fff3ea 0 11px,transparent 11.500px) 0 0/22px 18px repeat-x}

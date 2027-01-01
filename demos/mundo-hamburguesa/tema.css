@@ -1,0 +1,25 @@
+/* Mundo Hamburguesa: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#d3241f; --c1-t:#fff6df; --fondo:#0b1b4d; --fondo-t:#fff6df;
+  --mando:#0b1b4d; --mando-t:#fff6df; --bot:#0b1b4d; --bot-t:#fffbea; --bot2:#d3241f; --bot2-t:#fff6df;
+  --papel:#fffbea; --papel-t:#10256b; --papel-forma:none; --placa:#d3241f; --placa-t:#fff6df; --raya:3px dotted rgba(16,37,107,0.4);
+  --ped:#0b1b4d; --ped-t:#fff6df; --loc:#1746b8; --loc-t:#ffe14d; --don:#ffd21f; --don-t:#10256b; --con:#0b1b4d; --con-t:#fffbea;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:none; --radio:16px; --mini-forma:none; --espacio:0em; --mayus:none; --max-t:6.5rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:520px; --mesa-t2:820px; --pal:82px; --pal2:118px; --logo:131px; --logo2:195px; --logo-pie:190px; --pin:#0b1b4d; --pin-t:#fffbea;
+}
+.papel{--bot:#0b1b4d;--bot-t:#fffbea}
+.papel__tope .titulo{color:#d3241f}
+.pedidas__tope .titulo{color:#d3241f}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#0b1b4d;--bot-t:#fffbea}
+.contacto{--bot2:#ffd21f;--bot2-t:#0b1b4d}
+.contacto .titulo{color:#ffd21f}
+.contacto .boton:not(.boton--claro){--relleno:#fffbea;--tinta:#0b1b4d}
+.donde__mapa--falta{display:grid;place-items:center;background:#d3241f}
+.papel{border-radius:30px}
+.mesa__papel{border-radius:50%;--papelito:radial-gradient(closest-side,#fffbea 0 80%,rgba(11,27,77,0.25) 81% 83%,#fffbea 84%);height:calc(var(--bh)*.72)}
+.mando::before{inset:-17px 0 auto;height:18px;clip-path:none;background:radial-gradient(circle at 50% 100%,#0b1b4d 0 11px,transparent 11.500px) 0 0/22px 18px repeat-x}

@@ -1,0 +1,25 @@
+/* Chicago Burgers: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ff4f6d; --c1-t:#20040c; --fondo:#0a1026; --fondo-t:#e7f3ff;
+  --mando:#0a1026; --mando-t:#e7f3ff; --bot:#20040c; --bot-t:#e7f3ff; --bot2:#ff4f6d; --bot2-t:#20040c;
+  --papel:#131d42; --papel-t:#e7f3ff; --papel-forma:none; --placa:#ff4f6d; --placa-t:#20040c; --raya:1px solid rgba(231,243,255,0.5);
+  --ped:#0a1026; --ped-t:#e7f3ff; --loc:#5ee0ff; --loc-t:#0c1530; --don:#1a2a5c; --don-t:#5ee0ff; --con:#20040c; --con-t:#e7f3ff;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:none; --radio:6px; --mini-forma:none; --espacio:0em; --mayus:none; --max-t:6.5rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:420px; --mesa-t2:640px; --pal:82px; --pal2:118px; --logo:109px; --logo2:161px; --logo-pie:177px; --pin:#20040c; --pin-t:#e7f3ff;
+}
+.papel{--bot:#5ee0ff;--bot-t:#0c1530}
+.papel__tope .titulo{color:#ff4f6d}
+.pedidas__tope .titulo{color:#ff4f6d}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#e7f3ff;--bot-t:#20040c}
+.contacto{--bot2:#5ee0ff;--bot2-t:#20040c}
+.contacto .titulo{color:#5ee0ff}
+.contacto .boton:not(.boton--claro){--relleno:#e7f3ff;--tinta:#20040c}
+.donde__mapa--falta{display:grid;place-items:center;background:#ff4f6d}
+.papel{box-shadow:inset 0 0 0 1px #e7f3ff,inset 0 0 0 7px #131d42,inset 0 0 0 9px #e7f3ff}
+.mando{border-top:6px double #5ee0ff}
+.mando::before{display:none}

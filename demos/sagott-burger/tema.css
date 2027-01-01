@@ -1,0 +1,25 @@
+/* Sagott: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#2c4848; --c1-t:#ffc79f; --fondo:#1b2b2b; --fondo-t:#fff0d9;
+  --mando:#1b2b2b; --mando-t:#fff0d9; --bot:#1b2b2b; --bot-t:#fff6e5; --bot2:#fff0d9; --bot2-t:#a33610;
+  --papel:#fff6e5; --papel-t:#233a3a; --papel-forma:none; --placa:#2c4848; --placa-t:#ffc79f; --raya:2px solid rgba(35,58,58,0.85);
+  --ped:#1b2b2b; --ped-t:#fff0d9; --loc:#c04417; --loc-t:#fff6e5; --don:#fff0d9; --don-t:#a33610; --con:#1b2b2b; --con-t:#fff6e5;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:none; --radio:0px; --mini-forma:none; --espacio:0em; --mayus:uppercase; --max-t:6.5rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:520px; --mesa-t2:820px; --pal:78px; --pal2:118px; --logo:132px; --logo2:210px; --logo-pie:190px; --pin:#1b2b2b; --pin-t:#fff6e5;
+}
+.papel{--bot:#1b2b2b;--bot-t:#fff6e5}
+.papel__tope .titulo{color:#2c4848}
+.pedidas__tope .titulo{color:#fff0d9}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#1b2b2b;--bot-t:#fff6e5}
+.contacto{--bot2:#fff0d9;--bot2-t:#1b2b2b}
+.contacto .titulo{color:#fff0d9}
+.contacto .boton:not(.boton--claro){--relleno:#fff6e5;--tinta:#1b2b2b}
+.donde__mapa--falta{display:grid;place-items:center;background:#2c4848}
+.papel{box-shadow:inset 0 0 0 3px #233a3a}
+.mando{border-top:3px solid #2c4848}
+.mando::before{display:none}

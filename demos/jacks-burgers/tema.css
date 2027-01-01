@@ -1,0 +1,25 @@
+/* Jack's Burgers: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#f2a900; --c1-t:#2b1600; --fondo:#201005; --fondo-t:#ffeecb;
+  --mando:#201005; --mando-t:#ffeecb; --bot:#201005; --bot-t:#fff3d4; --bot2:#f2a900; --bot2-t:#2b1600;
+  --papel:#fff3d4; --papel-t:#2b1600; --papel-forma:none; --placa:#f2a900; --placa-t:#2b1600; --raya:4px solid #f2a900;
+  --ped:#201005; --ped-t:#ffeecb; --loc:#4a220c; --loc-t:#ffd57a; --don:#ffe3a0; --don-t:#6b2d00; --con:#201005; --con-t:#fff3d4;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%); --radio:0px; --mini-forma:none; --espacio:0em; --mayus:none; --max-t:6.5rem;
+  --mesa-img:repeating-linear-gradient(90deg,#ffe3a0 0 25%,#4a220c 0 50%); --mesa-t:240px; --mesa-t2:340px; --pal:82px; --pal2:118px; --logo:100px; --logo2:149px; --logo-pie:164px; --pin:#201005; --pin-t:#fff3d4;
+}
+.papel{--bot:#201005;--bot-t:#fff3d4}
+.papel__tope .titulo{color:#4a220c}
+.pedidas__tope .titulo{color:#f2a900}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#201005;--bot-t:#fff3d4}
+.contacto{--bot2:#ffe3a0;--bot2-t:#201005}
+.contacto .titulo{color:#ffe3a0}
+.contacto .boton:not(.boton--claro){--relleno:#fff3d4;--tinta:#201005}
+.donde__mapa--falta{display:grid;place-items:center;background:#f2a900}
+.papel{border-top:14px solid #f2a900;border-bottom:14px solid #f2a900}
+.mando::before{height:26px;inset:-25px 0 auto;clip-path:polygon(0 0,100% 92%,100% 100%,0 100%)}
+.contacto{border-top:18px solid #ffe3a0}

@@ -1,0 +1,25 @@
+/* Burger Kino: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffb31a; --c1-t:#1d0500; --fondo:#16090a; --fondo-t:#ffe9dc;
+  --mando:#16090a; --mando-t:#ffe9dc; --bot:#1d0500; --bot-t:#ffe9dc; --bot2:#ffb31a; --bot2-t:#1d0500;
+  --papel:#22100f; --papel-t:#ffe9dc; --papel-forma:none; --placa:#ffb31a; --placa-t:#1d0500; --raya:2px solid rgba(255,233,220,0.85);
+  --ped:#16090a; --ped-t:#ffe9dc; --loc:#f04a14; --loc-t:#1d0500; --don:#2b1210; --don-t:#ff8a4a; --con:#1d0500; --con-t:#ffe9dc;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:none; --radio:0px; --mini-forma:none; --espacio:0em; --mayus:none; --max-t:6.5rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:520px; --mesa-t2:820px; --pal:82px; --pal2:118px; --logo:91px; --logo2:134px; --logo-pie:148px; --pin:#1d0500; --pin-t:#ffe9dc;
+}
+.papel{--bot:#ffb31a;--bot-t:#1d0500}
+.papel__tope .titulo{color:#ffb31a}
+.pedidas__tope .titulo{color:#ffb31a}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#ffe9dc;--bot-t:#1d0500}
+.contacto{--bot2:#ffb31a;--bot2-t:#1d0500}
+.contacto .titulo{color:#ffb31a}
+.contacto .boton:not(.boton--claro){--relleno:#ffe9dc;--tinta:#1d0500}
+.donde__mapa--falta{display:grid;place-items:center;background:#ffb31a}
+.papel{box-shadow:inset 0 0 0 3px #ffe9dc}
+.mando{border-top:3px solid #ffb31a}
+.mando::before{display:none}

@@ -1,0 +1,25 @@
+/* Dr. Burger: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#fff2df; --c1-t:#b81a29; --fondo:#fff2df; --fondo-t:#4a0910;
+  --mando:#fff2df; --mando-t:#4a0910; --bot:#4a0910; --bot-t:#ffffff; --bot2:#cf2030; --bot2-t:#fff2df;
+  --papel:#ffffff; --papel-t:#4a0910; --papel-forma:none; --placa:#cf2030; --placa-t:#fff2df; --raya:3px dotted rgba(74,9,16,0.4);
+  --ped:#fff2df; --ped-t:#4a0910; --loc:#cf2030; --loc-t:#fff2df; --don:#9fdcf0; --don-t:#5c0a14; --con:#4a0910; --con-t:#ffffff;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:none; --radio:16px; --mini-forma:none; --espacio:0em; --mayus:uppercase; --max-t:6.5rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:520px; --mesa-t2:820px; --pal:82px; --pal2:118px; --logo:64px; --logo2:94px; --logo-pie:104px; --pin:#4a0910; --pin-t:#ffffff;
+}
+.papel{--bot:#4a0910;--bot-t:#ffffff}
+.papel__tope .titulo{color:#cf2030}
+.pedidas__tope .titulo{color:#cf2030}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#4a0910;--bot-t:#ffffff}
+.contacto{--bot2:#fff2df;--bot2-t:#4a0910}
+.contacto .titulo{color:#fff2df}
+.contacto .boton:not(.boton--claro){--relleno:#ffffff;--tinta:#4a0910}
+.donde__mapa--falta{display:grid;place-items:center;background:#fff2df}
+.papel{border-radius:30px}
+.mesa__papel{border-radius:50%;--papelito:radial-gradient(closest-side,#ffffff 0 80%,rgba(74,9,16,0.25) 81% 83%,#ffffff 84%);height:calc(var(--bh)*.72)}
+.mando::before{inset:-17px 0 auto;height:18px;clip-path:none;background:radial-gradient(circle at 50% 100%,#fff2df 0 11px,transparent 11.500px) 0 0/22px 18px repeat-x}

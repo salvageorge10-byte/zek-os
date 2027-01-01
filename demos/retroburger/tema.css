@@ -1,0 +1,25 @@
+/* Retroburger: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ff6f55; --c1-t:#3a0a02; --fondo:#fff3dc; --fondo-t:#0a3b38;
+  --mando:#fff3dc; --mando-t:#0a3b38; --bot:#3a0a02; --bot-t:#fffaf0; --bot2:#19a7a0; --bot2-t:#052e2c;
+  --papel:#fffaf0; --papel-t:#0a3b38; --papel-forma:none; --placa:#ff6f55; --placa-t:#3a0a02; --raya:1px solid rgba(10,59,56,0.5);
+  --ped:#fff3dc; --ped-t:#0a3b38; --loc:#ffe8c2; --loc-t:#0b6661; --don:#19a7a0; --don-t:#052e2c; --con:#3a0a02; --con-t:#fffaf0;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:none; --radio:6px; --mini-forma:none; --espacio:0em; --mayus:uppercase; --max-t:6.5rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:420px; --mesa-t2:640px; --pal:82px; --pal2:118px; --logo:112px; --logo2:166px; --logo-pie:183px; --pin:#3a0a02; --pin-t:#fffaf0;
+}
+.papel{--bot:#3a0a02;--bot-t:#fffaf0}
+.papel__tope .titulo{color:#0a3b38}
+.pedidas__tope .titulo{color:#19a7a0}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#3a0a02;--bot-t:#fffaf0}
+.contacto{--bot2:#ffe8c2;--bot2-t:#3a0a02}
+.contacto .titulo{color:#ffe8c2}
+.contacto .boton:not(.boton--claro){--relleno:#fffaf0;--tinta:#3a0a02}
+.donde__mapa--falta{display:grid;place-items:center;background:#ff6f55}
+.papel{box-shadow:inset 0 0 0 1px #0a3b38,inset 0 0 0 7px #fffaf0,inset 0 0 0 9px #0a3b38}
+.mando{border-top:6px double #0a3b38}
+.mando::before{display:none}

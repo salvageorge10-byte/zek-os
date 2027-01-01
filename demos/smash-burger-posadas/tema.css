@@ -1,0 +1,25 @@
+/* Smash Burger: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffd400; --c1-t:#111111; --fondo:#111111; --fondo-t:#fff8d6;
+  --mando:#111111; --mando-t:#fff8d6; --bot:#111111; --bot-t:#fff8d6; --bot2:#ffd400; --bot2-t:#111111;
+  --papel:#ffd400; --papel-t:#111111; --papel-forma:polygon(0.00% 9px,2.94% 0px,5.88% 9px,8.82% 0px,11.76% 9px,14.71% 0px,17.65% 9px,20.59% 0px,23.53% 9px,26.47% 0px,29.41% 9px,32.35% 0px,35.29% 9px,38.24% 0px,41.18% 9px,44.12% 0px,47.06% 9px,50.00% 0px,52.94% 9px,55.88% 0px,58.82% 9px,61.76% 0px,64.71% 9px,67.65% 0px,70.59% 9px,73.53% 0px,76.47% 9px,79.41% 0px,82.35% 9px,85.29% 0px,88.24% 9px,91.18% 0px,94.12% 9px,97.06% 0px,100.00% 9px,100.00% calc(100% - 9px),97.06% 100%,94.12% calc(100% - 9px),91.18% 100%,88.24% calc(100% - 9px),85.29% 100%,82.35% calc(100% - 9px),79.41% 100%,76.47% calc(100% - 9px),73.53% 100%,70.59% calc(100% - 9px),67.65% 100%,64.71% calc(100% - 9px),61.76% 100%,58.82% calc(100% - 9px),55.88% 100%,52.94% calc(100% - 9px),50.00% 100%,47.06% calc(100% - 9px),44.12% 100%,41.18% calc(100% - 9px),38.24% 100%,35.29% calc(100% - 9px),32.35% 100%,29.41% calc(100% - 9px),26.47% 100%,23.53% calc(100% - 9px),20.59% 100%,17.65% calc(100% - 9px),14.71% 100%,11.76% calc(100% - 9px),8.82% 100%,5.88% calc(100% - 9px),2.94% 100%,0.00% calc(100% - 9px)); --placa:#1c1c1c; --placa-t:#ffd400; --raya:2px dashed rgba(17,17,17,0.5);
+  --ped:#111111; --ped-t:#fff8d6; --loc:#1c1c1c; --loc-t:#ffd400; --don:#fff8d6; --don-t:#111111; --con:#111111; --con-t:#fff8d6;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:polygon(0 6%,99% 0,100% 95%,1% 100%); --radio:0px; --mini-forma:none; --espacio:0em; --mayus:none; --max-t:6.5rem;
+  --mesa-img:conic-gradient(#fff8d6 25%,#1c1c1c 0 50%,#fff8d6 0 75%,#1c1c1c 0); --mesa-t:150px; --mesa-t2:220px; --pal:82px; --pal2:118px; --logo:106px; --logo2:158px; --logo-pie:173px; --pin:#111111; --pin-t:#fff8d6;
+}
+.papel{--bot:#111111;--bot-t:#fff8d6}
+.papel__tope .titulo{color:#111111}
+.pedidas__tope .titulo{color:#ffd400}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#111111;--bot-t:#fff8d6}
+.contacto{--bot2:#fff8d6;--bot2-t:#111111}
+.contacto .titulo{color:#fff8d6}
+.contacto .boton:not(.boton--claro){--relleno:#fff8d6;--tinta:#111111}
+.donde__mapa--falta{display:grid;place-items:center;background:#ffd400}
+.mesa__papel{--papelito:#ffd400}
+.local{background:#1c1c1c}
+.local .titulo{transform-origin:0 50%;rotate:-2deg}

@@ -1,0 +1,25 @@
+/* Gandalf's Burgers: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#5b2aa8; --c1-t:#ffe27a; --fondo:#170a2e; --fondo-t:#f3e9ff;
+  --mando:#170a2e; --mando-t:#f3e9ff; --bot:#170a2e; --bot-t:#fbf6ff; --bot2:#ffcf33; --bot2-t:#2b0f5c;
+  --papel:#fbf6ff; --papel-t:#2b0f5c; --papel-forma:none; --placa:#5b2aa8; --placa-t:#ffe27a; --raya:2px solid rgba(43,15,92,0.85);
+  --ped:#170a2e; --ped-t:#f3e9ff; --loc:#ffcf33; --loc-t:#2b0f5c; --don:#2f1657; --don-t:#cdb0ff; --con:#170a2e; --con-t:#fbf6ff;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:none; --radio:0px; --mini-forma:none; --espacio:0em; --mayus:none; --max-t:6.5rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:520px; --mesa-t2:820px; --pal:82px; --pal2:118px; --logo:111px; --logo2:164px; --logo-pie:181px; --pin:#170a2e; --pin-t:#fbf6ff;
+}
+.papel{--bot:#170a2e;--bot-t:#fbf6ff}
+.papel__tope .titulo{color:#5b2aa8}
+.pedidas__tope .titulo{color:#ffcf33}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#fbf6ff;--bot-t:#170a2e}
+.contacto{--bot2:#ffcf33;--bot2-t:#170a2e}
+.contacto .titulo{color:#ffcf33}
+.contacto .boton:not(.boton--claro){--relleno:#fbf6ff;--tinta:#170a2e}
+.donde__mapa--falta{display:grid;place-items:center;background:#5b2aa8}
+.papel{box-shadow:inset 0 0 0 3px #2b0f5c}
+.mando{border-top:3px solid #5b2aa8}
+.mando::before{display:none}

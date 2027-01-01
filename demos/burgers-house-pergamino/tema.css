@@ -1,0 +1,25 @@
+/* Burger's House: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffc7a1; --c1-t:#5a1f0a; --fondo:#fbf3ff; --fondo-t:#2d1257;
+  --mando:#fbf3ff; --mando-t:#2d1257; --bot:#2d1257; --bot-t:#ffffff; --bot2:#3d1a73; --bot2-t:#e5d0ff;
+  --papel:#ffffff; --papel-t:#2d1257; --papel-forma:none; --placa:#ffc7a1; --placa-t:#5a1f0a; --raya:2px solid rgba(45,18,87,0.85);
+  --ped:#fbf3ff; --ped-t:#2d1257; --loc:#3d1a73; --loc-t:#e5d0ff; --don:#c9a6f5; --don-t:#2d1257; --con:#2d1257; --con-t:#ffffff;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:none; --radio:0px; --mini-forma:none; --espacio:0em; --mayus:none; --max-t:6.5rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:520px; --mesa-t2:820px; --pal:82px; --pal2:118px; --logo:126px; --logo2:187px; --logo-pie:190px; --pin:#2d1257; --pin-t:#ffffff;
+}
+.papel{--bot:#2d1257;--bot-t:#ffffff}
+.papel__tope .titulo{color:#3d1a73}
+.pedidas__tope .titulo{color:#3d1a73}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#2d1257;--bot-t:#ffffff}
+.contacto{--bot2:#ffc7a1;--bot2-t:#2d1257}
+.contacto .titulo{color:#ffc7a1}
+.contacto .boton:not(.boton--claro){--relleno:#ffffff;--tinta:#2d1257}
+.donde__mapa--falta{display:grid;place-items:center;background:#ffc7a1}
+.papel{box-shadow:inset 0 0 0 3px #2d1257}
+.mando{border-top:3px solid #ffc7a1}
+.mando::before{display:none}

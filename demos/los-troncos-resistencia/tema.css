@@ -1,0 +1,25 @@
+/* Los Troncos: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#2f4a2b; --c1-t:#f3e3b5; --fondo:#21130a; --fondo-t:#f7e6c8;
+  --mando:#21130a; --mando-t:#f7e6c8; --bot:#21130a; --bot-t:#ffe6bf; --bot2:#e7b766; --bot2-t:#3a1a07;
+  --papel:#f6e5c3; --papel-t:#2e1709; --papel-forma:none; --placa:#2f4a2b; --placa-t:#f3e3b5; --raya:1px solid rgba(46,23,9,0.5);
+  --ped:#21130a; --ped-t:#f7e6c8; --loc:#e7b766; --loc-t:#3a1a07; --don:#7a3b16; --don-t:#ffe6bf; --con:#21130a; --con-t:#ffe6bf;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:none; --radio:6px; --mini-forma:none; --espacio:0em; --mayus:none; --max-t:6.5rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:420px; --mesa-t2:640px; --pal:82px; --pal2:118px; --logo:95px; --logo2:142px; --logo-pie:156px; --pin:#21130a; --pin-t:#ffe6bf;
+}
+.papel{--bot:#21130a;--bot-t:#ffe6bf}
+.papel__tope .titulo{color:#2f4a2b}
+.pedidas__tope .titulo{color:#e7b766}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#ffe6bf;--bot-t:#21130a}
+.contacto{--bot2:#e7b766;--bot2-t:#21130a}
+.contacto .titulo{color:#e7b766}
+.contacto .boton:not(.boton--claro){--relleno:#ffe6bf;--tinta:#21130a}
+.donde__mapa--falta{display:grid;place-items:center;background:#2f4a2b}
+.papel{box-shadow:inset 0 0 0 1px #2e1709,inset 0 0 0 7px #f6e5c3,inset 0 0 0 9px #2e1709}
+.mando{border-top:6px double #e7b766}
+.mando::before{display:none}

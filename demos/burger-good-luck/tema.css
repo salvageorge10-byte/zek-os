@@ -1,0 +1,25 @@
+/* BurgerGoodLuck: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#f7d34a; --c1-t:#123c26; --fondo:#0f2e1e; --fondo-t:#fdf6df;
+  --mando:#0f2e1e; --mando-t:#fdf6df; --bot:#0f2e1e; --bot-t:#fdf9ec; --bot2:#f7d34a; --bot2-t:#123c26;
+  --papel:#fdf9ec; --papel-t:#123c26; --papel-forma:none; --placa:#f7d34a; --placa-t:#123c26; --raya:1px solid rgba(18,60,38,0.5);
+  --ped:#0f2e1e; --ped-t:#fdf6df; --loc:#fdf6df; --loc-t:#1b6b41; --don:#1f7a4a; --don-t:#fdf6df; --con:#0f2e1e; --con-t:#fdf9ec;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:none; --radio:6px; --mini-forma:none; --espacio:0em; --mayus:none; --max-t:6.5rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:420px; --mesa-t2:640px; --pal:82px; --pal2:118px; --logo:100px; --logo2:148px; --logo-pie:163px; --pin:#0f2e1e; --pin-t:#fdf9ec;
+}
+.papel{--bot:#0f2e1e;--bot-t:#fdf9ec}
+.papel__tope .titulo{color:#1f7a4a}
+.pedidas__tope .titulo{color:#f7d34a}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#fdf9ec;--bot-t:#0f2e1e}
+.contacto{--bot2:#fdf6df;--bot2-t:#0f2e1e}
+.contacto .titulo{color:#fdf6df}
+.contacto .boton:not(.boton--claro){--relleno:#fdf9ec;--tinta:#0f2e1e}
+.donde__mapa--falta{display:grid;place-items:center;background:#f7d34a}
+.papel{box-shadow:inset 0 0 0 1px #123c26,inset 0 0 0 7px #fdf9ec,inset 0 0 0 9px #123c26}
+.mando{border-top:6px double #fdf6df}
+.mando::before{display:none}

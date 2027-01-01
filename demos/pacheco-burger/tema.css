@@ -1,0 +1,25 @@
+/* Pacheco Burger: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#f6dcae; --c1-t:#6b0d20; --fondo:#2b0509; --fondo-t:#ffe7c9;
+  --mando:#2b0509; --mando-t:#ffe7c9; --bot:#2b0509; --bot-t:#fff2df; --bot2:#f6dcae; --bot2-t:#6b0d20;
+  --papel:#fff2df; --papel-t:#4a0a18; --papel-forma:none; --placa:#e0653a; --placa-t:#2b0509; --raya:1px solid rgba(74,10,24,0.5);
+  --ped:#2b0509; --ped-t:#ffe7c9; --loc:#e0653a; --loc-t:#2b0509; --don:#7d1128; --don-t:#ffe7c9; --con:#2b0509; --con-t:#fff2df;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:none; --radio:6px; --mini-forma:none; --espacio:0em; --mayus:uppercase; --max-t:6.5rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:420px; --mesa-t2:640px; --pal:82px; --pal2:118px; --logo:112px; --logo2:166px; --logo-pie:182px; --pin:#2b0509; --pin-t:#fff2df;
+}
+.papel{--bot:#2b0509;--bot-t:#fff2df}
+.papel__tope .titulo{color:#7d1128}
+.pedidas__tope .titulo{color:#f6dcae}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#fff2df;--bot-t:#2b0509}
+.contacto{--bot2:#f6dcae;--bot2-t:#2b0509}
+.contacto .titulo{color:#f6dcae}
+.contacto .boton:not(.boton--claro){--relleno:#fff2df;--tinta:#2b0509}
+.donde__mapa--falta{display:grid;place-items:center;background:#f6dcae}
+.papel{box-shadow:inset 0 0 0 1px #4a0a18,inset 0 0 0 7px #fff2df,inset 0 0 0 9px #4a0a18}
+.mando{border-top:6px double #f6dcae}
+.mando::before{display:none}

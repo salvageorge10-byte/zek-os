@@ -1,0 +1,25 @@
+/* BurgerMan: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#1746b8; --c1-t:#ffe14d; --fondo:#0b1b4d; --fondo-t:#fff6df;
+  --mando:#0b1b4d; --mando-t:#fff6df; --bot:#0b1b4d; --bot-t:#fffbea; --bot2:#ffd21f; --bot2-t:#10256b;
+  --papel:#fffbea; --papel-t:#10256b; --papel-forma:polygon(0.00% 9px,2.94% 0px,5.88% 9px,8.82% 0px,11.76% 9px,14.71% 0px,17.65% 9px,20.59% 0px,23.53% 9px,26.47% 0px,29.41% 9px,32.35% 0px,35.29% 9px,38.24% 0px,41.18% 9px,44.12% 0px,47.06% 9px,50.00% 0px,52.94% 9px,55.88% 0px,58.82% 9px,61.76% 0px,64.71% 9px,67.65% 0px,70.59% 9px,73.53% 0px,76.47% 9px,79.41% 0px,82.35% 9px,85.29% 0px,88.24% 9px,91.18% 0px,94.12% 9px,97.06% 0px,100.00% 9px,100.00% calc(100% - 9px),97.06% 100%,94.12% calc(100% - 9px),91.18% 100%,88.24% calc(100% - 9px),85.29% 100%,82.35% calc(100% - 9px),79.41% 100%,76.47% calc(100% - 9px),73.53% 100%,70.59% calc(100% - 9px),67.65% 100%,64.71% calc(100% - 9px),61.76% 100%,58.82% calc(100% - 9px),55.88% 100%,52.94% calc(100% - 9px),50.00% 100%,47.06% calc(100% - 9px),44.12% 100%,41.18% calc(100% - 9px),38.24% 100%,35.29% calc(100% - 9px),32.35% 100%,29.41% calc(100% - 9px),26.47% 100%,23.53% calc(100% - 9px),20.59% 100%,17.65% calc(100% - 9px),14.71% 100%,11.76% calc(100% - 9px),8.82% 100%,5.88% calc(100% - 9px),2.94% 100%,0.00% calc(100% - 9px)); --placa:#1746b8; --placa-t:#ffe14d; --raya:2px dashed rgba(16,37,107,0.5);
+  --ped:#0b1b4d; --ped-t:#fff6df; --loc:#ffd21f; --loc-t:#10256b; --don:#d3241f; --don-t:#fff6df; --con:#0b1b4d; --con-t:#fffbea;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:polygon(0 6%,99% 0,100% 95%,1% 100%); --radio:0px; --mini-forma:none; --espacio:0em; --mayus:none; --max-t:6.5rem;
+  --mesa-img:conic-gradient(#ffd21f 25%,#1746b8 0 50%,#ffd21f 0 75%,#1746b8 0); --mesa-t:150px; --mesa-t2:220px; --pal:82px; --pal2:118px; --logo:74px; --logo2:110px; --logo-pie:121px; --pin:#0b1b4d; --pin-t:#fffbea;
+}
+.papel{--bot:#0b1b4d;--bot-t:#fffbea}
+.papel__tope .titulo{color:#1746b8}
+.pedidas__tope .titulo{color:#ffd21f}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#0b1b4d;--bot-t:#fffbea}
+.contacto{--bot2:#ffd21f;--bot2-t:#0b1b4d}
+.contacto .titulo{color:#ffd21f}
+.contacto .boton:not(.boton--claro){--relleno:#fffbea;--tinta:#0b1b4d}
+.donde__mapa--falta{display:grid;place-items:center;background:#1746b8}
+.mesa__papel{--papelito:#fffbea}
+.local{background:#ffd21f}
+.local .titulo{transform-origin:0 50%;rotate:-2deg}

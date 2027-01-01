@@ -1,0 +1,25 @@
+/* Lugano'Burger: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffd21f; --c1-t:#10256b; --fondo:#0b1b4d; --fondo-t:#fff6df;
+  --mando:#0b1b4d; --mando-t:#fff6df; --bot:#0b1b4d; --bot-t:#fffbea; --bot2:#ffd21f; --bot2-t:#10256b;
+  --papel:#fffbea; --papel-t:#10256b; --papel-forma:none; --placa:#ffd21f; --placa-t:#10256b; --raya:4px solid #ffd21f;
+  --ped:#0b1b4d; --ped-t:#fff6df; --loc:#d3241f; --loc-t:#fff6df; --don:#1746b8; --don-t:#ffe14d; --con:#0b1b4d; --con-t:#fffbea;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%); --radio:0px; --mini-forma:none; --espacio:0em; --mayus:uppercase; --max-t:6.5rem;
+  --mesa-img:repeating-linear-gradient(90deg,#ffd21f 0 25%,#d3241f 0 50%); --mesa-t:240px; --mesa-t2:340px; --pal:82px; --pal2:118px; --logo:104px; --logo2:154px; --logo-pie:169px; --pin:#0b1b4d; --pin-t:#fffbea;
+}
+.papel{--bot:#0b1b4d;--bot-t:#fffbea}
+.papel__tope .titulo{color:#d3241f}
+.pedidas__tope .titulo{color:#ffd21f}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#fffbea;--bot-t:#0b1b4d}
+.contacto{--bot2:#ffd21f;--bot2-t:#0b1b4d}
+.contacto .titulo{color:#ffd21f}
+.contacto .boton:not(.boton--claro){--relleno:#fffbea;--tinta:#0b1b4d}
+.donde__mapa--falta{display:grid;place-items:center;background:#ffd21f}
+.papel{border-top:14px solid #ffd21f;border-bottom:14px solid #ffd21f}
+.mando::before{height:26px;inset:-25px 0 auto;clip-path:polygon(0 0,100% 92%,100% 100%,0 100%)}
+.contacto{border-top:18px solid #ffd21f}

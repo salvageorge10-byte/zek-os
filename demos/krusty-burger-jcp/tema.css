@@ -1,0 +1,25 @@
+/* Krusty Burger: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffb000; --c1-t:#123320; --fondo:#0b2a1b; --fondo-t:#fff2c9;
+  --mando:#0b2a1b; --mando-t:#fff2c9; --bot:#2b0800; --bot-t:#fff7dd; --bot2:#ffb000; --bot2-t:#123320;
+  --papel:#fff7dd; --papel-t:#123320; --papel-forma:none; --placa:#ffb000; --placa-t:#123320; --raya:3px dotted rgba(18,51,32,0.4);
+  --ped:#0b2a1b; --ped-t:#fff2c9; --loc:#0d6b3f; --loc-t:#ffe08a; --don:#ff5a36; --don-t:#2b0800; --con:#2b0800; --con-t:#fff7dd;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:none; --radio:16px; --mini-forma:none; --espacio:0em; --mayus:none; --max-t:6.5rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:520px; --mesa-t2:820px; --pal:82px; --pal2:118px; --logo:73px; --logo2:109px; --logo-pie:119px; --pin:#2b0800; --pin-t:#fff7dd;
+}
+.papel{--bot:#2b0800;--bot-t:#fff7dd}
+.papel__tope .titulo{color:#0d6b3f}
+.pedidas__tope .titulo{color:#ffb000}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#2b0800;--bot-t:#fff7dd}
+.contacto{--bot2:#ffb000;--bot2-t:#2b0800}
+.contacto .titulo{color:#ffb000}
+.contacto .boton:not(.boton--claro){--relleno:#fff7dd;--tinta:#2b0800}
+.donde__mapa--falta{display:grid;place-items:center;background:#ffb000}
+.papel{border-radius:30px}
+.mesa__papel{border-radius:50%;--papelito:radial-gradient(closest-side,#fff7dd 0 80%,rgba(43,8,0,0.25) 81% 83%,#fff7dd 84%);height:calc(var(--bh)*.72)}
+.mando::before{inset:-17px 0 auto;height:18px;clip-path:none;background:radial-gradient(circle at 50% 100%,#0b2a1b 0 11px,transparent 11.500px) 0 0/22px 18px repeat-x}

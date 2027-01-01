@@ -1,0 +1,25 @@
+/* Lutova: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffcf33; --c1-t:#2b0f5c; --fondo:#170a2e; --fondo-t:#f3e9ff;
+  --mando:#170a2e; --mando-t:#f3e9ff; --bot:#170a2e; --bot-t:#fbf6ff; --bot2:#ffcf33; --bot2-t:#2b0f5c;
+  --papel:#fbf6ff; --papel-t:#2b0f5c; --papel-forma:none; --placa:#ffcf33; --placa-t:#2b0f5c; --raya:4px solid #ffcf33;
+  --ped:#170a2e; --ped-t:#f3e9ff; --loc:#2f1657; --loc-t:#cdb0ff; --don:#5b2aa8; --don-t:#ffe27a; --con:#170a2e; --con-t:#fbf6ff;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%); --radio:0px; --mini-forma:none; --espacio:0em; --mayus:uppercase; --max-t:6.5rem;
+  --mesa-img:repeating-linear-gradient(90deg,#ffcf33 0 25%,#2f1657 0 50%); --mesa-t:240px; --mesa-t2:340px; --pal:60px; --pal2:90px; --logo:132px; --logo2:210px; --logo-pie:190px; --pin:#170a2e; --pin-t:#fbf6ff;
+}
+.papel{--bot:#170a2e;--bot-t:#fbf6ff}
+.papel__tope .titulo{color:#5b2aa8}
+.pedidas__tope .titulo{color:#ffcf33}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#fbf6ff;--bot-t:#170a2e}
+.contacto{--bot2:#ffcf33;--bot2-t:#170a2e}
+.contacto .titulo{color:#ffcf33}
+.contacto .boton:not(.boton--claro){--relleno:#fbf6ff;--tinta:#170a2e}
+.donde__mapa--falta{display:grid;place-items:center;background:#ffcf33}
+.papel{border-top:14px solid #ffcf33;border-bottom:14px solid #ffcf33}
+.mando::before{height:26px;inset:-25px 0 auto;clip-path:polygon(0 0,100% 92%,100% 100%,0 100%)}
+.contacto{border-top:18px solid #ffcf33}

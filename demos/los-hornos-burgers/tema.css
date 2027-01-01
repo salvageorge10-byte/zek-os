@@ -1,0 +1,25 @@
+/* Los Hornos Burgers: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffe9d6; --c1-t:#8c1f1f; --fondo:#fff3ea; --fondo-t:#4a0d12;
+  --mando:#fff3ea; --mando-t:#4a0d12; --bot:#4a0d12; --bot-t:#ffffff; --bot2:#5c141a; --bot2-t:#ffc4b0;
+  --papel:#ffffff; --papel-t:#4a0d12; --papel-forma:polygon(0.00% 9px,2.94% 0px,5.88% 9px,8.82% 0px,11.76% 9px,14.71% 0px,17.65% 9px,20.59% 0px,23.53% 9px,26.47% 0px,29.41% 9px,32.35% 0px,35.29% 9px,38.24% 0px,41.18% 9px,44.12% 0px,47.06% 9px,50.00% 0px,52.94% 9px,55.88% 0px,58.82% 9px,61.76% 0px,64.71% 9px,67.65% 0px,70.59% 9px,73.53% 0px,76.47% 9px,79.41% 0px,82.35% 9px,85.29% 0px,88.24% 9px,91.18% 0px,94.12% 9px,97.06% 0px,100.00% 9px,100.00% calc(100% - 9px),97.06% 100%,94.12% calc(100% - 9px),91.18% 100%,88.24% calc(100% - 9px),85.29% 100%,82.35% calc(100% - 9px),79.41% 100%,76.47% calc(100% - 9px),73.53% 100%,70.59% calc(100% - 9px),67.65% 100%,64.71% calc(100% - 9px),61.76% 100%,58.82% calc(100% - 9px),55.88% 100%,52.94% calc(100% - 9px),50.00% 100%,47.06% calc(100% - 9px),44.12% 100%,41.18% calc(100% - 9px),38.24% 100%,35.29% calc(100% - 9px),32.35% 100%,29.41% calc(100% - 9px),26.47% 100%,23.53% calc(100% - 9px),20.59% 100%,17.65% calc(100% - 9px),14.71% 100%,11.76% calc(100% - 9px),8.82% 100%,5.88% calc(100% - 9px),2.94% 100%,0.00% calc(100% - 9px)); --placa:#ff9d80; --placa-t:#4a0d12; --raya:2px dashed rgba(74,13,18,0.5);
+  --ped:#fff3ea; --ped-t:#4a0d12; --loc:#ff9d80; --loc-t:#4a0d12; --don:#5c141a; --don-t:#ffc4b0; --con:#4a0d12; --con-t:#ffffff;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:polygon(0 6%,99% 0,100% 95%,1% 100%); --radio:0px; --mini-forma:none; --espacio:0em; --mayus:none; --max-t:6.5rem;
+  --mesa-img:conic-gradient(#ffe9d6 25%,#ff9d80 0 50%,#ffe9d6 0 75%,#ff9d80 0); --mesa-t:150px; --mesa-t2:220px; --pal:82px; --pal2:118px; --logo:120px; --logo2:179px; --logo-pie:190px; --pin:#4a0d12; --pin-t:#ffffff;
+}
+.papel{--bot:#4a0d12;--bot-t:#ffffff}
+.papel__tope .titulo{color:#5c141a}
+.pedidas__tope .titulo{color:#5c141a}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#ffffff;--bot-t:#4a0d12}
+.contacto{--bot2:#ffe9d6;--bot2-t:#4a0d12}
+.contacto .titulo{color:#ffe9d6}
+.contacto .boton:not(.boton--claro){--relleno:#ffffff;--tinta:#4a0d12}
+.donde__mapa--falta{display:grid;place-items:center;background:#ffe9d6}
+.mesa__papel{--papelito:#ffffff}
+.local{background:#ff9d80}
+.local .titulo{transform-origin:0 50%;rotate:-2deg}

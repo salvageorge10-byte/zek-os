@@ -1,0 +1,25 @@
+/* BUR GER: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#1a2a5c; --c1-t:#5ee0ff; --fondo:#0a1026; --fondo-t:#e7f3ff;
+  --mando:#0a1026; --mando-t:#e7f3ff; --bot:#20040c; --bot-t:#e7f3ff; --bot2:#ff4f6d; --bot2-t:#20040c;
+  --papel:#131d42; --papel-t:#e7f3ff; --papel-forma:none; --placa:#ff4f6d; --placa-t:#20040c; --raya:2px solid rgba(231,243,255,0.85);
+  --ped:#0a1026; --ped-t:#e7f3ff; --loc:#ff4f6d; --loc-t:#20040c; --don:#5ee0ff; --don-t:#0c1530; --con:#20040c; --con-t:#e7f3ff;
+  --inter:1.04; --inter-p:.98; --alto-p:.2; --alto-p2:.34; --etiqueta:none; --radio:0px; --mini-forma:none; --espacio:0em; --mayus:uppercase; --max-t:6.5rem;
+  --mesa-img:url(fotos/mesa.webp); --mesa-t:520px; --mesa-t2:820px; --pal:82px; --pal2:118px; --logo:86px; --logo2:127px; --logo-pie:140px; --pin:#20040c; --pin-t:#e7f3ff;
+}
+.papel{--bot:#5ee0ff;--bot-t:#0c1530}
+.papel__tope .titulo{color:#ff4f6d}
+.pedidas__tope .titulo{color:#ff4f6d}
+.pedida__nombre span:last-child{padding-bottom:.14em}
+.pedida .boton--claro{--relleno:var(--pt);--tinta:var(--pf)}
+.donde{--bot:#20040c;--bot-t:#e7f3ff}
+.contacto{--bot2:#5ee0ff;--bot2-t:#20040c}
+.contacto .titulo{color:#5ee0ff}
+.contacto .boton:not(.boton--claro){--relleno:#e7f3ff;--tinta:#20040c}
+.donde__mapa--falta{display:grid;place-items:center;background:#1a2a5c}
+.papel{box-shadow:inset 0 0 0 3px #e7f3ff}
+.mando{border-top:3px solid #1a2a5c}
+.mando::before{display:none}
