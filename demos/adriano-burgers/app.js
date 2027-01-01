@@ -291,26 +291,45 @@
   let apagar;
   function avisar(t) { aviso.textContent = t; aviso.setAttribute('data-ver', ''); clearTimeout(apagar); apagar = setTimeout(() => aviso.removeAttribute('data-ver'), 1900); }
 
+  const menos = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8H14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>';
+  const mas = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8H14M8 2V14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>';
+  let vistos = null;
   function pintarPedido() {
     const hay = pedido.length > 0;
-    $('[data-vacio]').hidden = hay; $('[data-lleno]').hidden = !hay;
+    $('[data-vacio]').hidden = hay; $$('[data-lleno]').forEach(x => { x.hidden = !hay; });
+    const clave = r => r.id + r.forma, nuevos = vistos && pedido.filter(r => !vistos.some(v => v.startsWith(r.id))).map(clave);
     $('[data-renglones]').innerHTML = pedido.map((r, i) => {
-      const b = porId[r.id];
-      return `<li class="renglon" data-r="${i}">
-        <div><h3>${b.nombre}</h3><span class="renglon__precio">${precioDe(b, r.forma) == null ? 'Precio a confirmar' : plata(precioDe(b, r.forma) * r.n)}</span></div>
-        <div class="cantidad"><button type="button" data-menos aria-label="${r.n === 1 ? 'Sacar' : 'Uno menos de'} ${b.nombre}">−</button><output>${r.n}</output><button type="button" data-otra aria-label="Uno más de ${b.nombre}">+</button></div>
-        ${b.formas ? `<div class="formas" role="radiogroup" aria-label="Cómo querés ${b.nombre}">${b.formas.map(({ nombre: o }) => `<label><input type="radio" name="forma-${i}" value="${o}"${o === r.forma ? ' checked' : ''}><span>${o}</span></label>`).join('')}</div>` : ''}
+      const b = porId[r.id], valor = precioDe(b, r.forma);
+      return `<li class="renglon" data-r="${i}" style="--pared:${color[r.id].pared}"${nuevos && nuevos.includes(clave(r)) ? ' data-entra' : ''}>
+        <div class="renglon__foto"><img src="fotos/${b.foto.archivo}-680.webp" alt="" width="${b.foto.w}" height="${b.foto.h}"></div>
+        <div class="renglon__datos">
+          <h3>${b.nombre}</h3>
+          ${b.formas ? `<div class="formas" role="radiogroup" aria-label="Tamaño de ${b.nombre}">${b.formas.map(({ nombre: o }) => `<label><input type="radio" name="forma-${i}" value="${o}"${o === r.forma ? ' checked' : ''}><span>${o}</span></label>`).join('')}</div>` : '<p class="renglon__viene">Viene doble</p>'}
+          <div class="renglon__fila">
+            <span class="renglon__precio">${valor == null ? 'A confirmar' : plata(valor * r.n)}</span>
+            <div class="cantidad"><button type="button" data-menos aria-label="${r.n === 1 ? 'Sacar' : 'Uno menos de'} ${b.nombre}">${menos}</button><output>${r.n}</output><button type="button" data-otra aria-label="Uno más de ${b.nombre}">${mas}</button></div>
+          </div>
+        </div>
       </li>`;
     }).join('');
-    const sinPrecio = pedido.some(r => precioDe(porId[r.id], r.forma) == null);
-    $('[data-total]').textContent = sinPrecio ? 'A confirmar' : plata(pedido.reduce((s, r) => s + precioDe(porId[r.id], r.forma) * r.n, 0));
+    vistos = pedido.map(clave);
+    // las que todavía no pidió, para sumarlas sin volver a la carta
+    const otras = N.carta.filter(b => !pedido.some(r => r.id === b.id));
+    $('[data-otras]').hidden = !otras.length; $('[data-otras-titulo]').hidden = !hay;
+    $('[data-otras-lista]').innerHTML = otras.map(b => {
+      const f = b.formas && b.formas[0], valor = f ? f.precio : b.precio;
+      return `<li><button class="otra" type="button" data-sumar="${b.id}" style="--pared:${color[b.id].pared}"><span class="otra__foto"><img src="fotos/${b.foto.archivo}-mini.webp" alt="" width="75" height="75"></span><span><b>${b.nombre}</b><small>${f ? f.nombre : 'Viene doble'}, ${valor == null ? 'precio a confirmar' : plata(valor)}</small></span><i>${mas}</i></button></li>`;
+    }).join('');
+    const sinPrecio = pedido.some(r => precioDe(porId[r.id], r.forma) == null), total = $('[data-total]'), antes = total.textContent;
+    total.textContent = sinPrecio ? 'A confirmar' : plata(pedido.reduce((s, r) => s + precioDe(porId[r.id], r.forma) * r.n, 0));
+    if (antes && antes !== total.textContent) { total.removeAttribute('data-salta'); void total.offsetWidth; total.setAttribute('data-salta', ''); }
     prepararLink();
   }
   $('[data-renglones]').addEventListener('click', e => {
     const li = e.target.closest('[data-r]'), menos = e.target.closest('[data-menos]'), otra = e.target.closest('[data-otra]'); if (!li || !(menos || otra)) return;
     const i = +li.dataset.r, r = pedido[i]; r.n += otra ? 1 : -1; if (r.n < 1) pedido.splice(i, 1);
     guardar();
-    const sig = $(`[data-r="${Math.min(i, pedido.length - 1)}"] ${otra ? '[data-otra]' : '[data-menos]'}`); (sig || $('[data-ir-carta]')).focus();
+    const sig = $(`[data-r="${Math.min(i, pedido.length - 1)}"] ${otra ? '[data-otra]' : '[data-menos]'}`); (sig || $('#t-pedido')).focus({ preventScroll: !sig });
   });
   $('[data-renglones]').addEventListener('change', e => {
     const li = e.target.closest('[data-r]'); if (!li) return; const i = +li.dataset.r, r = pedido[i], forma = e.target.value;
@@ -320,42 +339,31 @@
     const k = pedido.findIndex(x => x.id === r.id && x.forma === forma); const foco = $(`[data-r="${k}"] input:checked`); if (foco) foco.focus();
   });
 
-  function abrirPedido() { if (!dialogo.open) { dialogo.showModal(); if (innerWidth === document.documentElement.clientWidth) document.documentElement.style.overflow = 'hidden'; $('#t-pedido').focus({ preventScroll: true }); dialogo.scrollTop = 0; } }
+  function abrirPedido() { if (!dialogo.open) { dialogo.showModal(); if (innerWidth === document.documentElement.clientWidth) document.documentElement.style.overflow = 'hidden'; $('#t-pedido').focus({ preventScroll: true }); $('[data-cuerpo]').scrollTop = 0; } }
   const cerrarPedido = () => dialogo.close();
   dialogo.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
   dialogo.addEventListener('click', e => { if (e.target === dialogo) cerrarPedido(); });
   $('[data-cerrar]').addEventListener('click', cerrarPedido);
-  $('[data-ir-carta]').addEventListener('click', () => { cerrarPedido(); $('#carta').scrollIntoView(); });
+  // al sumar desde el pedido, el botón desaparece de la lista: el foco vuelve al título
+  $('[data-otras-lista]').addEventListener('click', e => { if (e.target.closest('[data-sumar]')) setTimeout(() => $('#t-pedido').focus({ preventScroll: true })); });
 
-  const campoDir = $('[data-campo-direccion]');
-  form.addEventListener('change', e => { if (e.target.name === 'entrega') { campoDir.hidden = form.elements.entrega.value !== 'envio'; marcar('direccion', false); } prepararLink(); });
-  form.addEventListener('input', e => { if (e.target.name === 'nombre' || e.target.name === 'direccion') marcar(e.target.name, false); prepararLink(); });
-  function marcar(n, mal) { const c = form.elements[n], er = $('#e-' + n); er.hidden = !mal; if (mal) { c.setAttribute('aria-invalid', 'true'); c.setAttribute('aria-describedby', er.id); } else { c.removeAttribute('aria-invalid'); c.removeAttribute('aria-describedby'); } }
+  form.addEventListener('change', prepararLink);
+  form.addEventListener('input', prepararLink);
 
   function armarMensaje() {
-    const d = form.elements, envio = d.entrega.value === 'envio';
+    const dir = form.elements.direccion.value.trim();
     const l = [`¡Hola ${N.nombre}! Quiero hacer este pedido:`, ''];
     pedido.forEach(r => l.push(`• ${r.n} x ${porId[r.id].nombre}${r.forma ? ` (${r.forma.toLowerCase()})` : ''}${precioDe(porId[r.id], r.forma) == null ? '' : ' ' + plata(precioDe(porId[r.id], r.forma) * r.n)}`));
-    l.push('', `Nombre: ${d.nombre.value.trim()}`, envio ? `Envío a: ${d.direccion.value.trim()}` : 'Lo paso a buscar');
-    if (d.nota.value.trim()) l.push(`Aclaraciones: ${d.nota.value.trim()}`);
+    l.push('', dir ? `Envío a: ${dir}` : 'La dirección se las paso por acá.');
     const sinPrecio = pedido.some(r => precioDe(porId[r.id], r.forma) == null);
     l.push('', sinPrecio ? '¿Me pasan el total y cuánto demora?' : `Total según la web: ${$('[data-total]').textContent}. ¿Me lo confirman y me dicen cuánto demora?`);
     return l.join('\n');
   }
   // El botón es un link común con el pedido ya escrito: así abre la app directo, también desde Instagram.
-  function faltan() { const d = form.elements; return { nombre: !d.nombre.value.trim(), direccion: d.entrega.value === 'envio' && !d.direccion.value.trim() }; }
-  function prepararLink() {
-    const f = faltan(), listo = pedido.length > 0 && !f.nombre && !f.direccion;
-    $('[data-mandar]').href = listo ? chat(armarMensaje()) : '#pedido';
-  }
-  $('[data-mandar]').addEventListener('click', e => {
-    const f = faltan(); marcar('nombre', f.nombre); marcar('direccion', f.direccion); prepararLink();
-    if (pedido.length && !f.nombre && !f.direccion) return;
-    e.preventDefault(); if (pedido.length) form.elements[f.nombre ? 'nombre' : 'direccion'].focus();
-  });
+  function prepararLink() { $('[data-mandar]').href = pedido.length ? chat(armarMensaje()) : '#pedido'; }
   form.addEventListener('submit', e => e.preventDefault());
   // "Ir" en el teclado del celular: lo cierra y deja el botón a la vista
-  form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.campo input')) { e.preventDefault(); e.target.blur(); } });
+  form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#c-direccion')) { e.preventDefault(); e.target.blur(); } });
 
   /* ---------- Barra ---------- */
   const tope = $('.tope'); let ultimo = scrollY;
