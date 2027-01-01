@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es-AR" data-muestra>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bendito Morfi | Hamburguesas en Mina Clavero</title>
+<meta name="description" content="Hamburguesas en Mina Clavero. Delivery y take away. Muestra de diseño de ZEK.WEBS.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7b2d8b">
+<link rel="icon" href="fotos/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/letrero.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="fotos/doblecebolla-680.webp" imagesrcset="fotos/doblecebolla-680.webp 680w, fotos/doblecebolla-1180.webp 1180w" imagesizes="(min-width: 900px) 46vw, 60vw">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cruz" viewBox="0 0 40 40"><path d="M15 0H25V15H40V25H25V40H15V25H0V15H15Z"/></symbol></svg>
+
+<a class="saltar" href="#carta">Ir a la carta</a>
+
+<header class="tope">
+  <p class="franja" data-solo-muestra>Muestra de ZEK.WEBS. No es la web oficial.</p>
+  <a class="tope__logo" href="#inicio" aria-label="Bendito Morfi, volver al inicio"><img src="fotos/logo.svg" alt="" width="710" height="399"></a>
+  <nav class="tope__nav" aria-label="Secciones">
+    <a href="#carta">La carta</a>
+    <a href="#pedidas">Las más pedidas</a>
+    <a href="#local">El local</a>
+    <a href="#donde">Dónde estamos</a>
+  </nav>
+  <button class="tope__pedido" type="button" data-abrir-pedido aria-haspopup="dialog"><span>Tu pedido</span> <b data-cuenta>0</b></button>
+</header>
+
+<main>
+  <div class="escena" id="inicio">
+    <section class="fijo" data-escenario aria-roledescription="carrusel" aria-label="Hamburguesas de Bendito Morfi">
+      <h1 class="oculto">Bendito Morfi, hamburguesas en Mina Clavero</h1>
+      <div class="pared" data-pared></div>
+      <div class="palabra" data-palabra aria-hidden="true"></div>
+      <div class="mesa" aria-hidden="true"><div class="mesa__tela" data-tela><div class="mesa__papel"></div></div></div>
+      <div class="sueltos sueltos--atras" data-sueltos-atras aria-hidden="true"></div>
+      <div class="plato" data-plato>
+        <div class="plato__sombra" data-sombra></div>
+        <div class="plato__burger" data-burger></div>
+      </div>
+      <div class="sueltos" data-sueltos aria-hidden="true"></div>
+      <div class="mando" data-mando>
+        <div class="mando__texto" data-ficha aria-live="polite"></div>
+        <div class="mando__elegir" data-elegir role="group" aria-label="Elegí una hamburguesa"></div>
+        <div class="mando__compra">
+          <p class="mando__precio" data-precio></p>
+          <button class="boton boton--claro" type="button" data-sumar-actual><svg class="cruz" aria-hidden="true"><use href="#cruz"/></svg>Sumar al pedido</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="carta" id="carta" aria-labelledby="t-carta">
+      <div class="papel">
+        <header class="papel__tope">
+          <h2 class="titulo" id="t-carta" style="--em:4.223"><span>La carta</span></h2>
+          <p>Acá van las burgers. Los lomitos se suman igual.</p>
+        </header>
+        <ul class="lista" data-lista></ul>
+        <p class="papel__pie">Fotos ilustrativas: cada nombre describe lo que se ve. Las fotos, los nombres y los precios reales los carga Bendito Morfi.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="pedidas" id="pedidas" aria-labelledby="t-pedidas">
+    <header class="pedidas__tope">
+      <h2 class="titulo" id="t-pedidas" style="--em:4.038"><span>Las más</span> <span>pedidas</span></h2>
+      <p>Selección de muestra. Cuáles salen más, lo confirma el local.</p>
+    </header>
+    <div data-pedidas></div>
+  </section>
+
+  <section class="local" id="local" aria-labelledby="t-local">
+    <div class="local__texto">
+      <h2 class="titulo desliza" id="t-local" style="--em:4.062"><span>En la</span> <span>rotonda</span></h2>
+      <p>Lomitos, burgers, pizzas y empanadas en Mitre 1442.</p>
+      <p>Delivery y take away en Mina Clavero.</p>
+      <ul class="local__datos">
+        <li>Delivery y take away</li>
+        <li>Mitre 1442, Mina Clavero</li>
+      </ul>
+    </div>
+    <div class="local__asoma" aria-hidden="true"><img src="fotos/panceta-680.webp" srcset="fotos/panceta-680.webp 680w, fotos/panceta-1180.webp 1180w" sizes="(min-width: 900px) 48vw, 104vw" alt="" width="1180" height="1021" loading="lazy" decoding="async"></div>
+  </section>
+
+  <section class="donde" id="donde" aria-labelledby="t-donde">
+    <div class="donde__escena">
+      <img class="donde__plano" src="fotos/plano.svg" alt="Mapa de Mina Clavero" width="1800" height="500" loading="lazy" decoding="async">
+      <div class="pasacalle"><svg class="pasacalle__soga" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M-2 2Q50 42 102 2"/></svg>
+      <div class="pasacalle__tela" style="--ren:1"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 3Q50 13 100 3C98.500 30 98.500 66 100 91Q50 105 0 91C1.500 66 1.500 30 0 3Z"/></svg><h2 class="titulo" id="t-donde" style="--em:4.865"><small>Estamos en</small><span>Mitre 1442</span> <small>Mina Clavero</small></h2></div></div>
+      <svg class="donde__dibujo donde__moto" viewBox="0 0 220 170" aria-hidden="true"><ellipse cx="112" cy="159" rx="98" ry="9" fill="#2c0d36" opacity=".28"/>
+<g stroke="#2c0d36" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g fill="#2c0d36"><circle cx="54" cy="134" r="23"/><circle cx="176" cy="134" r="23"/></g><g fill="#fbf2e0"><circle cx="54" cy="134" r="10"/><circle cx="176" cy="134" r="10"/></g>
+<path fill="#fbf2e0" d="M150 62L172 132" stroke-width="12"/><path fill="none" stroke="#fbf2e0" d="M152 66L172 128" stroke-width="3"/>
+<path fill="#ff9b42" d="M24 118C22 92 38 80 62 80H104C112 80 114 86 115 94L117 110H138L134 62C133 52 138 46 146 46C156 46 160 54 162 62L176 104C184 105 196 108 202 118C192 112 170 110 158 122C152 130 148 134 140 134H86C84 110 62 102 46 106C36 108 30 112 24 118Z"/>
+<path fill="#fbf2e0" d="M139 76C139 66 150 64 153 73L161 97C163 104 143 106 142 97Z"/>
+<path fill="#2c0d36" d="M62 80C62 70 70 68 80 68H104C113 68 114 80 106 80Z"/>
+<path fill="none" d="M148 47L142 31L126 27" stroke-width="7"/><path fill="#b5cf3a" d="M146 36H162C169 36 170 52 162 52H150Z"/>
+<rect x="14" y="14" width="66" height="58" rx="10" fill="#b5cf3a"/><path d="M14 30H80" fill="none"/></g>
+<g fill="#2c0d36"><path d="M29 50C29 40 36 37 47 37S65 40 65 50Z"/><rect x="27" y="52.500" width="40" height="4.500" rx="2"/><path d="M29 59.500H65C65 65 62 67 58 67H36C32 67 29 65 29 59.500Z"/></g></svg>
+      <small class="donde__credito">Mapa: © OpenStreetMap</small>
+    </div>
+    <div class="donde__tarjeta">
+      <div class="donde__que"><p class="donde__calle" data-direccion>Mitre 1442, Mina Clavero</p><p>Delivery y take away.</p></div>
+      <dl class="donde__hora"><div><dt>Horario</dt><dd class="sin">A confirmar</dd></div></dl>
+      <div class="donde__botones"><a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Mitre+1442%2C+Mina+Clavero%2C+C%C3%B3rdoba" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="boton" data-whatsapp href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+      <p class="nota">El mapa muestra la zona, no la puerta.</p>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto" aria-labelledby="t-contacto">
+    <h2 class="titulo desliza" id="t-contacto" style="--em:3.931"><span>Bendito</span> <span>hambre</span></h2>
+    <p>Armás el pedido acá y sale directo al WhatsApp del local.</p>
+    <div class="contacto__botones">
+      <button class="boton boton--claro boton--grande" type="button" data-abrir-pedido aria-haspopup="dialog">Ver tu pedido</button>
+      <a class="boton boton--grande" data-whatsapp href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+    <dl class="contacto__datos">
+      <div><dt>WhatsApp</dt><dd><a data-whatsapp href="#" target="_blank" rel="noopener">3544 63-2040</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/benditomorfi/" target="_blank" rel="noopener">@benditomorfi</a></dd></div>
+      <div><dt>Dirección</dt><dd>Mitre 1442, Mina Clavero</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="pie">
+  <img src="fotos/logo.svg" alt="Bendito Morfi" width="710" height="399" loading="lazy">
+  <nav aria-label="Secciones, al pie">
+    <a href="#carta">La carta</a>
+    <a href="#pedidas">Las más pedidas</a>
+    <a href="#local">El local</a>
+    <a href="#donde">Dónde estamos</a>
+  </nav>
+  <p><span data-solo-muestra>Propuesta de diseño de ZEK.WEBS. No es el sitio oficial de Bendito Morfi. </span>Fotos ilustrativas de Unsplash. El logo también es de muestra: van los del local.</p>
+</footer>
+
+<dialog class="pedido" id="pedido" aria-labelledby="t-pedido">
+  <form class="ticket" method="dialog" data-form novalidate>
+    <header class="ticket__tope">
+      <h2 class="titulo" id="t-pedido" tabindex="-1">Tu pedido</h2>
+      <button class="ticket__cerrar" type="button" data-cerrar>Cerrar</button>
+    </header>
+    <div class="ticket__vacio" data-vacio>
+      <p>Todavía no sumaste nada.</p>
+      <button class="boton" type="button" data-ir-carta>Ver la carta</button>
+    </div>
+    <div class="ticket__lleno" data-lleno hidden>
+      <ul class="renglones" data-renglones></ul>
+      <fieldset class="entrega">
+        <legend>¿Cómo lo querés?</legend>
+        <label><input id="c-retiro" type="radio" name="entrega" value="retiro" checked><span>Lo paso a buscar</span></label>
+        <label><input id="c-envio" type="radio" name="entrega" value="envio"><span>Con envío</span></label>
+      </fieldset>
+      <p class="campo"><label for="c-nombre">Tu nombre</label><input id="c-nombre" name="nombre" autocomplete="given-name" maxlength="60"><small class="error" id="e-nombre" hidden>Poné tu nombre para que sepan de quién es el pedido.</small></p>
+      <p class="campo" data-campo-direccion hidden><label for="c-direccion">Dirección para el envío</label><input id="c-direccion" name="direccion" autocomplete="street-address" maxlength="120"><small class="error" id="e-direccion" hidden>Poné la dirección para que te lo puedan llevar.</small></p>
+      <p class="campo"><label for="c-nota">Aclaraciones <span class="nota">opcional</span></label><textarea id="c-nota" name="nota" rows="2" maxlength="240" placeholder="Sin cebolla, bien cocida…"></textarea></p>
+      <div class="ticket__total"><span>Total</span><b data-total></b></div>
+      <a class="boton boton--ancho" data-mandar href="#pedido" target="_blank" rel="noopener">Mandar pedido por WhatsApp</a>
+      <p class="ticket__ayuda">Se abre WhatsApp con el pedido escrito. Lo revisás y lo mandás vos.<span data-solo-muestra> Aunque esto es una muestra, si lo mandás le llega al local.</span></p>
+    </div>
+  </form>
+</dialog>
+
+<div class="aviso" data-aviso role="status" aria-live="polite"></div>
+
+<script src="negocio.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

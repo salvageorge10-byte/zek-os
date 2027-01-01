@@ -1,0 +1,29 @@
+/* El Almacén: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#f6b84a; --c1-t:#2e1a12; --fondo:#fff2de; --fondo-t:#2e1a12;
+  --mando:#fff2de; --mando-t:#2e1a12; --bot:#2e1a12; --bot-t:#fff2de; --bot2:#f6b84a; --bot2-t:#2e1a12;
+  --papel:#fff7ea; --papel-t:#2e1a12; --raya:4px double #bc4b27; --p1:#f6b84a; --p2:#bc4b27;
+  --ped:#fff2de; --ped-t:#2e1a12; --loc:#2f6f66; --loc-t:#fff2de; --con:#2e1a12; --con-t:#fff2de;
+  --don:#f6b84a; --don-t:#2e1a12; --suelo:#bc4b27; --cartel:#fff6e8; --tinta-d:#2e1a12; --fuerte:#bc4b27; --ficha:#f6b84a; --ficha-t:#2e1a12; --palo:#b6a697; --sombra-d:rgba(46,26,18,0.85);
+  --inter:1.024; --inter-p:0.854; --alto-p:.185; --alto-p2:.32; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-t:170px; --mesa-t2:260px; --pal:81px; --pal2:122px; --logo:113px; --pm:6.571; --logo2:177px; --logo-pie:195px;
+}
+.mini{border-radius:16px}
+.papel{border-radius:28px}
+.mesa__tela{--t:var(--mesa-t);background:repeating-conic-gradient(from 45deg,#bc4b27 0 25%,#fff2de 0 50%) 0 0/var(--t) var(--t)}
+@media (min-width:900px){.mesa__tela{--t:var(--mesa-t2);background-size:var(--t) var(--t)}}
+.mesa__papel{border-radius:50%;background:#fffaf2;height:calc(var(--bh)*.7)}
+/* el dibujo del mantel hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before,.contacto::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:repeating-conic-gradient(from 45deg,#bc4b27 0 25%,#fff2de 0 50%) 0 0/18px 18px}
+.local::before,.contacto::before{inset:0 0 auto}
+.contacto{position:relative}
+.papel__tope .titulo,.pedidas__tope .titulo{color:#bc4b27}
+.local .titulo{color:#fff2de;text-shadow:.035em .045em 0 #2e1a12}
+.pedida .boton--claro{--relleno:#2e1a12;--tinta:#fff2de}
+.contacto .titulo{color:#f6b84a}
+.contacto .boton--claro{--relleno:#f6b84a;--tinta:#2e1a12}
+.contacto .boton:not(.boton--claro){--relleno:#fff2de;--tinta:#2e1a12}
+.donde__botones .boton:nth-child(2){--relleno:#bc4b27;--tinta:#fff2de}

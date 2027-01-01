@@ -1,0 +1,29 @@
+/* JR Burger: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffc62e; --c1-t:#260f4f; --fondo:#fbf0e4; --fondo-t:#260f4f;
+  --mando:#fbf0e4; --mando-t:#260f4f; --bot:#260f4f; --bot-t:#fbf0e4; --bot2:#ffc62e; --bot2-t:#260f4f;
+  --papel:#fcf5ed; --papel-t:#260f4f; --raya:4px double #f0568c; --p1:#ffc62e; --p2:#f0568c;
+  --ped:#fbf0e4; --ped-t:#260f4f; --loc:#6a35b8; --loc-t:#fbf0e4; --con:#260f4f; --con-t:#fbf0e4;
+  --don:#ffc62e; --don-t:#260f4f; --suelo:#f0568c; --cartel:#fcf4ec; --tinta-d:#260f4f; --fuerte:#6a35b8; --ficha:#ffc62e; --ficha-t:#260f4f; --palo:#b0a1b0; --sombra-d:rgba(38,15,79,0.85);
+  --inter:0.94; --inter-p:0.8; --alto-p:.185; --alto-p2:.32; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-t:170px; --mesa-t2:260px; --pal:81px; --pal2:122px; --logo:106px; --pm:7.101; --logo2:166px; --logo-pie:183px;
+}
+.mini{border-radius:16px}
+.papel{border-radius:28px}
+.mesa__tela{--t:var(--mesa-t);background:repeating-conic-gradient(from 45deg,#f0568c 0 25%,#fbf0e4 0 50%) 0 0/var(--t) var(--t)}
+@media (min-width:900px){.mesa__tela{--t:var(--mesa-t2);background-size:var(--t) var(--t)}}
+.mesa__papel{border-radius:50%;background:#fdf9f4;height:calc(var(--bh)*.7)}
+/* el dibujo del mantel hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before,.contacto::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:repeating-conic-gradient(from 45deg,#f0568c 0 25%,#fbf0e4 0 50%) 0 0/18px 18px}
+.local::before,.contacto::before{inset:0 0 auto}
+.contacto{position:relative}
+.papel__tope .titulo,.pedidas__tope .titulo{color:#6a35b8}
+.local .titulo{color:#fbf0e4;text-shadow:.035em .045em 0 #260f4f}
+.pedida .boton--claro{--relleno:#260f4f;--tinta:#fbf0e4}
+.contacto .titulo{color:#ffc62e}
+.contacto .boton--claro{--relleno:#ffc62e;--tinta:#260f4f}
+.contacto .boton:not(.boton--claro){--relleno:#fbf0e4;--tinta:#260f4f}
+.donde__botones .boton:nth-child(2){--relleno:#6a35b8;--tinta:#fbf0e4}

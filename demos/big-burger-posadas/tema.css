@@ -1,0 +1,29 @@
+/* Big Burger: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#c36c1d; --c1-t:#2c1306; --fondo:#fdeecf; --fondo-t:#2c1306;
+  --mando:#fdeecf; --mando-t:#2c1306; --bot:#2c1306; --bot-t:#fdeecf; --bot2:#c36c1d; --bot2-t:#2c1306;
+  --papel:#fef4e0; --papel-t:#2c1306; --raya:4px double #6b2c12; --p1:#c36c1d; --p2:#6b2c12;
+  --ped:#fdeecf; --ped-t:#2c1306; --loc:#6b2c12; --loc-t:#fdeecf; --con:#2c1306; --con-t:#fdeecf;
+  --don:#ffbe4d; --don-t:#2c1306; --suelo:#c36c1d; --cartel:#fef3dd; --tinta-d:#2c1306; --fuerte:#c36c1d; --ficha:#ffbe4d; --ficha-t:#2c1306; --palo:#b4a189; --sombra-d:rgba(44,19,6,0.85);
+  --inter:1.008; --inter-p:0.838; --alto-p:.185; --alto-p2:.32; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-t:170px; --mesa-t2:260px; --pal:81px; --pal2:122px; --logo:104px; --pm:5.295; --logo2:163px; --logo-pie:179px;
+}
+.mini{border-radius:16px}
+.papel{border-radius:28px}
+.mesa__tela{--t:var(--mesa-t);background:repeating-conic-gradient(from 45deg,#6b2c12 0 25%,#fdeecf 0 50%) 0 0/var(--t) var(--t)}
+@media (min-width:900px){.mesa__tela{--t:var(--mesa-t2);background-size:var(--t) var(--t)}}
+.mesa__papel{border-radius:50%;background:#fef8ec;height:calc(var(--bh)*.7)}
+/* el dibujo del mantel hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before,.contacto::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:repeating-conic-gradient(from 45deg,#6b2c12 0 25%,#fdeecf 0 50%) 0 0/18px 18px}
+.local::before,.contacto::before{inset:0 0 auto}
+.contacto{position:relative}
+.papel__tope .titulo,.pedidas__tope .titulo{color:#c36c1d}
+.local .titulo{color:#fdeecf;text-shadow:.035em .045em 0 #2c1306}
+.pedida .boton--claro{--relleno:#2c1306;--tinta:#fdeecf}
+.contacto .titulo{color:#ffbe4d}
+.contacto .boton--claro{--relleno:#ffbe4d;--tinta:#2c1306}
+.contacto .boton:not(.boton--claro){--relleno:#fdeecf;--tinta:#2c1306}
+.donde__botones .boton:nth-child(2){--relleno:#c36c1d;--tinta:#2c1306}

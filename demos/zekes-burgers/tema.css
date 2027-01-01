@@ -1,0 +1,29 @@
+/* Zeke's Burgers: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#2b59c3; --c1-t:#fff3d6; --fondo:#fff3d6; --fondo-t:#14224f;
+  --mando:#fff3d6; --mando-t:#14224f; --bot:#14224f; --bot-t:#fff3d6; --bot2:#2b59c3; --bot2-t:#fff3d6;
+  --papel:#fff7e4; --papel-t:#14224f; --raya:4px solid #e2745a; --p1:#2b59c3; --p2:#d23017;
+  --ped:#fff3d6; --ped-t:#14224f; --loc:#2b59c3; --loc-t:#fff3d6; --con:#14224f; --con-t:#fff3d6;
+  --don:#ffb01f; --don-t:#14224f; --suelo:#d23017; --cartel:#fff7e2; --tinta-d:#14224f; --fuerte:#2b59c3; --ficha:#ffb01f; --ficha-t:#14224f; --palo:#adaaa7; --sombra-d:rgba(20,34,79,0.85);
+  --inter:0.995; --inter-p:0.83; --alto-p:.185; --alto-p2:.32; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-t:150px; --mesa-t2:230px; --pal:81px; --pal2:122px; --logo:72px; --pm:6.461; --logo2:112px; --logo-pie:123px;
+}
+.mini{border-radius:16px}
+.papel{border-radius:28px}
+.mesa__tela{--t:var(--mesa-t);background:linear-gradient(90deg,rgba(210,48,23,0.62) 50%,transparent 0) 0 0/var(--t) var(--t),linear-gradient(rgba(210,48,23,0.62) 50%,transparent 0) 0 0/var(--t) var(--t),linear-gradient(#fff3d6,#fff3d6) 0 0/var(--t) var(--t)}
+@media (min-width:900px){.mesa__tela{--t:var(--mesa-t2);background-size:var(--t) var(--t)}}
+.mesa__papel{border-radius:50%;background:#fffaef;height:calc(var(--bh)*.7)}
+/* el dibujo del mantel hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before,.contacto::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:linear-gradient(90deg,rgba(210,48,23,0.62) 50%,transparent 0) 0 0/16px 16px,linear-gradient(rgba(210,48,23,0.62) 50%,transparent 0) 0 0/16px 16px,linear-gradient(#fff3d6,#fff3d6) 0 0/16px 16px}
+.local::before,.contacto::before{inset:0 0 auto}
+.contacto{position:relative}
+.papel__tope .titulo,.pedidas__tope .titulo{color:#2b59c3}
+.local .titulo{color:#fff3d6;text-shadow:.035em .045em 0 #14224f}
+.pedida .boton--claro{--relleno:#14224f;--tinta:#fff3d6}
+.contacto .titulo{color:#ffb01f}
+.contacto .boton--claro{--relleno:#ffb01f;--tinta:#14224f}
+.contacto .boton:not(.boton--claro){--relleno:#fff3d6;--tinta:#14224f}
+.donde__botones .boton:nth-child(2){--relleno:#2b59c3;--tinta:#fff3d6}

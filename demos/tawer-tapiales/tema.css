@@ -1,0 +1,29 @@
+/* Tawer: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#2a6f97; --c1-t:#fff2de; --fondo:#fff2de; --fondo-t:#12293a;
+  --mando:#fff2de; --mando-t:#12293a; --bot:#12293a; --bot-t:#fff2de; --bot2:#2a6f97; --bot2-t:#fff2de;
+  --papel:#fff7ea; --papel-t:#12293a; --raya:5px dotted #2a6f97; --p1:#2a6f97; --p2:#ffc94a;
+  --ped:#fff2de; --ped-t:#12293a; --loc:#2a6f97; --loc-t:#fff2de; --con:#12293a; --con-t:#fff2de;
+  --don:#ffc94a; --don-t:#12293a; --suelo:#ff6b35; --cartel:#fff6e8; --tinta-d:#12293a; --fuerte:#2a6f97; --ficha:#ffc94a; --ficha-t:#12293a; --palo:#acaca5; --sombra-d:rgba(18,41,58,0.85);
+  --inter:1.024; --inter-p:0.854; --alto-p:.185; --alto-p2:.32; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-t:150px; --mesa-t2:230px; --pal:67px; --pal2:105px; --logo:124px; --pm:5.549; --logo2:206px; --logo-pie:227px;
+}
+.mini{border-radius:16px}
+.papel{border-radius:28px}
+.mesa__tela{--t:var(--mesa-t);background:radial-gradient(circle,#fff2de 0 31%,transparent 32%) 0 0/var(--t) var(--t),radial-gradient(circle,#fff2de 0 31%,transparent 32%) calc(var(--t)/2) calc(var(--t)/2)/var(--t) var(--t),linear-gradient(#ffc94a,#ffc94a) 0 0/var(--t) var(--t)}
+@media (min-width:900px){.mesa__tela{--t:var(--mesa-t2);background-size:var(--t) var(--t)}}
+.mesa__papel{border-radius:50%;background:#fffaf2;height:calc(var(--bh)*.7)}
+/* el dibujo del mantel hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before,.contacto::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:radial-gradient(circle,#fff2de 0 31%,transparent 32%) 0 0/16px 16px,radial-gradient(circle,#fff2de 0 31%,transparent 32%) 8px 8px/16px 16px,linear-gradient(#ffc94a,#ffc94a) 0 0/16px 16px}
+.local::before,.contacto::before{inset:0 0 auto}
+.contacto{position:relative}
+.papel__tope .titulo,.pedidas__tope .titulo{color:#2a6f97}
+.local .titulo{color:#fff2de;text-shadow:.035em .045em 0 #12293a}
+.pedida .boton--claro{--relleno:#12293a;--tinta:#fff2de}
+.contacto .titulo{color:#ffc94a}
+.contacto .boton--claro{--relleno:#ffc94a;--tinta:#12293a}
+.contacto .boton:not(.boton--claro){--relleno:#fff2de;--tinta:#12293a}
+.donde__botones .boton:nth-child(2){--relleno:#2a6f97;--tinta:#fff2de}

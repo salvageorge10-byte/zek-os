@@ -1,0 +1,29 @@
+/* The Burger Spot: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffb52e; --c1-t:#1b2f0e; --fondo:#fbf2d6; --fondo-t:#1b2f0e;
+  --mando:#fbf2d6; --mando-t:#1b2f0e; --bot:#1b2f0e; --bot-t:#fbf2d6; --bot2:#ffb52e; --bot2-t:#1b2f0e;
+  --papel:#fcf7e4; --papel-t:#1b2f0e; --raya:5px dotted #c43e23; --p1:#ffb52e; --p2:#c43e23;
+  --ped:#fbf2d6; --ped-t:#1b2f0e; --loc:#c43e23; --loc-t:#fbf2d6; --con:#1b2f0e; --con-t:#fbf2d6;
+  --don:#ffb52e; --don-t:#1b2f0e; --suelo:#447b28; --cartel:#fcf6e2; --tinta-d:#1b2f0e; --fuerte:#447b28; --ficha:#ffb52e; --ficha-t:#1b2f0e; --palo:#adae90; --sombra-d:rgba(27,47,14,0.85);
+  --inter:0.998; --inter-p:0.828; --alto-p:.185; --alto-p2:.32; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-t:150px; --mesa-t2:230px; --pal:81px; --pal2:122px; --logo:109px; --pm:4.59; --logo2:171px; --logo-pie:188px;
+}
+.mini{border-radius:16px}
+.papel{border-radius:28px}
+.mesa__tela{--t:var(--mesa-t);background:radial-gradient(circle,#fbf2d6 0 31%,transparent 32%) 0 0/var(--t) var(--t),radial-gradient(circle,#fbf2d6 0 31%,transparent 32%) calc(var(--t)/2) calc(var(--t)/2)/var(--t) var(--t),linear-gradient(#c43e23,#c43e23) 0 0/var(--t) var(--t)}
+@media (min-width:900px){.mesa__tela{--t:var(--mesa-t2);background-size:var(--t) var(--t)}}
+.mesa__papel{border-radius:50%;background:#fdfaef;height:calc(var(--bh)*.7)}
+/* el dibujo del mantel hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before,.contacto::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:radial-gradient(circle,#fbf2d6 0 31%,transparent 32%) 0 0/16px 16px,radial-gradient(circle,#fbf2d6 0 31%,transparent 32%) 8px 8px/16px 16px,linear-gradient(#c43e23,#c43e23) 0 0/16px 16px}
+.local::before,.contacto::before{inset:0 0 auto}
+.contacto{position:relative}
+.papel__tope .titulo,.pedidas__tope .titulo{color:#447b28}
+.local .titulo{color:#fbf2d6;text-shadow:.035em .045em 0 #1b2f0e}
+.pedida .boton--claro{--relleno:#1b2f0e;--tinta:#fbf2d6}
+.contacto .titulo{color:#ffb52e}
+.contacto .boton--claro{--relleno:#ffb52e;--tinta:#1b2f0e}
+.contacto .boton:not(.boton--claro){--relleno:#fbf2d6;--tinta:#1b2f0e}
+.donde__botones .boton:nth-child(2){--relleno:#447b28;--tinta:#fbf2d6}

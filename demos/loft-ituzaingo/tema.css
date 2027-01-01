@@ -1,0 +1,29 @@
+/* LOFT Ituzaingó: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffc94f; --c1-t:#4a0b18; --fondo:#fff1e0; --fondo-t:#4a0b18;
+  --mando:#fff1e0; --mando-t:#4a0b18; --bot:#4a0b18; --bot-t:#fff1e0; --bot2:#ffc94f; --bot2-t:#4a0b18;
+  --papel:#fff6eb; --papel-t:#4a0b18; --raya:4px solid #e46a73; --p1:#ffc94f; --p2:#d62139;
+  --ped:#fff1e0; --ped-t:#4a0b18; --loc:#d62139; --loc-t:#fff1e0; --con:#4a0b18; --con-t:#fff1e0;
+  --don:#ffc94f; --don-t:#4a0b18; --suelo:#5cc2a5; --cartel:#fff5e9; --tinta-d:#4a0b18; --fuerte:#d62139; --ficha:#ffc94f; --ficha-t:#4a0b18; --palo:#c0a09a; --sombra-d:rgba(74,11,24,0.85);
+  --inter:0.959; --inter-p:0.818; --alto-p:.185; --alto-p2:.32; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-t:150px; --mesa-t2:230px; --pal:81px; --pal2:122px; --logo:75px; --pm:4.372; --logo2:117px; --logo-pie:128px;
+}
+.mini{border-radius:16px}
+.papel{border-radius:28px}
+.mesa__tela{--t:var(--mesa-t);background:linear-gradient(90deg,rgba(214,33,57,0.62) 50%,transparent 0) 0 0/var(--t) var(--t),linear-gradient(rgba(214,33,57,0.62) 50%,transparent 0) 0 0/var(--t) var(--t),linear-gradient(#fff1e0,#fff1e0) 0 0/var(--t) var(--t)}
+@media (min-width:900px){.mesa__tela{--t:var(--mesa-t2);background-size:var(--t) var(--t)}}
+.mesa__papel{border-radius:50%;background:#fff9f3;height:calc(var(--bh)*.7)}
+/* el dibujo del mantel hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before,.contacto::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:linear-gradient(90deg,rgba(214,33,57,0.62) 50%,transparent 0) 0 0/16px 16px,linear-gradient(rgba(214,33,57,0.62) 50%,transparent 0) 0 0/16px 16px,linear-gradient(#fff1e0,#fff1e0) 0 0/16px 16px}
+.local::before,.contacto::before{inset:0 0 auto}
+.contacto{position:relative}
+.papel__tope .titulo,.pedidas__tope .titulo{color:#d62139}
+.local .titulo{color:#fff1e0;text-shadow:.035em .045em 0 #4a0b18}
+.pedida .boton--claro{--relleno:#4a0b18;--tinta:#fff1e0}
+.contacto .titulo{color:#ffc94f}
+.contacto .boton--claro{--relleno:#ffc94f;--tinta:#4a0b18}
+.contacto .boton:not(.boton--claro){--relleno:#fff1e0;--tinta:#4a0b18}
+.donde__botones .boton:nth-child(2){--relleno:#d62139;--tinta:#fff1e0}

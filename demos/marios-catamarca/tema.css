@@ -1,0 +1,29 @@
+/* Mario's: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#8c4cd8; --c1-t:#fdf1ea; --fondo:#fdf1ea; --fondo-t:#35145c;
+  --mando:#fdf1ea; --mando-t:#35145c; --bot:#35145c; --bot-t:#fdf1ea; --bot2:#8c4cd8; --bot2-t:#fdf1ea;
+  --papel:#fef6f1; --papel-t:#35145c; --raya:4px solid #feba8e; --p1:#8c4cd8; --p2:#ff9d5c;
+  --ped:#fdf1ea; --ped-t:#35145c; --loc:#8c4cd8; --loc-t:#fdf1ea; --con:#35145c; --con-t:#fdf1ea;
+  --don:#ffd45e; --don-t:#35145c; --suelo:#ff9d5c; --cartel:#fef5f0; --tinta-d:#35145c; --fuerte:#8c4cd8; --ficha:#ffd45e; --ficha-t:#35145c; --palo:#b7a4b8; --sombra-d:rgba(53,20,92,0.85);
+  --inter:0.921; --inter-p:0.8; --alto-p:.185; --alto-p2:.32; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-t:150px; --mesa-t2:230px; --pal:81px; --pal2:122px; --logo:107px; --pm:5.665; --logo2:167px; --logo-pie:184px;
+}
+.mini{border-radius:16px}
+.papel{border-radius:28px}
+.mesa__tela{--t:var(--mesa-t);background:linear-gradient(90deg,rgba(255,157,92,0.62) 50%,transparent 0) 0 0/var(--t) var(--t),linear-gradient(rgba(255,157,92,0.62) 50%,transparent 0) 0 0/var(--t) var(--t),linear-gradient(#fdf1ea,#fdf1ea) 0 0/var(--t) var(--t)}
+@media (min-width:900px){.mesa__tela{--t:var(--mesa-t2);background-size:var(--t) var(--t)}}
+.mesa__papel{border-radius:50%;background:#fef9f7;height:calc(var(--bh)*.7)}
+/* el dibujo del mantel hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before,.contacto::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:linear-gradient(90deg,rgba(255,157,92,0.62) 50%,transparent 0) 0 0/16px 16px,linear-gradient(rgba(255,157,92,0.62) 50%,transparent 0) 0 0/16px 16px,linear-gradient(#fdf1ea,#fdf1ea) 0 0/16px 16px}
+.local::before,.contacto::before{inset:0 0 auto}
+.contacto{position:relative}
+.papel__tope .titulo,.pedidas__tope .titulo{color:#8c4cd8}
+.local .titulo{color:#fdf1ea;text-shadow:.035em .045em 0 #35145c}
+.pedida .boton--claro{--relleno:#35145c;--tinta:#fdf1ea}
+.contacto .titulo{color:#ffd45e}
+.contacto .boton--claro{--relleno:#ffd45e;--tinta:#35145c}
+.contacto .boton:not(.boton--claro){--relleno:#fdf1ea;--tinta:#35145c}
+.donde__botones .boton:nth-child(2){--relleno:#8c4cd8;--tinta:#fdf1ea}

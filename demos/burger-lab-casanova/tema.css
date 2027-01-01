@@ -1,0 +1,29 @@
+/* Burger Lab: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ff9440; --c1-t:#0e3328; --fondo:#fcf3dc; --fondo-t:#0e3328;
+  --mando:#fcf3dc; --mando-t:#0e3328; --bot:#0e3328; --bot-t:#fcf3dc; --bot2:#ff9440; --bot2-t:#0e3328;
+  --papel:#fdf7e8; --papel-t:#0e3328; --raya:4px dotted #1a7d5f; --p1:#ff9440; --p2:#ffd765;
+  --ped:#fcf3dc; --ped-t:#0e3328; --loc:#1a7d5f; --loc-t:#fcf3dc; --con:#0e3328; --con-t:#fcf3dc;
+  --don:#ffd765; --don-t:#0e3328; --suelo:#ff9440; --cartel:#fdf7e6; --tinta-d:#0e3328; --fuerte:#1a7d5f; --ficha:#ffd765; --ficha-t:#0e3328; --palo:#a9b09d; --sombra-d:rgba(14,51,40,0.85);
+  --inter:1.076; --inter-p:0.906; --alto-p:.185; --alto-p2:.32; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-t:190px; --mesa-t2:300px; --pal:89px; --pal2:130px; --logo:72px; --pm:4.21; --logo2:108px; --logo-pie:119px;
+}
+.mini{border-radius:16px}
+.papel{border-radius:28px}
+.mesa__tela{--t:var(--mesa-t);background:repeating-conic-gradient(#ffd765 0 25%,#fcf3dc 0 50%) 0 0/var(--t) var(--t)}
+@media (min-width:900px){.mesa__tela{--t:var(--mesa-t2);background-size:var(--t) var(--t)}}
+.mesa__papel{border-radius:50%;background:#fefaf1;height:calc(var(--bh)*.7)}
+/* el dibujo del mantel hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before,.contacto::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:repeating-conic-gradient(#ffd765 0 25%,#fcf3dc 0 50%) 0 0/16px 16px}
+.local::before,.contacto::before{inset:0 0 auto}
+.contacto{position:relative}
+.papel__tope .titulo,.pedidas__tope .titulo{color:#1a7d5f}
+.local .titulo{color:#fcf3dc;text-shadow:.035em .045em 0 #0e3328}
+.pedida .boton--claro{--relleno:#0e3328;--tinta:#fcf3dc}
+.contacto .titulo{color:#ffd765}
+.contacto .boton--claro{--relleno:#ffd765;--tinta:#0e3328}
+.contacto .boton:not(.boton--claro){--relleno:#fcf3dc;--tinta:#0e3328}
+.donde__botones .boton:nth-child(2){--relleno:#1a7d5f;--tinta:#fcf3dc}

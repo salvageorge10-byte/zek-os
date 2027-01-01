@@ -1,0 +1,29 @@
+/* Fatima Buffet: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffcf52; --c1-t:#083735; --fondo:#fff3dd; --fondo-t:#083735;
+  --mando:#fff3dd; --mando-t:#083735; --bot:#083735; --bot-t:#fff3dd; --bot2:#ffcf52; --bot2-t:#083735;
+  --papel:#fff7e9; --papel-t:#083735; --raya:4px solid #64a59b; --p1:#ffcf52; --p2:#117b77;
+  --ped:#fff3dd; --ped-t:#083735; --loc:#117b77; --loc-t:#fff3dd; --con:#083735; --con-t:#fff3dd;
+  --don:#ffcf52; --don-t:#083735; --suelo:#ff7350; --cartel:#fff7e7; --tinta-d:#083735; --fuerte:#117b77; --ficha:#ffcf52; --ficha-t:#083735; --palo:#a9b1a2; --sombra-d:rgba(8,55,53,0.85);
+  --inter:0.941; --inter-p:0.8; --alto-p:.185; --alto-p2:.32; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-t:150px; --mesa-t2:230px; --pal:81px; --pal2:122px; --logo:77px; --pm:4.455; --logo2:121px; --logo-pie:133px;
+}
+.mini{border-radius:16px}
+.papel{border-radius:28px}
+.mesa__tela{--t:var(--mesa-t);background:linear-gradient(90deg,rgba(17,123,119,0.62) 50%,transparent 0) 0 0/var(--t) var(--t),linear-gradient(rgba(17,123,119,0.62) 50%,transparent 0) 0 0/var(--t) var(--t),linear-gradient(#fff3dd,#fff3dd) 0 0/var(--t) var(--t)}
+@media (min-width:900px){.mesa__tela{--t:var(--mesa-t2);background-size:var(--t) var(--t)}}
+.mesa__papel{border-radius:50%;background:#fffaf1;height:calc(var(--bh)*.7)}
+/* el dibujo del mantel hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before,.contacto::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:linear-gradient(90deg,rgba(17,123,119,0.62) 50%,transparent 0) 0 0/16px 16px,linear-gradient(rgba(17,123,119,0.62) 50%,transparent 0) 0 0/16px 16px,linear-gradient(#fff3dd,#fff3dd) 0 0/16px 16px}
+.local::before,.contacto::before{inset:0 0 auto}
+.contacto{position:relative}
+.papel__tope .titulo,.pedidas__tope .titulo{color:#117b77}
+.local .titulo{color:#fff3dd;text-shadow:.035em .045em 0 #083735}
+.pedida .boton--claro{--relleno:#083735;--tinta:#fff3dd}
+.contacto .titulo{color:#ffcf52}
+.contacto .boton--claro{--relleno:#ffcf52;--tinta:#083735}
+.contacto .boton:not(.boton--claro){--relleno:#fff3dd;--tinta:#083735}
+.donde__botones .boton:nth-child(2){--relleno:#117b77;--tinta:#fff3dd}

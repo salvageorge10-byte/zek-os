@@ -1,0 +1,29 @@
+/* La Pantera: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffb01f; --c1-t:#14224f; --fondo:#fff3d6; --fondo-t:#14224f;
+  --mando:#fff3d6; --mando-t:#14224f; --bot:#14224f; --bot-t:#fff3d6; --bot2:#ffb01f; --bot2-t:#14224f;
+  --papel:#fff7e4; --papel-t:#14224f; --raya:5px dotted #2b59c3; --p1:#ffb01f; --p2:#2b59c3;
+  --ped:#fff3d6; --ped-t:#14224f; --loc:#2b59c3; --loc-t:#fff3d6; --con:#14224f; --con-t:#fff3d6;
+  --don:#ffb01f; --don-t:#14224f; --suelo:#d23017; --cartel:#fff7e2; --tinta-d:#14224f; --fuerte:#2b59c3; --ficha:#ffb01f; --ficha-t:#14224f; --palo:#adaaa7; --sombra-d:rgba(20,34,79,0.85);
+  --inter:1.024; --inter-p:0.854; --alto-p:.185; --alto-p2:.32; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-t:150px; --mesa-t2:230px; --pal:81px; --pal2:122px; --logo:105px; --pm:4.288; --logo2:163px; --logo-pie:180px;
+}
+.mini{border-radius:16px}
+.papel{border-radius:28px}
+.mesa__tela{--t:var(--mesa-t);background:radial-gradient(circle,#fff3d6 0 31%,transparent 32%) 0 0/var(--t) var(--t),radial-gradient(circle,#fff3d6 0 31%,transparent 32%) calc(var(--t)/2) calc(var(--t)/2)/var(--t) var(--t),linear-gradient(#2b59c3,#2b59c3) 0 0/var(--t) var(--t)}
+@media (min-width:900px){.mesa__tela{--t:var(--mesa-t2);background-size:var(--t) var(--t)}}
+.mesa__papel{border-radius:50%;background:#fffaef;height:calc(var(--bh)*.7)}
+/* el dibujo del mantel hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before,.contacto::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:radial-gradient(circle,#fff3d6 0 31%,transparent 32%) 0 0/16px 16px,radial-gradient(circle,#fff3d6 0 31%,transparent 32%) 8px 8px/16px 16px,linear-gradient(#2b59c3,#2b59c3) 0 0/16px 16px}
+.local::before,.contacto::before{inset:0 0 auto}
+.contacto{position:relative}
+.papel__tope .titulo,.pedidas__tope .titulo{color:#2b59c3}
+.local .titulo{color:#fff3d6;text-shadow:.035em .045em 0 #14224f}
+.pedida .boton--claro{--relleno:#14224f;--tinta:#fff3d6}
+.contacto .titulo{color:#ffb01f}
+.contacto .boton--claro{--relleno:#ffb01f;--tinta:#14224f}
+.contacto .boton:not(.boton--claro){--relleno:#fff3d6;--tinta:#14224f}
+.donde__botones .boton:nth-child(2){--relleno:#2b59c3;--tinta:#fff3d6}

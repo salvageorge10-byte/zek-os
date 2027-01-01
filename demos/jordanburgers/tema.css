@@ -1,0 +1,29 @@
+/* Jordanburger's: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#f36846; --c1-t:#0b2f45; --fondo:#fff6df; --fondo-t:#0b2f45;
+  --mando:#fff6df; --mando-t:#0b2f45; --bot:#0b2f45; --bot-t:#fff6df; --bot2:#f36846; --bot2-t:#0b2f45;
+  --papel:#fff9ea; --papel-t:#0b2f45; --raya:5px dotted #17799e; --p1:#f36846; --p2:#17799e;
+  --ped:#fff6df; --ped-t:#0b2f45; --loc:#17799e; --loc-t:#fff6df; --con:#0b2f45; --con-t:#fff6df;
+  --don:#ffd23f; --don-t:#0b2f45; --suelo:#f36846; --cartel:#fff9e9; --tinta-d:#0b2f45; --fuerte:#17799e; --ficha:#ffd23f; --ficha-t:#0b2f45; --palo:#aab0a9; --sombra-d:rgba(11,47,69,0.85);
+  --inter:0.956; --inter-p:0.8; --alto-p:.185; --alto-p2:.32; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-t:150px; --mesa-t2:230px; --pal:81px; --pal2:122px; --logo:124px; --pm:7.358; --logo2:194px; --logo-pie:213px;
+}
+.mini{border-radius:16px}
+.papel{border-radius:28px}
+.mesa__tela{--t:var(--mesa-t);background:radial-gradient(circle,#fff6df 0 31%,transparent 32%) 0 0/var(--t) var(--t),radial-gradient(circle,#fff6df 0 31%,transparent 32%) calc(var(--t)/2) calc(var(--t)/2)/var(--t) var(--t),linear-gradient(#17799e,#17799e) 0 0/var(--t) var(--t)}
+@media (min-width:900px){.mesa__tela{--t:var(--mesa-t2);background-size:var(--t) var(--t)}}
+.mesa__papel{border-radius:50%;background:#fffbf2;height:calc(var(--bh)*.7)}
+/* el dibujo del mantel hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before,.contacto::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:radial-gradient(circle,#fff6df 0 31%,transparent 32%) 0 0/16px 16px,radial-gradient(circle,#fff6df 0 31%,transparent 32%) 8px 8px/16px 16px,linear-gradient(#17799e,#17799e) 0 0/16px 16px}
+.local::before,.contacto::before{inset:0 0 auto}
+.contacto{position:relative}
+.papel__tope .titulo,.pedidas__tope .titulo{color:#17799e}
+.local .titulo{color:#fff6df;text-shadow:.035em .045em 0 #0b2f45}
+.pedida .boton--claro{--relleno:#0b2f45;--tinta:#fff6df}
+.contacto .titulo{color:#ffd23f}
+.contacto .boton--claro{--relleno:#ffd23f;--tinta:#0b2f45}
+.contacto .boton:not(.boton--claro){--relleno:#fff6df;--tinta:#0b2f45}
+.donde__botones .boton:nth-child(2){--relleno:#17799e;--tinta:#fff6df}

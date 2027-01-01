@@ -1,0 +1,29 @@
+/* Copyburger: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffb627; --c1-t:#3b0f08; --fondo:#fff0da; --fondo-t:#3b0f08;
+  --mando:#fff0da; --mando-t:#3b0f08; --bot:#3b0f08; --bot-t:#fff0da; --bot2:#ffb627; --bot2-t:#3b0f08;
+  --papel:#fff5e7; --papel-t:#3b0f08; --raya:4px double #8c1d18; --p1:#ffb627; --p2:#8c1d18;
+  --ped:#fff0da; --ped-t:#3b0f08; --loc:#8c1d18; --loc-t:#fff0da; --con:#3b0f08; --con-t:#fff0da;
+  --don:#ffb627; --don-t:#3b0f08; --suelo:#f2551d; --cartel:#fff4e5; --tinta-d:#3b0f08; --fuerte:#8c1d18; --ficha:#ffb627; --ficha-t:#3b0f08; --palo:#baa190; --sombra-d:rgba(59,15,8,0.85);
+  --inter:1.002; --inter-p:0.832; --alto-p:.185; --alto-p2:.32; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-t:170px; --mesa-t2:260px; --pal:81px; --pal2:122px; --logo:83px; --pm:5.361; --logo2:129px; --logo-pie:142px;
+}
+.mini{border-radius:16px}
+.papel{border-radius:28px}
+.mesa__tela{--t:var(--mesa-t);background:repeating-conic-gradient(from 45deg,#8c1d18 0 25%,#fff0da 0 50%) 0 0/var(--t) var(--t)}
+@media (min-width:900px){.mesa__tela{--t:var(--mesa-t2);background-size:var(--t) var(--t)}}
+.mesa__papel{border-radius:50%;background:#fff9f0;height:calc(var(--bh)*.7)}
+/* el dibujo del mantel hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before,.contacto::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:repeating-conic-gradient(from 45deg,#8c1d18 0 25%,#fff0da 0 50%) 0 0/18px 18px}
+.local::before,.contacto::before{inset:0 0 auto}
+.contacto{position:relative}
+.papel__tope .titulo,.pedidas__tope .titulo{color:#8c1d18}
+.local .titulo{color:#fff0da;text-shadow:.035em .045em 0 #3b0f08}
+.pedida .boton--claro{--relleno:#3b0f08;--tinta:#fff0da}
+.contacto .titulo{color:#ffb627}
+.contacto .boton--claro{--relleno:#ffb627;--tinta:#3b0f08}
+.contacto .boton:not(.boton--claro){--relleno:#fff0da;--tinta:#3b0f08}
+.donde__botones .boton:nth-child(2){--relleno:#8c1d18;--tinta:#fff0da}

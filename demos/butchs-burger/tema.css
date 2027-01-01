@@ -1,0 +1,29 @@
+/* Butch's Burger: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffcb4a; --c1-t:#0b2f33; --fondo:#fff1da; --fondo-t:#0b2f33;
+  --mando:#fff1da; --mando-t:#0b2f33; --bot:#0b2f33; --bot-t:#fff1da; --bot2:#ffcb4a; --bot2-t:#0b2f33;
+  --papel:#fff6e7; --papel-t:#0b2f33; --raya:4px solid #f8a760; --p1:#ffcb4a; --p2:#f57f1f;
+  --ped:#fff1da; --ped-t:#0b2f33; --loc:#0f6b70; --loc-t:#fff1da; --con:#0b2f33; --con-t:#fff1da;
+  --don:#ffcb4a; --don-t:#0b2f33; --suelo:#f57f1f; --cartel:#fff5e5; --tinta-d:#0b2f33; --fuerte:#0f6b70; --ficha:#ffcb4a; --ficha-t:#0b2f33; --palo:#aaada0; --sombra-d:rgba(11,47,51,0.85);
+  --inter:1.032; --inter-p:0.862; --alto-p:.185; --alto-p2:.32; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-t:150px; --mesa-t2:230px; --pal:81px; --pal2:122px; --logo:79px; --pm:5.855; --logo2:124px; --logo-pie:137px;
+}
+.mini{border-radius:16px}
+.papel{border-radius:28px}
+.mesa__tela{--t:var(--mesa-t);background:linear-gradient(90deg,rgba(245,127,31,0.62) 50%,transparent 0) 0 0/var(--t) var(--t),linear-gradient(rgba(245,127,31,0.62) 50%,transparent 0) 0 0/var(--t) var(--t),linear-gradient(#fff1da,#fff1da) 0 0/var(--t) var(--t)}
+@media (min-width:900px){.mesa__tela{--t:var(--mesa-t2);background-size:var(--t) var(--t)}}
+.mesa__papel{border-radius:50%;background:#fff9f0;height:calc(var(--bh)*.7)}
+/* el dibujo del mantel hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before,.contacto::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:linear-gradient(90deg,rgba(245,127,31,0.62) 50%,transparent 0) 0 0/16px 16px,linear-gradient(rgba(245,127,31,0.62) 50%,transparent 0) 0 0/16px 16px,linear-gradient(#fff1da,#fff1da) 0 0/16px 16px}
+.local::before,.contacto::before{inset:0 0 auto}
+.contacto{position:relative}
+.papel__tope .titulo,.pedidas__tope .titulo{color:#0f6b70}
+.local .titulo{color:#fff1da;text-shadow:.035em .045em 0 #0b2f33}
+.pedida .boton--claro{--relleno:#0b2f33;--tinta:#fff1da}
+.contacto .titulo{color:#ffcb4a}
+.contacto .boton--claro{--relleno:#ffcb4a;--tinta:#0b2f33}
+.contacto .boton:not(.boton--claro){--relleno:#fff1da;--tinta:#0b2f33}
+.donde__botones .boton:nth-child(2){--relleno:#0f6b70;--tinta:#fff1da}

@@ -1,0 +1,29 @@
+/* Lo De Bauti: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffc83d; --c1-t:#0f2e1c; --fondo:#fbf3d9; --fondo-t:#0f2e1c;
+  --mando:#fbf3d9; --mando-t:#0f2e1c; --bot:#0f2e1c; --bot-t:#fbf3d9; --bot2:#ffc83d; --bot2-t:#0f2e1c;
+  --papel:#fcf7e6; --papel-t:#0f2e1c; --raya:4px dotted #d03217; --p1:#ffc83d; --p2:#d03217;
+  --ped:#fbf3d9; --ped-t:#0f2e1c; --loc:#1c7e46; --loc-t:#fbf3d9; --con:#0f2e1c; --con-t:#fbf3d9;
+  --don:#ffc83d; --don-t:#0f2e1c; --suelo:#d03217; --cartel:#fcf7e4; --tinta-d:#0f2e1c; --fuerte:#1c7e46; --ficha:#ffc83d; --ficha-t:#0f2e1c; --palo:#a8ae97; --sombra-d:rgba(15,46,28,0.85);
+  --inter:0.9; --inter-p:0.822; --alto-p:.185; --alto-p2:.32; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-t:190px; --mesa-t2:300px; --pal:89px; --pal2:130px; --logo:72px; --pm:6.988; --logo2:108px; --logo-pie:119px;
+}
+.mini{border-radius:16px}
+.papel{border-radius:28px}
+.mesa__tela{--t:var(--mesa-t);background:repeating-conic-gradient(#d03217 0 25%,#fbf3d9 0 50%) 0 0/var(--t) var(--t)}
+@media (min-width:900px){.mesa__tela{--t:var(--mesa-t2);background-size:var(--t) var(--t)}}
+.mesa__papel{border-radius:50%;background:#fdfaf0;height:calc(var(--bh)*.7)}
+/* el dibujo del mantel hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before,.contacto::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:repeating-conic-gradient(#d03217 0 25%,#fbf3d9 0 50%) 0 0/16px 16px}
+.local::before,.contacto::before{inset:0 0 auto}
+.contacto{position:relative}
+.papel__tope .titulo,.pedidas__tope .titulo{color:#1c7e46}
+.local .titulo{color:#fbf3d9;text-shadow:.035em .045em 0 #0f2e1c}
+.pedida .boton--claro{--relleno:#0f2e1c;--tinta:#fbf3d9}
+.contacto .titulo{color:#ffc83d}
+.contacto .boton--claro{--relleno:#ffc83d;--tinta:#0f2e1c}
+.contacto .boton:not(.boton--claro){--relleno:#fbf3d9;--tinta:#0f2e1c}
+.donde__botones .boton:nth-child(2){--relleno:#1c7e46;--tinta:#fbf3d9}

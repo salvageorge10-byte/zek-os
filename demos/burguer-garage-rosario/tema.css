@@ -1,0 +1,29 @@
+/* Burguer Garage: colores, letras y formas de esta muestra */
+@font-face{font-family:Letrero;src:url(fuentes/letrero.woff2) format("woff2");font-display:block}
+@font-face{font-family:Texto;src:url(fuentes/texto.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Texto;src:url(fuentes/texto-negra.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --c1:#ffc81f; --c1-t:#3a1a05; --fondo:#fff3cf; --fondo-t:#3a1a05;
+  --mando:#fff3cf; --mando-t:#3a1a05; --bot:#3a1a05; --bot-t:#fff3cf; --bot2:#ffc81f; --bot2-t:#3a1a05;
+  --papel:#fff7e0; --papel-t:#3a1a05; --raya:4px solid #df7859; --p1:#ffc81f; --p2:#ce351a;
+  --ped:#fff3cf; --ped-t:#3a1a05; --loc:#ce351a; --loc-t:#fff3cf; --con:#3a1a05; --con-t:#fff3cf;
+  --don:#ffc81f; --don-t:#3a1a05; --suelo:#f5861f; --cartel:#fff7dd; --tinta-d:#3a1a05; --fuerte:#ce351a; --ficha:#ffc81f; --ficha-t:#3a1a05; --palo:#baa788; --sombra-d:rgba(58,26,5,0.85);
+  --inter:1.013; --inter-p:0.843; --alto-p:.185; --alto-p2:.32; --etiqueta:none; --radio:999px; --mini-forma:none;
+  --mesa-t:150px; --mesa-t2:230px; --pal:81px; --pal2:122px; --logo:69px; --pm:3.646; --logo2:108px; --logo-pie:118px;
+}
+.mini{border-radius:16px}
+.papel{border-radius:28px}
+.mesa__tela{--t:var(--mesa-t);background:linear-gradient(90deg,rgba(206,53,26,0.62) 50%,transparent 0) 0 0/var(--t) var(--t),linear-gradient(rgba(206,53,26,0.62) 50%,transparent 0) 0 0/var(--t) var(--t),linear-gradient(#fff3cf,#fff3cf) 0 0/var(--t) var(--t)}
+@media (min-width:900px){.mesa__tela{--t:var(--mesa-t2);background-size:var(--t) var(--t)}}
+.mesa__papel{border-radius:50%;background:#fffaec;height:calc(var(--bh)*.7)}
+/* el dibujo del mantel hace de filo de la mesa y separa las secciones */
+.mando::before,.local::before,.contacto::before{content:"";position:absolute;inset:-15px 0 auto;height:16px;clip-path:none;background:linear-gradient(90deg,rgba(206,53,26,0.62) 50%,transparent 0) 0 0/16px 16px,linear-gradient(rgba(206,53,26,0.62) 50%,transparent 0) 0 0/16px 16px,linear-gradient(#fff3cf,#fff3cf) 0 0/16px 16px}
+.local::before,.contacto::before{inset:0 0 auto}
+.contacto{position:relative}
+.papel__tope .titulo,.pedidas__tope .titulo{color:#ce351a}
+.local .titulo{color:#fff3cf;text-shadow:.035em .045em 0 #3a1a05}
+.pedida .boton--claro{--relleno:#3a1a05;--tinta:#fff3cf}
+.contacto .titulo{color:#ffc81f}
+.contacto .boton--claro{--relleno:#ffc81f;--tinta:#3a1a05}
+.contacto .boton:not(.boton--claro){--relleno:#fff3cf;--tinta:#3a1a05}
+.donde__botones .boton:nth-child(2){--relleno:#ce351a;--tinta:#fff3cf}
