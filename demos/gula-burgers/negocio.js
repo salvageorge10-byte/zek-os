@@ -4,9 +4,20 @@ window.NEGOCIO = {
   id: "gula-burgers", nombre: "Gula Burgers",
   muestra: true, // en false saca los carteles de "Muestra de ZEK.WEBS"
   whatsapp: "5491124881274", // con 549 adelante, sin espacios
+  // entrega: en false esa opción no aparece. El texto de retiro se ve al elegirlo
+  entrega: {envio: true, retiro: "Pasás por Av. Caseros 1354, Bernal."},
+  // sacar: lo que se puede pedir sin. capas: lo que lleva, de arriba para abajo (con 2 o 3 al final, solo en la doble o la triple)
   carta: [
-    {"id": "panceta", "nombre": "Panceta y cheddar", "texto": "Carne, panceta y cheddar chorreado, en pan con queso gratinado.", "foto": {"archivo": "panceta", "w": 1180, "h": 973}, "imagen": "carta-panceta", "precio": null},
-    {"id": "cebolla", "nombre": "Cebolla y cheddar", "texto": "Carne, cheddar, cebolla y ketchup, en pan con queso gratinado.", "foto": {"archivo": "cebolla", "w": 1180, "h": 1143}, "imagen": "carta-cebolla", "precio": null},
+    {"id": "panceta", "nombre": "Panceta y cheddar", "texto": "Carne, panceta y cheddar chorreado, en pan con queso gratinado.",
+     "formas": [{"nombre": "Simple", "precio": null}, {"nombre": "Doble", "precio": null}],
+     "foto_es": "Simple",
+     "sacar": ["panceta", "cheddar"],
+     "capas": [["gratinado", "Pan con queso gratinado"], ["panceta", "Panceta"], ["cheddar", "Cheddar chorreado"], ["carne", "Medallón de carne"], ["cheddar", "Más cheddar", 2], ["carne", "Otro medallón", 2], ["base", ""]], "foto": {"archivo": "panceta", "w": 1180, "h": 973}, "imagen": "carta-panceta", "precio": null},
+    {"id": "cebolla", "nombre": "Cebolla y cheddar", "texto": "Carne, cheddar, cebolla y ketchup, en pan con queso gratinado.",
+     "formas": [{"nombre": "Simple", "precio": null}, {"nombre": "Doble", "precio": null}],
+     "foto_es": "Simple",
+     "sacar": ["cheddar", "cebolla", "ketchup"],
+     "capas": [["gratinado", "Pan con queso gratinado"], ["ketchup", "Ketchup"], ["cebolla", "Cebolla"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["cheddar", "Más cheddar", 2], ["carne", "Otro medallón", 2], ["base", ""]], "foto": {"archivo": "cebolla", "w": 1180, "h": 1143}, "imagen": "carta-cebolla", "precio": null},
     {"id": "navidad", "nombre": "Burger de Navidad", "texto": "Con vitel toné. Edición limitada de las fiestas.", "foto": {"archivo": "navidad", "w": 1180, "h": 800}, "imagen": "carta-navidad", "precio": null}
   ],
   // las del inicio. El número al lado de cada palabra es su ancho, para que llene la pantalla

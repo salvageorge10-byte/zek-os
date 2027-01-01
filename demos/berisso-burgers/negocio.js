@@ -4,10 +4,23 @@ window.NEGOCIO = {
   id: "berisso-burgers", nombre: "Berisso Burgers",
   muestra: true, // en false saca los carteles de "Muestra de ZEK.WEBS"
   whatsapp: null, // con 549 adelante, sin espacios
+  // entrega: en false esa opción no aparece. El texto de retiro se ve al elegirlo
+  entrega: {envio: true, retiro: "El local te pasa la dirección por el chat."},
+  // sacar: lo que se puede pedir sin. capas: lo que lleva, de arriba para abajo (con 2 o 3 al final, solo en la doble o la triple)
   carta: [
-    {"id": "smashadita", "nombre": "Smashadita doble", "texto": "Doble smash con cheddar y panceta. Con papas. En la promo de diciembre salió $10.900 en efectivo.", "foto": {"archivo": "smashadita", "w": 1180, "h": 1007}, "imagen": "carta-smashadita", "precio": null},
-    {"id": "reina-roja", "nombre": "Reina Roja", "texto": "Pan de queso, doble carne, aros de cebolla, panceta, ketchup, mostaza y cebollita.", "foto": {"archivo": "reina-roja", "w": 1180, "h": 1052}, "imagen": "carta-reina-roja", "precio": null},
-    {"id": "cheeseburger-doble", "nombre": "Cheeseburger doble", "texto": "Con papas. En la reapertura salió $7.500.", "imagen": null, "precio": null}
+    {"id": "smashadita", "nombre": "Smashadita doble", "texto": "Doble smash con cheddar y panceta. Con papas. En la promo de diciembre salió $10.900 en efectivo.",
+     "viene": "Doble",
+     "sacar": ["cheddar", "panceta"],
+     "capas": [["pan", "Pan"], ["panceta", "Panceta"], ["cheddar", "Cheddar"], ["smash", "Carne smash"], ["cheddar", "Más cheddar"], ["smash", "Otra carne smash"], ["base", ""], ["papas", "Y papas"]],
+     "nota": "En la promo de diciembre salió $10.900 en efectivo.", "foto": {"archivo": "smashadita", "w": 1180, "h": 1007}, "imagen": "carta-smashadita", "precio": null},
+    {"id": "reina-roja", "nombre": "Reina Roja", "texto": "Pan de queso, doble carne, aros de cebolla, panceta, ketchup, mostaza y cebollita.",
+     "viene": "Doble",
+     "sacar": ["aros de cebolla", "panceta", "ketchup", "mostaza", "cebollita"],
+     "capas": [["gratinado", "Pan de queso"], ["tres", "Ketchup y mostaza"], ["aros", "Aros de cebolla"], ["panceta", "Panceta"], ["carne", "Medallón de carne"], ["carne", "Otro medallón"], ["cebolla", "Cebollita"], ["base", ""]], "foto": {"archivo": "reina-roja", "w": 1180, "h": 1052}, "imagen": "carta-reina-roja", "precio": null},
+    {"id": "cheeseburger-doble", "nombre": "Cheeseburger doble", "texto": "Con papas. En la reapertura salió $7.500.",
+     "viene": "Doble",
+     "capas": [["pan", "Pan"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["cheddar", "Más cheddar"], ["carne", "Otro medallón"], ["base", ""], ["papas", "Y papas"]],
+     "nota": "En la reapertura salió $7.500.", "imagen": null, "precio": null}
   ],
   // las del inicio. El número al lado de cada palabra es su ancho, para que llene la pantalla
   protagonistas: [

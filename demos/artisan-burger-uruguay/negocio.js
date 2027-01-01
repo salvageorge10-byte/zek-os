@@ -5,15 +5,47 @@ window.NEGOCIO = {
   muestra: true, // en false saca los carteles de "Muestra de ZEK.WEBS"
   whatsapp: "5493442455170", // con 549 adelante, sin espacios
   // fotos ilustrativas: el local pone las suyas, con sus nombres y precios
+  // entrega: en false esa opción no aparece. El texto de retiro se ve al elegirlo
+  entrega: {envio: true, retiro: "El local te pasa la dirección por el chat."},
+  // sacar: lo que se puede pedir sin. capas: lo que lleva, de arriba para abajo (con 2 o 3 al final, solo en la doble o la triple)
   carta: [
-    {"id": "panceta", "nombre": "Panceta y cheddar", "texto": "Carne, cheddar, panceta crocante, pepinillos y salsa.", "foto": {"archivo": "panceta", "w": 1180, "h": 1021}, "imagen": "carta-panceta", "precio": null},
-    {"id": "bigsauce", "nombre": "Doble con salsa", "texto": "Doble carne, cheddar, pepinillos, tomate, cebolla, lechuga y salsa.", "foto": {"archivo": "bigsauce", "w": 1180, "h": 964}, "imagen": "carta-bigsauce", "precio": null},
-    {"id": "bbqalta", "nombre": "Glaseada", "texto": "Carne glaseada, tomate, cebolla morada, pepino, lechuga y mayonesa.", "foto": {"archivo": "bbqalta", "w": 1180, "h": 1020}, "imagen": "carta-bbqalta", "precio": null},
-    {"id": "morada2", "nombre": "Cebolla morada", "texto": "Carne, cheddar, tomate, cebolla morada y lechuga.", "foto": {"archivo": "morada2", "w": 1180, "h": 1111}, "imagen": "carta-morada2", "precio": null},
-    {"id": "morada", "nombre": "Queso y repollo", "texto": "Carne, queso fundido, cebolla dorada y repollo morado.", "foto": {"archivo": "morada", "w": 1180, "h": 1085}, "imagen": "carta-morada", "precio": null},
-    {"id": "rustica", "nombre": "La rústica", "texto": "Pan colorado, carne, salsa y hojas verdes.", "foto": {"archivo": "rustica", "w": 1180, "h": 951}, "imagen": "carta-rustica", "precio": null},
-    {"id": "mesa", "nombre": "Crocante", "texto": "Medallón crocante, lechuga, tomate y salsa.", "foto": {"archivo": "mesa", "w": 1180, "h": 926}, "imagen": "carta-mesa", "precio": null},
-    {"id": "smash", "nombre": "Smash doble", "texto": "Dos carnes aplastadas, cheddar, pepinillos y salsa.", "foto": {"archivo": "smash", "w": 1180, "h": 867}, "imagen": "carta-smash", "precio": null}
+    {"id": "panceta", "nombre": "Panceta y cheddar", "texto": "Carne, cheddar, panceta crocante, pepinillos y salsa.",
+     "formas": [{"nombre": "Simple", "precio": null}, {"nombre": "Doble", "precio": null}],
+     "foto_es": "Simple",
+     "sacar": ["cheddar", "panceta", "pepinillos", "salsa"],
+     "capas": [["pan", "Pan"], ["salsa", "Salsa"], ["panceta", "Panceta"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["cheddar", "Más cheddar", 2], ["carne", "Otro medallón", 2], ["pepinos", "Pepinillos"], ["base", ""]], "foto": {"archivo": "panceta", "w": 1180, "h": 1021}, "imagen": "carta-panceta", "precio": null},
+    {"id": "bigsauce", "nombre": "Doble con salsa", "texto": "Doble carne, cheddar, pepinillos, tomate, cebolla, lechuga y salsa.",
+     "viene": "Doble",
+     "sacar": ["cheddar", "pepinillos", "tomate", "cebolla", "lechuga", "salsa"],
+     "capas": [["pan", "Pan"], ["salsa", "Salsa"], ["cebolla", "Cebolla"], ["tomate", "Tomate"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["cheddar", "Más cheddar"], ["carne", "Otro medallón"], ["pepinos", "Pepinillos"], ["lechuga", "Lechuga"], ["base", ""]], "foto": {"archivo": "bigsauce", "w": 1180, "h": 964}, "imagen": "carta-bigsauce", "precio": null},
+    {"id": "bbqalta", "nombre": "Glaseada", "texto": "Carne glaseada, tomate, cebolla morada, pepino, lechuga y mayonesa.",
+     "formas": [{"nombre": "Simple", "precio": null}, {"nombre": "Doble", "precio": null}],
+     "foto_es": "Simple",
+     "sacar": ["tomate", "cebolla", "pepino", "lechuga", "mayonesa"],
+     "capas": [["pan", "Pan"], ["mayonesa", "Mayonesa"], ["morada", "Cebolla morada"], ["tomate", "Tomate"], ["glaseada", "Carne glaseada"], ["glaseada", "Otra carne", 2], ["pepinos", "Pepino"], ["lechuga", "Lechuga"], ["base", ""]], "foto": {"archivo": "bbqalta", "w": 1180, "h": 1020}, "imagen": "carta-bbqalta", "precio": null},
+    {"id": "morada2", "nombre": "Cebolla morada", "texto": "Carne, cheddar, tomate, cebolla morada y lechuga.",
+     "formas": [{"nombre": "Simple", "precio": null}, {"nombre": "Doble", "precio": null}],
+     "foto_es": "Simple",
+     "sacar": ["cheddar", "tomate", "cebolla", "lechuga"],
+     "capas": [["pan", "Pan"], ["morada", "Cebolla morada"], ["tomate", "Tomate"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["cheddar", "Más cheddar", 2], ["carne", "Otro medallón", 2], ["lechuga", "Lechuga"], ["base", ""]], "foto": {"archivo": "morada2", "w": 1180, "h": 1111}, "imagen": "carta-morada2", "precio": null},
+    {"id": "morada", "nombre": "Queso y repollo", "texto": "Carne, queso fundido, cebolla dorada y repollo morado.",
+     "formas": [{"nombre": "Simple", "precio": null}, {"nombre": "Doble", "precio": null}],
+     "foto_es": "Simple",
+     "sacar": ["queso", "cebolla", "repollo"],
+     "capas": [["pan", "Pan"], ["repollo", "Repollo morado"], ["grillada", "Cebolla dorada"], ["queso", "Queso fundido"], ["carne", "Medallón de carne"], ["queso", "Más queso", 2], ["carne", "Otro medallón", 2], ["base", ""]], "foto": {"archivo": "morada", "w": 1180, "h": 1085}, "imagen": "carta-morada", "precio": null},
+    {"id": "rustica", "nombre": "La rústica", "texto": "Pan colorado, carne, salsa y hojas verdes.",
+     "formas": [{"nombre": "Simple", "precio": null}, {"nombre": "Doble", "precio": null}],
+     "foto_es": "Simple",
+     "sacar": ["salsa", "hojas verdes"],
+     "capas": [["pan", "Pan colorado"], ["salsa", "Salsa"], ["carne", "Medallón de carne"], ["carne", "Otro medallón", 2], ["hojas", "Hojas verdes"], ["base", ""]], "foto": {"archivo": "rustica", "w": 1180, "h": 951}, "imagen": "carta-rustica", "precio": null},
+    {"id": "mesa", "nombre": "Crocante", "texto": "Medallón crocante, lechuga, tomate y salsa.",
+     "viene": "Única",
+     "sacar": ["lechuga", "tomate", "salsa"],
+     "capas": [["pan", "Pan"], ["salsa", "Salsa"], ["tomate", "Tomate"], ["crocante", "Medallón crocante"], ["lechuga", "Lechuga"], ["base", ""]], "foto": {"archivo": "mesa", "w": 1180, "h": 926}, "imagen": "carta-mesa", "precio": null},
+    {"id": "smash", "nombre": "Smash doble", "texto": "Dos carnes aplastadas, cheddar, pepinillos y salsa.",
+     "viene": "Doble",
+     "sacar": ["cheddar", "pepinillos", "salsa"],
+     "capas": [["pan", "Pan"], ["salsa", "Salsa"], ["cheddar", "Cheddar"], ["smash", "Carne smash"], ["cheddar", "Más cheddar"], ["smash", "Otra carne smash"], ["pepinos", "Pepinillos"], ["base", ""]], "foto": {"archivo": "smash", "w": 1180, "h": 867}, "imagen": "carta-smash", "precio": null}
   ],
   // las del inicio. El número al lado de cada palabra es su ancho, para que llene la pantalla
   protagonistas: [

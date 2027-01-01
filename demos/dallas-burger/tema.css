@@ -23,3 +23,6 @@
 .papel{box-shadow:inset 0 0 0 1px #0a3b38,inset 0 0 0 7px #fffaf0,inset 0 0 0 9px #0a3b38}
 .mando{border-top:6px double #0a3b38}
 .mando::before{display:none}
+
+/* tu pedido: los mismos colores de la marca */
+:root{--k-fondo:#fffaf0;--k-tinta:#0a3b38;--k-tenue:#4f706c;--k-caja:#fffdf8;--k-suave:#d1e9e0;--k-cab:#3a0a02;--k-titulo:#ff6f55;--k-accion:#ff6f55;--k-sel:#3a0a02;--k-borde:#3a0a02;--k-precio:#3a0a02;--k-foco:#ff6f55;--k-trazo:#3a0a02;--k-filo:repeating-conic-gradient(#ff6f55 0 25%,#fffaf0 0 50%) 0 0/18px 18px;--k-cab-t:#fffaf0;--k-accion-t:#14100e;--k-sel-t:#fffaf0;--k-p1:#19a7a0;--k-p2:#19a7a0;--k-linea:3px;--k-r:6px;--k-r-chica:6px;--k-r-boton:6px;--k-r-ficha:6px}

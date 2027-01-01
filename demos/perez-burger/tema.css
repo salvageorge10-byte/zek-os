@@ -21,3 +21,6 @@
 .contacto .boton:not(.boton--claro){--relleno:#fff;--tinta:#1c2a78}
 .local{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23fff' fill-opacity='.07' d='M25 5l5.900 12.100 13.300 1.900-9.600 9.400 2.300 13.300L25 35.400 13.100 41.700l2.300-13.300L5.800 19l13.300-1.900zM75 55l5.900 12.100 13.300 1.900-9.600 9.400 2.300 13.300L75 85.400 63.100 91.700l2.300-13.300L55.800 69l13.300-1.900z'/%3E%3C/svg%3E") 0 0/88px,#d0021b}
 .local__foto img{clip-path:none}
+
+/* tu pedido: los mismos colores de la marca */
+:root{--k-fondo:#fbf8f1;--k-tinta:#16205c;--k-tenue:#565c86;--k-caja:#fdfcf9;--k-suave:#f2c7c6;--k-cab:#1c2a78;--k-titulo:#fff;--k-accion:#d0021b;--k-sel:#1c2a78;--k-borde:#1c2a78;--k-precio:#d0021b;--k-foco:#d0021b;--k-trazo:#16205c;--k-filo:repeating-conic-gradient(#d0021b 0 25%,#fbf8f1 0 50%) 0 0/18px 18px;--k-cab-t:#fff;--k-accion-t:#ffffff;--k-sel-t:#fff;--k-p1:#d0021b;--k-p2:#1c2a78;--k-linea:3px;--k-r:6px;--k-r-chica:6px;--k-r-boton:6px;--k-r-ficha:6px}

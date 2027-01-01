@@ -4,12 +4,30 @@ window.NEGOCIO = {
   id: "perez-burger", nombre: "Perez Burger",
   muestra: true, // en false saca los carteles de "Muestra de ZEK.WEBS"
   whatsapp: null, // con 549 adelante, sin espacios
+  // entrega: en false esa opción no aparece. El texto de retiro se ve al elegirlo
+  entrega: {envio: true, retiro: "Pasás por Calle 470 y esquina 6, City Bell."},
+  // sacar: lo que se puede pedir sin. capas: lo que lleva, de arriba para abajo (con 2 o 3 al final, solo en la doble o la triple)
   carta: [
-    {"id": "doble-cheese", "nombre": "Doble Cheese", "texto": "Doble medallón, cuatro fetas de cheddar y panceta. Con papas.", "precio": 13499, "foto": {"archivo": "doble-cheese", "w": 1030, "h": 861}, "imagen": "carta-doble-cheese"},
-    {"id": "triple-encebollada", "nombre": "Triple Encebollada", "texto": "Tres medallones, cheddar, panceta ahumada, huevo, cebolla caramelizada y barbacoa. Con papas.", "precio": 17499, "foto": {"archivo": "triple-encebollada", "w": 1053, "h": 900}, "imagen": "carta-triple-encebollada"},
-    {"id": "lechuga-tomate", "nombre": "Con lechuga y tomate", "texto": "Cheddar, lechuga, tomate y panceta.", "foto": {"archivo": "lechuga-tomate", "w": 1159, "h": 889}, "imagen": "carta-lechuga-tomate", "precio": null},
-    {"id": "triple-cheese", "nombre": "Triple Cheese", "texto": "Tres medallones, cheddar y panceta. Con papas.", "precio": 14999, "imagen": null},
-    {"id": "cheese-bacon", "nombre": "Cheese Bacon", "texto": "Cheddar y panceta. Con papas.", "precio": 12999, "imagen": null},
+    {"id": "doble-cheese", "nombre": "Doble Cheese", "texto": "Doble medallón, cuatro fetas de cheddar y panceta. Con papas.",
+     "viene": "Doble",
+     "sacar": ["panceta"],
+     "capas": [["pan", "Pan"], ["panceta", "Panceta"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["cheddar", "Más cheddar"], ["carne", "Otro medallón"], ["base", ""], ["papas", "Y papas"]], "precio": 13499, "foto": {"archivo": "doble-cheese", "w": 1030, "h": 861}, "imagen": "carta-doble-cheese"},
+    {"id": "triple-encebollada", "nombre": "Triple Encebollada", "texto": "Tres medallones, cheddar, panceta ahumada, huevo, cebolla caramelizada y barbacoa. Con papas.",
+     "viene": "Triple",
+     "sacar": ["cheddar", "panceta", "huevo", "cebolla", "barbacoa"],
+     "capas": [["pan", "Pan"], ["barbacoa", "Barbacoa"], ["grillada", "Cebolla caramelizada"], ["huevo", "Huevo"], ["panceta", "Panceta ahumada"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["cheddar", "Más cheddar"], ["carne", "Otro medallón"], ["cheddar", "Y más cheddar"], ["carne", "Y otro medallón"], ["base", ""], ["papas", "Y papas"]], "precio": 17499, "foto": {"archivo": "triple-encebollada", "w": 1053, "h": 900}, "imagen": "carta-triple-encebollada"},
+    {"id": "lechuga-tomate", "nombre": "Con lechuga y tomate", "texto": "Cheddar, lechuga, tomate y panceta.",
+     "viene": "Simple",
+     "sacar": ["cheddar", "lechuga", "tomate", "panceta"],
+     "capas": [["pan", "Pan"], ["panceta", "Panceta"], ["tomate", "Tomate"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["lechuga", "Lechuga"], ["base", ""]], "foto": {"archivo": "lechuga-tomate", "w": 1159, "h": 889}, "imagen": "carta-lechuga-tomate", "precio": null},
+    {"id": "triple-cheese", "nombre": "Triple Cheese", "texto": "Tres medallones, cheddar y panceta. Con papas.",
+     "viene": "Triple",
+     "sacar": ["cheddar", "panceta"],
+     "capas": [["pan", "Pan"], ["panceta", "Panceta"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["cheddar", "Más cheddar"], ["carne", "Otro medallón"], ["cheddar", "Y más cheddar"], ["carne", "Y otro medallón"], ["base", ""], ["papas", "Y papas"]], "precio": 14999, "imagen": null},
+    {"id": "cheese-bacon", "nombre": "Cheese Bacon", "texto": "Cheddar y panceta. Con papas.",
+     "viene": "Simple",
+     "sacar": ["cheddar", "panceta"],
+     "capas": [["pan", "Pan"], ["panceta", "Panceta"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["base", ""], ["papas", "Y papas"]], "precio": 12999, "imagen": null},
     {"id": "gaseosa", "nombre": "Gaseosa 500 ml", "texto": "Para bajar la triple.", "precio": 2500, "imagen": null}
   ],
   // las del inicio. El número al lado de cada palabra es su ancho, para que llene la pantalla

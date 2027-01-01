@@ -27,3 +27,6 @@
 .contacto .boton--claro{--relleno:#ffd45e;--tinta:#35145c}
 .contacto .boton:not(.boton--claro){--relleno:#fdf1ea;--tinta:#35145c}
 .donde__botones .boton:nth-child(2){--relleno:#8c4cd8;--tinta:#fdf1ea}
+
+/* tu pedido: los mismos colores de la marca */
+:root{--k-fondo:#fef6f1;--k-tinta:#35145c;--k-tenue:#6d5386;--k-caja:#fffbf9;--k-suave:#fee4d3;--k-cab:#35145c;--k-titulo:#ff9d5c;--k-accion:#ff9d5c;--k-sel:#35145c;--k-borde:#35145c;--k-precio:#8c4cd8;--k-foco:#35145c;--k-trazo:#35145c;--k-filo:repeating-linear-gradient(90deg,#ffd45e 0 50%,#fdf1ea 0 100%) 0 0/26px 26px;--k-cab-t:#fdf1ea;--k-accion-t:#35145c;--k-sel-t:#fdf1ea;--k-p1:#ff9d5c;--k-p2:#ffd45e;--k-linea:3px;--k-r:22px;--k-r-chica:14px;--k-r-boton:50%;--k-r-ficha:99px}

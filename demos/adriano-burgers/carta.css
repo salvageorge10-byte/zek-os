@@ -17,16 +17,6 @@
 .cartel__aviso{position:absolute;z-index:2;right:12px;bottom:28px;padding:4px 11px 5px;border-radius:99px;background:#451407;color:#fff3d6;font-size:.8125rem;font-weight:700;line-height:1.2;transition:opacity .2s,transform .25s var(--suave)}
 .cartel:not([data-forma=Simple]) .cartel__aviso{opacity:0;transform:translateY(6px)}
 .cartel__datos{display:flex;flex-direction:column;gap:16px;padding:20px 16px 16px}
-/* cómo viene armada: cada renglón es una capa del dibujo */
-.capas{display:grid;align-content:start;--alto-capa:23px}
-.capa{display:grid;grid-template-rows:1fr;height:var(--alto-capa);grid-template-columns:118px minmax(0,1fr);column-gap:14px;align-items:center;position:relative;z-index:calc(20 - var(--i));font-weight:700;font-size:1rem;line-height:1.1;transition:height .38s cubic-bezier(.3,1.5,.5,1),opacity .2s}
-.capa svg{display:block;width:118px;height:auto;align-self:end;margin-bottom:-5px;overflow:visible;transition:transform .38s cubic-bezier(.3,1.5,.5,1)}
-.capa--pan{height:36px}.capa--pan span{align-self:end;padding-bottom:5px}
-.capa--base{height:25px}
-.cartel[data-forma=Simple] .capa[data-solo=Doble]{height:0;opacity:0}
-.cartel[data-forma=Simple] .capa[data-solo=Doble] svg{transform:scaleX(.7)}
-.capa--papas{height:56px;margin-top:12px}
-.capa--papas svg{width:54px;justify-self:center;margin:0}
 /* precio y botón */
 .cartel__compra{margin-top:auto;display:grid;gap:10px}
 .tamanos{display:grid;grid-template-columns:1fr 1fr;border:4px solid #451407;border-radius:20px;overflow:hidden;background:#fffdf6}
@@ -72,3 +62,9 @@
 @media (min-width:700px) and (max-width:979px){.cartel{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
 @media (min-width:980px){.carta{scroll-margin-top:132px}.capas{margin-block:auto}}
 @media (max-width:699px){.cartel[data-item=oklahoma] .cartel__foto{height:min(56vw,250px)}}
+.cartel__ver{justify-self:center;align-self:center;min-height:44px;padding:0 8px;font-weight:800;font-size:1.0625rem}
+.cartel__ver span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.cartel__ver::after{content:"";position:absolute;inset:0;z-index:2;cursor:pointer}
+.cartel__ver:focus-visible{outline:0}
+.cartel__ver:focus-visible::after{outline:3px solid #f58a1f;outline-offset:3px;border-radius:26px}
+.cartel__compra{position:relative;z-index:3}

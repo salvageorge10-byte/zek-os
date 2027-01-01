@@ -25,41 +25,61 @@ window.NEGOCIO = {
   /* Cada hamburguesa se puede pedir de cualquiera de estas formas. */
   opciones: ['Carne', 'Pollo', 'Veggie'],
 
+  /* Envío en false no aparece. El texto de retiro se ve al elegirlo. */
+  entrega: { envio: true, retiro: 'Pasás por 13 N° 146, entre 34 y 35, La Plata.' },
+
   /* Menú de diciembre de 2026, más las dos últimas, que son de la carta de 2023.
      "imagen" es la foto de la carta; null muestra "Foto a confirmar". "foto" es la grande del inicio. */
   carta: [
     {
       id: 'roque', nombre: 'La de Roque', precio: null, imagen: 'carta-roque',
+      sacar: ["nuez", "portobellos", "panceta", "salsa de morrón"],
+      capas: [["pan", "Pan"], ["morrones", "Salsa de morrón"], ["panceta", "Panceta"], ["grillada", "Nuez y portobellos"], ["queso", "Queso roque"], ["queso", "Cremoso"], ["carne", "Medallón de 120 g"], ["carne", "Otro medallón"], ["base", ""], ["papas", "Y papas"]],
       texto: 'Queso roque y cremoso, nuez, portobellos, panceta y salsa de morrón.'
     },
     {
       id: 'huevito', nombre: 'La de Huevito', precio: null, imagen: 'carta-huevito',
+      sacar: ["huevo", "cheddar", "panceta", "cebolla crispy", "barbacoa"],
+      capas: [["pan", "Pan"], ["barbacoa", "Barbacoa"], ["grillada", "Cebolla crispy"], ["huevo", "Huevo"], ["panceta", "Panceta"], ["cheddar", "Cheddar"], ["carne", "Medallón de 120 g"], ["carne", "Otro medallón"], ["base", ""], ["papas", "Y papas"]],
       texto: 'Huevo, cheddar, panceta, cebolla crispy y barbacoa.'
     },
     {
       id: 'crispy', nombre: 'La Crispy', precio: null, imagen: 'carta-crispy',
+      sacar: ["cheddar", "panceta", "cebolla crispy", "salsa mil islas"],
+      capas: [["pan", "Pan"], ["salsa", "Salsa mil islas"], ["grillada", "Cebolla crispy"], ["panceta", "Panceta"], ["cheddar", "Cheddar"], ["carne", "Medallón de 120 g"], ["carne", "Otro medallón"], ["base", ""], ["papas", "Y papas"]],
       texto: 'Cheddar, panceta, cebolla crispy y salsa mil islas.'
     },
     {
       id: 'mielcita', nombre: 'La Mielcita', precio: null, imagen: 'carta-mielcita',
+      sacar: ["cheddar", "salsa picante", "panceta"],
+      nota: "Agridulce y picantona.",
+      capas: [["pan", "Pan"], ["ketchup", "Salsa picante"], ["grillada", "Cebolla y miel"], ["panceta", "Panceta caramelizada"], ["cheddar", "Cheddar"], ["carne", "Medallón de 120 g"], ["carne", "Otro medallón"], ["base", ""], ["papas", "Y papas"]],
       texto: 'Cheddar, salsa picante y panceta caramelizada con cebolla y miel. Agridulce y picantona.'
     },
     {
       id: 'cantimpalo', nombre: 'La de Cantimpalo', precio: null, imagen: 'carta-cantimpalo',
+      sacar: ["cantimpalo", "cheddar", "rúcula", "aros de cebolla", "barbacoa"],
+      nota: "Por tiempo limitado.",
+      capas: [["pan", "Pan brioche"], ["barbacoa", "Barbacoa"], ["aros", "Aros de cebolla"], ["hojas", "Rúcula"], ["jamon", "Cantimpalo"], ["cheddar", "Cheddar"], ["carne", "Medallón de 120 g"], ["carne", "Otro medallón"], ["base", ""], ["papas", "Y papas"]],
       texto: 'Cantimpalo, cheddar, rúcula, aros de cebolla y barbacoa. En pan brioche, por tiempo limitado.',
       foto: { archivo: 'cantimpalo', w: 1180, h: 1375 }
     },
     {
       id: 'cheese', nombre: 'La Cheese', precio: null, imagen: null,
+      capas: [["pan", "Pan"], ["cheddar", "Cheddar"], ["carne", "Medallón de 120 g"], ["carne", "Otro medallón"], ["base", ""], ["papas", "Y papas"]],
       texto: 'Cheddar y nada más.'
     },
     {
       id: 'hummus', nombre: 'La de Hummus', precio: null, imagen: 'carta-hummus',
+      sacar: ["hummus", "cheddar", "cebolla crispy", "coleslaw", "salsa de morrones"],
+      capas: [["pan", "Pan"], ["morrones", "Salsa de morrones asados"], ["repollo", "Coleslaw"], ["grillada", "Cebolla crispy"], ["queso", "Cremoso"], ["cheddar", "Cheddar"], ["carne", "Medallón de 120 g"], ["carne", "Otro medallón"], ["holandesa", "Hummus"], ["base", ""], ["papas", "Y papas"]],
       texto: 'Hummus, cheddar y cremoso, cebolla crispy, coleslaw y salsa de morrones asados.',
       foto: { archivo: 'hummus', w: 1180, h: 1091 }
     },
     {
       id: 'fresca', nombre: 'La Fresca', precio: null, imagen: 'carta-fresca',
+      sacar: ["cheddar", "panceta", "lechuga", "cebolla", "pepinillos", "alioli"],
+      capas: [["pan", "Pan"], ["mayonesa", "Alioli"], ["cebolla", "Cebolla"], ["panceta", "Panceta"], ["cheddar", "Cheddar"], ["carne", "Medallón de 120 g"], ["carne", "Otro medallón"], ["pepinos", "Pepinillos"], ["lechuga", "Lechuga capuchina"], ["base", ""], ["papas", "Y papas"]],
       texto: 'Cheddar, panceta, lechuga capuchina, cebolla, pepinillos y alioli.',
       foto: { archivo: 'fresca', w: 1180, h: 1138 }
     }

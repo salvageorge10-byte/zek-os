@@ -4,9 +4,19 @@ window.NEGOCIO = {
   id: "burger-km", nombre: "Burger Km",
   muestra: true, // en false saca los carteles de "Muestra de ZEK.WEBS"
   whatsapp: "5491166953595", // con 549 adelante, sin espacios
+  // entrega: en false esa opción no aparece. El texto de retiro se ve al elegirlo
+  entrega: {envio: true, retiro: "Pasás por El Aljibe 649, Florencio Varela."},
+  // sacar: lo que se puede pedir sin. capas: lo que lleva, de arriba para abajo (con 2 o 3 al final, solo en la doble o la triple)
   carta: [
-    {"id": "doble-cheddar", "nombre": "Doble con panceta", "texto": "Dos medallones caseros, cheddar y panceta.", "foto": {"archivo": "doble-cheddar", "w": 1180, "h": 1052}, "imagen": "carta-doble-cheddar", "precio": null},
-    {"id": "pepinillos", "nombre": "Con pepinillos", "texto": "Medallón casero, cheddar, lechuga, pepinillos y salsa.", "foto": {"archivo": "pepinillos", "w": 1180, "h": 778}, "imagen": "carta-pepinillos", "precio": null}
+    {"id": "doble-cheddar", "nombre": "Doble con panceta", "texto": "Dos medallones caseros, cheddar y panceta.",
+     "viene": "Doble",
+     "sacar": ["cheddar", "panceta"],
+     "capas": [["pan", "Pan"], ["panceta", "Panceta"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["cheddar", "Más cheddar"], ["carne", "Otro medallón"], ["base", ""]], "foto": {"archivo": "doble-cheddar", "w": 1180, "h": 1052}, "imagen": "carta-doble-cheddar", "precio": null},
+    {"id": "pepinillos", "nombre": "Con pepinillos", "texto": "Medallón casero, cheddar, lechuga, pepinillos y salsa.",
+     "formas": [{"nombre": "Simple", "precio": null}, {"nombre": "Doble", "precio": null}],
+     "foto_es": "Simple",
+     "sacar": ["cheddar", "lechuga", "pepinillos", "salsa"],
+     "capas": [["pan", "Pan"], ["salsa", "Salsa"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["cheddar", "Más cheddar", 2], ["carne", "Otro medallón", 2], ["pepinos", "Pepinillos"], ["lechuga", "Lechuga"], ["base", ""]], "foto": {"archivo": "pepinillos", "w": 1180, "h": 778}, "imagen": "carta-pepinillos", "precio": null}
   ],
   // las del inicio. El número al lado de cada palabra es su ancho, para que llene la pantalla
   protagonistas: [

@@ -23,3 +23,6 @@
 .mesa__papel{--papelito:#f6e6cb}
 .local{background:#f3dcb8}
 .local .titulo{transform-origin:0 50%;rotate:-2deg}
+
+/* tu pedido: los mismos colores de la marca */
+:root{--k-fondo:#f6e6cb;--k-tinta:#2c1810;--k-tenue:#655244;--k-caja:#fbf4e8;--k-suave:#f0d2aa;--k-cab:#1c0f0a;--k-titulo:#d98324;--k-accion:#d98324;--k-sel:#1c0f0a;--k-borde:#1c0f0a;--k-precio:#40241a;--k-foco:#d98324;--k-trazo:#1c0f0a;--k-filo:repeating-conic-gradient(#d98324 0 25%,#f6e6cb 0 50%) 0 0/18px 18px;--k-cab-t:#f6e6cb;--k-accion-t:#1f0e05;--k-sel-t:#f6e6cb;--k-p1:#d98324;--k-p2:#d98324;--k-linea:3px;--k-r:0px;--k-r-chica:0px;--k-r-boton:0px;--k-r-ficha:0px}

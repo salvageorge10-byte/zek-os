@@ -4,9 +4,21 @@ window.NEGOCIO = {
   id: "mc-guru", nombre: "Mc Gurú",
   muestra: true, // en false saca los carteles de "Muestra de ZEK.WEBS"
   whatsapp: "5492346302222", // con 549 adelante, sin espacios
+  // entrega: en false esa opción no aparece. El texto de retiro se ve al elegirlo
+  entrega: {envio: false, retiro: "Pasás por 9 de Julio 46, Chivilcoy."},
+  // sacar: lo que se puede pedir sin. capas: lo que lleva, de arriba para abajo (con 2 o 3 al final, solo en la doble o la triple)
   carta: [
-    {"id": "california", "nombre": "California", "texto": "Carne, queso, pepinillos, cebolla y lechuga.", "foto": {"archivo": "california", "w": 1180, "h": 878}, "imagen": "carta-california", "precio": null},
-    {"id": "completa", "nombre": "Completa", "texto": "Carne, queso, jamón, huevo, tomate y lechuga. La clásica.", "imagen": "carta-completa", "entera": true, "precio": null}
+    {"id": "california", "nombre": "California", "texto": "Carne, queso, pepinillos, cebolla y lechuga.",
+     "formas": [{"nombre": "Simple", "precio": null}, {"nombre": "Doble", "precio": null}],
+     "foto_es": "Simple",
+     "sacar": ["queso", "pepinillos", "cebolla", "lechuga"],
+     "capas": [["pan", "Pan"], ["cebolla", "Cebolla"], ["queso", "Queso"], ["carne", "Medallón de carne"], ["queso", "Más queso", 2], ["carne", "Otro medallón", 2], ["pepinos", "Pepinillos"], ["lechuga", "Lechuga"], ["base", ""]], "foto": {"archivo": "california", "w": 1180, "h": 878}, "imagen": "carta-california", "precio": null},
+    {"id": "completa", "nombre": "Completa", "texto": "Carne, queso, jamón, huevo, tomate y lechuga. La clásica.",
+     "formas": [{"nombre": "Simple", "precio": null}, {"nombre": "Doble", "precio": null}],
+     "foto_es": "Simple",
+     "sacar": ["queso", "jamón", "huevo", "tomate", "lechuga"],
+     "capas": [["pan", "Pan"], ["huevo", "Huevo"], ["jamon", "Jamón"], ["tomate", "Tomate"], ["queso", "Queso"], ["carne", "Medallón de carne"], ["queso", "Más queso", 2], ["carne", "Otro medallón", 2], ["lechuga", "Lechuga"], ["base", ""]],
+     "nota": "La clásica.", "imagen": "carta-completa", "entera": true, "precio": null}
   ],
   // las del inicio. El número al lado de cada palabra es su ancho, para que llene la pantalla
   protagonistas: [

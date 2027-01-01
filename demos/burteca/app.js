@@ -6,6 +6,10 @@
   const porId = Object.fromEntries(N.carta.map(b => [b.id, b]));
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
   const plata = n => '$' + n.toLocaleString('es-AR');
+  // cada una se puede pedir de carne, de pollo o veggie, al mismo precio
+  N.carta.forEach(b => { b.formas = N.opciones.map(o => ({ nombre: o, precio: b.precio })); });
+  const formaDe = (b, f) => (b.formas || []).find(x => x.nombre === f);
+  const precioDe = (b, f) => { const x = formaDe(b, f); return x ? x.precio : b.precio; };
   const textoPrecio = b => b.precio == null ? 'Precio a confirmar' : plata(b.precio);
   const cruz = '<svg class="cruz" aria-hidden="true"><use href="#cruz"/></svg>';
   const limitar = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -179,15 +183,21 @@
   if ('ResizeObserver' in window) new ResizeObserver(() => { med.fondo = escena.offsetHeight; }).observe(escena);
 
   /* ---------- Carta ---------- */
-  $('[data-lista]').innerHTML = N.carta.map(b => `
-    <li class="item" data-item="${b.id}">
-      ${b.imagen ? `<div class="item__foto"><img src="fotos/${b.imagen}.webp" alt="Foto de ${b.nombre}" width="440" height="440" loading="lazy" decoding="async"></div>` : '<div class="item__foto item__foto--falta"><span>Foto a confirmar</span></div>'}
+  // los ingredientes se ven al tocarla.
+  const tamanos = (b, nombre, elegida) => b.formas ? `<div class="tamanos" role="radiogroup" aria-label="De qué querés ${b.nombre}">${b.formas.map(x => `<label><input type="radio" name="${nombre}" value="${x.nombre}"${x.nombre === elegida ? ' checked' : ''}><span>${x.nombre}${x.precio == null ? '' : `<b>${plata(x.precio)}</b>`}</span></label>`).join('')}</div>` : '';
+  const inicial = b => b.formas ? (b.foto_es || b.formas[0].nombre) : '';
+  const lista = $('[data-lista]');
+  lista.innerHTML = N.carta.map(b => `
+    <li class="item" data-item="${b.id}" data-forma="${inicial(b)}">
+      ${b.imagen ? `<div class="item__foto${b.entera ? ' item__foto--entera' : ''}"><img src="fotos/${b.imagen}.webp" alt="Foto de ${b.nombre}" width="440" height="440" loading="lazy" decoding="async"></div>` : '<div class="item__foto item__foto--falta"><span>Foto a confirmar</span></div>'}
       <div class="item__texto">
         <h3>${b.nombre}</h3>
-        <p>${b.texto}</p>
+        <button class="item__ver" type="button" data-ver="${b.id}" aria-label="Ver qué lleva ${b.nombre}"><span>Ver qué lleva</span></button>
+        ${tamanos(b, `tam-${b.id}`, inicial(b)) || (b.viene ? `<p class="item__viene">${b.viene}</p>` : '')}
         <div class="item__pie"><span class="item__precio">${textoPrecio(b)}</span><button class="mas" type="button" data-sumar="${b.id}" aria-label="Sumar ${b.nombre} al pedido">${cruz}<span data-n></span></button></div>
       </div>
     </li>`).join('');
+  lista.addEventListener('change', e => { const c = e.target.closest('[data-item]'); c.dataset.forma = e.target.value; aplastar(c.dataset.item); });
 
   /* ---------- Las más pedidas ---------- */
   $('[data-pedidas]').innerHTML = N.masPedidas.map(q => {
@@ -204,7 +214,8 @@
   }).join('');
 
   document.addEventListener('click', e => {
-    const s = e.target.closest('[data-sumar]'); if (s) { sumar(s.dataset.sumar); aplastar(s.dataset.sumar); return; }
+    const s = e.target.closest('[data-sumar]'); if (s) { const c = s.closest('[data-item]'); sumar(s.dataset.sumar, c ? c.dataset.forma : undefined); aplastar(s.dataset.sumar); return; }
+    const v = e.target.closest('[data-ver]'); if (v) { avanzar('ver', v.dataset.ver); return; }
     if (e.target.closest('[data-abrir-pedido]')) abrirPedido();
   });
   function aplastar(id) {
@@ -223,9 +234,10 @@
   const ig = $('[data-instagram]'); ig.href = `https://www.instagram.com/${N.instagram}/`; ig.textContent = '@' + N.instagram;
 
   /* ---------- Pedido ---------- */
+  const chat = texto => `https://wa.me/${N.whatsapp}?text=${encodeURIComponent(texto)}`;
   const CLAVE = 'burteca-pedido';
   let pedido = [];
-  try { pedido = (JSON.parse(localStorage.getItem(CLAVE)) || []).filter(r => porId[r.id] && N.opciones.includes(r.forma) && r.n > 0); } catch (_) { pedido = []; }
+  try { pedido = (JSON.parse(localStorage.getItem(CLAVE)) || []).filter(r => porId[r.id] && (porId[r.id].formas ? !!formaDe(porId[r.id], r.forma) : !r.forma) && r.n > 0).map(r => ({ ...r, sin: (Array.isArray(r.sin) ? r.sin : []).filter(x => (porId[r.id].sacar || []).includes(x)) })); } catch (_) { pedido = []; }
   const dialogo = $('#pedido'), form = $('[data-form]'), aviso = $('[data-aviso]');
   const cantidadTotal = () => pedido.reduce((s, r) => s + r.n, 0);
 
@@ -240,81 +252,189 @@
     });
     pintarPedido();
   }
-  function sumar(id, forma = N.opciones[0]) {
-    const r = pedido.find(x => x.id === id && x.forma === forma);
-    if (r) r.n++; else pedido.push({ id, forma, n: 1 });
+  // si una palabra larga no entra, el nombre se achica hasta que entre
+  const ajustar = l => l.forEach(x => { x.style.fontSize = ''; for (let k = 0, t = parseFloat(getComputedStyle(x).fontSize); k < 12 && x.scrollWidth > x.clientWidth + 1; k++) x.style.fontSize = `${t *= .94}px`; });
+  const ajustarTodo = () => { ajustar($$('.item h3')); if (dialogo.open) ajustar($$('#t-pedido,.renglon h3', dialogo)); };
+  if (document.fonts) document.fonts.ready.then(ajustarTodo);
+  addEventListener('resize', ajustarTodo);
+  const clave = r => [r.id, r.forma, ...r.sin].join('|');
+  function sumar(id, forma = inicial(porId[id]), sin = []) {
+    const nuevo = { id, forma, n: 1, sin }, r = pedido.find(x => clave(x) === clave(nuevo));
+    if (r) r.n++; else pedido.push(nuevo);
     guardar();
-    avisar(`Sumaste ${porId[id].nombre}`);
+    avisar(`Sumaste ${porId[id].nombre}${forma ? ` ${forma.toLowerCase()}` : ''}`);
     const c = $('.tope__pedido'); if (!quieto.matches) c.animate([{ transform: 'none' }, { transform: 'scale(1.16) rotate(-3deg)' }, { transform: 'none' }], { duration: 340, easing: 'ease-out' });
   }
+  // dos renglones que quedaron iguales se juntan
+  function juntarIguales(r) { const k = pedido.findIndex(x => x !== r && clave(x) === clave(r)); if (k < 0) return r; const q = pedido[k]; q.n += r.n; pedido.splice(pedido.indexOf(r), 1); return q; }
   let apagar;
   function avisar(t) { aviso.textContent = t; aviso.setAttribute('data-ver', ''); clearTimeout(apagar); apagar = setTimeout(() => aviso.removeAttribute('data-ver'), 1900); }
 
+  const menos = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8H14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>';
+  const mas = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8H14M8 2V14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>';
+  let vistos = null, abierto = null;
+  const pared = id => { const q = N.protagonistas.find(x => x.id === id) || N.masPedidas.find(x => x.id === id); return (q && (q.pared || q.fondo)) || (N.carta.findIndex(b => b.id === id) % 2 ? 'var(--k-p2)' : 'var(--k-p1)'); };
+  // si el nombre ya lo dice, no se repite
+  const vieneEs = b => b.viene && b.viene !== 'Única' && !b.nombre.toLowerCase().includes(b.viene.toLowerCase()) ? `Viene ${b.viene.toLowerCase()}` : '';
+  const mini = b => b.imagen ? `<img src="fotos/${b.imagen}.webp" alt="" width="440" height="440"${b.entera ? ' class="entera"' : ''}>` : '<small class="sin-foto">Foto a confirmar</small>';
+  const quitables = (b, nombre, sin) => b.sacar.map(x => `<label><input type="checkbox" name="${nombre}" value="${x}"${sin.includes(x) ? ' checked' : ''}><span>${x}</span></label>`).join('');
+  const juntar = l => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} ni ${l[l.length - 1]}`;
   function pintarPedido() {
     const hay = pedido.length > 0;
-    $('[data-vacio]').hidden = hay; $('[data-lleno]').hidden = !hay;
+    $('[data-vacio]').hidden = hay; $$('[data-lleno]').forEach(x => { x.hidden = !hay; });
+    const nuevos = vistos && pedido.filter(r => !vistos.some(v => v.split('|')[0] === r.id)).map(clave);
     $('[data-renglones]').innerHTML = pedido.map((r, i) => {
-      const b = porId[r.id];
-      return `<li class="renglon" data-r="${i}">
-        <div><h3>${b.nombre}</h3><span class="renglon__precio">${b.precio == null ? 'Precio a confirmar' : plata(b.precio * r.n)}</span></div>
-        <div class="cantidad"><button type="button" data-menos aria-label="${r.n === 1 ? 'Sacar' : 'Uno menos de'} ${b.nombre}">−</button><output>${r.n}</output><button type="button" data-otra aria-label="Uno más de ${b.nombre}">+</button></div>
-        <div class="formas" role="radiogroup" aria-label="De qué querés ${b.nombre}">${N.opciones.map(o => `<label><input type="radio" name="forma-${i}" value="${o}"${o === r.forma ? ' checked' : ''}><span>${o}</span></label>`).join('')}</div>
+      const b = porId[r.id], valor = precioDe(b, r.forma);
+      return `<li class="renglon" data-r="${i}" style="--pared:${pared(r.id)}"${nuevos && nuevos.includes(clave(r)) ? ' data-entra' : ''}>
+        <div class="renglon__foto">${mini(b)}</div>
+        <div class="renglon__datos">
+          <h3>${b.nombre}</h3>
+          ${b.formas ? `<div class="formas" role="radiogroup" aria-label="De qué querés ${b.nombre}">${b.formas.map(({ nombre: o }) => `<label><input type="radio" name="forma-${i}" value="${o}"${o === r.forma ? ' checked' : ''}><span>${o}</span></label>`).join('')}</div>` : (vieneEs(b) ? `<p class="renglon__viene">${vieneEs(b)}</p>` : '')}
+          <div class="renglon__fila">
+            <span class="renglon__precio"${valor == null ? ' data-falta' : ''}>${valor == null ? 'Precio a confirmar' : plata(valor * r.n)}</span>
+            <div class="cantidad"><button type="button" data-menos aria-label="${r.n === 1 ? 'Sacar' : 'Uno menos de'} ${b.nombre}">${menos}</button><output>${r.n}</output><button type="button" data-otra aria-label="Uno más de ${b.nombre}">${mas}</button></div>
+          </div>
+          ${b.sacar ? `<button class="sacar" type="button" data-sacar aria-expanded="${abierto === r}">${r.sin.length ? `Sin ${juntar(r.sin)}` : 'Sacarle algo'}</button>` : ''}
+          ${b.sacar && abierto === r ? `<div class="fichas" role="group" aria-label="Sacarle a ${b.nombre}">${quitables(b, `sin-${i}`, r.sin)}</div>` : ''}
+        </div>
       </li>`;
     }).join('');
-    const sinPrecio = pedido.some(r => porId[r.id].precio == null);
-    $('[data-total]').textContent = sinPrecio ? 'A confirmar' : plata(pedido.reduce((s, r) => s + porId[r.id].precio * r.n, 0));
-    prepararLink();
+    vistos = pedido.map(clave);
+    if (dialogo.open) ajustar($$('.renglon h3', dialogo));
+    // las que todavía no pidió, para sumarlas sin volver a la carta
+    const orden = [...new Set([...N.masPedidas.map(q => q.id), ...N.carta.map(b => b.id)])].map(id => porId[id]);
+    const otras = orden.filter(b => b && !pedido.some(r => r.id === b.id)).slice(0, 4);
+    $('[data-otras]').hidden = !otras.length; $('[data-otras-titulo]').hidden = !hay;
+    $('[data-otras-lista]').innerHTML = otras.map(b => {
+      const f = inicial(b), valor = precioDe(b, f);
+      return `<li><button class="otra" type="button" data-sumar="${b.id}" style="--pared:${pared(b.id)}"><span class="otra__foto">${mini(b)}</span><span><b>${b.nombre}</b><small>${[f || vieneEs(b), valor == null ? 'precio a confirmar' : plata(valor)].filter(Boolean).join(', ').replace(/^p/, 'P')}</small></span><i>${mas}</i></button></li>`;
+    }).join('');
+    const sinPrecio = pedido.some(r => precioDe(porId[r.id], r.forma) == null), total = $('[data-total]'), antes = total.textContent;
+    total.textContent = sinPrecio ? 'A confirmar' : plata(pedido.reduce((s, r) => s + precioDe(porId[r.id], r.forma) * r.n, 0));
+    if (antes && antes !== total.textContent) { total.removeAttribute('data-salta'); void total.offsetWidth; total.setAttribute('data-salta', ''); }
+    if (!hay && form.dataset.paso === '2') irPaso(1);
+    $('[data-sin-envio]').dataset.sinPrecio = sinPrecio ? '1' : '';
+    $('[data-resumen]').textContent = pedido.map(r => `${r.n}\u00a0${porId[r.id].nombre}${r.forma ? ` ${r.forma.toLowerCase()}` : ''}`).join(', ');
+    pintarBilletes(); acomodar(); total.toggleAttribute('data-falta', sinPrecio); prepararLink();
   }
   $('[data-renglones]').addEventListener('click', e => {
+    const saca = e.target.closest('[data-sacar]');
+    if (saca) { const i = saca.closest('[data-r]').dataset.r; abierto = abierto === pedido[i] ? null : pedido[i]; pintarPedido(); $(`[data-r="${i}"] [data-sacar]`).focus({ preventScroll: true }); return; }
     const li = e.target.closest('[data-r]'), menos = e.target.closest('[data-menos]'), otra = e.target.closest('[data-otra]'); if (!li || !(menos || otra)) return;
     const i = +li.dataset.r, r = pedido[i]; r.n += otra ? 1 : -1; if (r.n < 1) pedido.splice(i, 1);
     guardar();
-    const sig = $(`[data-r="${Math.min(i, pedido.length - 1)}"] ${otra ? '[data-otra]' : '[data-menos]'}`); (sig || $('[data-ir-carta]')).focus();
+    const sig = $(`[data-r="${Math.min(i, pedido.length - 1)}"] ${otra ? '[data-otra]' : '[data-menos]'}`); (sig || $('#t-pedido')).focus({ preventScroll: !sig });
   });
   $('[data-renglones]').addEventListener('change', e => {
-    const li = e.target.closest('[data-r]'); if (!li) return; const i = +li.dataset.r, r = pedido[i], forma = e.target.value;
-    const igual = pedido.findIndex((x, k) => k !== i && x.id === r.id && x.forma === forma);
-    if (igual > -1) { pedido[igual].n += r.n; pedido.splice(i, 1); } else r.forma = forma;
+    const li = e.target.closest('[data-r]'); if (!li) return; const valor = e.target.value, saco = e.target.type === 'checkbox', estaba = abierto;
+    let r = pedido[+li.dataset.r];
+    if (saco) r.sin = porId[r.id].sacar.filter(x => x === valor ? e.target.checked : r.sin.includes(x)); else r.forma = valor;
+    const q = juntarIguales(r); if (estaba === r) abierto = q;
     guardar();
-    const k = pedido.findIndex(x => x.id === r.id && x.forma === forma); const foco = $(`[data-r="${k}"] input:checked`); if (foco) foco.focus();
+    const foco = $(`[data-r="${pedido.indexOf(q)}"] [value="${valor}"]`); if (foco) foco.focus({ preventScroll: true });
   });
 
-  function abrirPedido() { if (!dialogo.open) { dialogo.showModal(); if (innerWidth === document.documentElement.clientWidth) document.documentElement.style.overflow = 'hidden'; $('#t-pedido').focus({ preventScroll: true }); dialogo.scrollTop = 0; } }
-  const cerrarPedido = () => dialogo.close();
-  dialogo.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
-  dialogo.addEventListener('click', e => { if (e.target === dialogo) cerrarPedido(); });
-  $('[data-cerrar]').addEventListener('click', cerrarPedido);
-  $('[data-ir-carta]').addEventListener('click', () => { cerrarPedido(); $('#carta').scrollIntoView(); });
+  /* Una pantalla aparte: 'ver' muestra una hamburguesa, 1 es qué pide y 2 cómo lo quiere. El "atrás" del celular también vuelve. */
+  function mostrarPaso(e) {
+    if (!e || !e.paso || (e.paso === 'ver' && !porId[e.id])) { if (dialogo.open) dialogo.close(); return; }
+    if (e.paso === 'ver') pintarVista(e.id);
+    irPaso(e.paso, e.id);
+    if (!dialogo.open) { dialogo.showModal(); document.documentElement.style.overflow = 'hidden'; }
+    ajustar($$('#t-pedido,.renglon h3', dialogo));
+    dialogo.scrollTop = $('[data-cuerpo]').scrollTop = 0; $('#t-pedido').focus({ preventScroll: true });
+  }
+  const enHistorial = () => (history.state && history.state.paso ? history.state : null);
+  function avanzar(paso, id) { try { history.pushState({ paso, id }, ''); } catch (_) { /* sin historial, los botones andan igual */ } mostrarPaso({ paso, id }); }
+  const retroceder = () => { if (enHistorial()) history.back(); else mostrarPaso(form.dataset.paso === '2' ? { paso: 1 } : null); };
+  const abrirPedido = () => { if (!dialogo.open) avanzar(1); };
+  if (enHistorial()) history.replaceState(null, '');
+  addEventListener('popstate', () => mostrarPaso(enHistorial()));
+  dialogo.addEventListener('cancel', e => { e.preventDefault(); retroceder(); });
+  dialogo.addEventListener('close', () => { if (dialogo.open) return; document.documentElement.style.overflow = ''; const h = enHistorial(); if (h) history.go(h.paso === 2 ? -2 : -1); });
+  $('[data-atras]').addEventListener('click', retroceder);
 
-  const campoDir = $('[data-campo-direccion]');
-  form.addEventListener('change', e => { if (e.target.name === 'entrega') { campoDir.hidden = form.elements.entrega.value !== 'envio'; marcar('direccion', false); } prepararLink(); });
-  form.addEventListener('input', e => { if (e.target.name === 'nombre' || e.target.name === 'direccion') marcar(e.target.name, false); prepararLink(); });
-  function marcar(n, mal) { const c = form.elements[n], er = $('#e-' + n); er.hidden = !mal; if (mal) { c.setAttribute('aria-invalid', 'true'); c.setAttribute('aria-describedby', er.id); } else { c.removeAttribute('aria-invalid'); c.removeAttribute('aria-describedby'); } }
+  /* Al tocar una hamburguesa: la foto grande, qué lleva y qué sacarle */
+  const NIVEL = { Simple: 1, Doble: 2, Triple: 3 };
+  let vista = null;
+  function pintarVista(id) {
+    const b = porId[id], item = $(`[data-item="${id}"]`), forma = (item && item.dataset.forma) || inicial(b);
+    vista = { id, forma, sin: [] };
+    const grande = b.foto && (N.protagonistas.some(q => q.id === id) || N.masPedidas.some(q => q.id === id && !q.foto)); // las demás tienen solo la foto de la carta
+    const foto = grande ? `<img src="fotos/${b.foto.archivo}-680.webp" alt="Foto de ${b.nombre}" width="${b.foto.w}" height="${b.foto.h}">` : mini(b);
+    $('[data-hamburguesa]').innerHTML = `
+      <div class="ver__foto${grande || b.imagen ? '' : ' ver__foto--falta'}" style="--pared:${pared(id)}">${foto}${b.formas ? `<p class="ver__aviso" data-aviso-foto>La de la foto es de ${inicial(b).toLowerCase()}</p>` : ''}</div>
+      <div class="ver__datos">
+        ${b.formas ? tamanos(b, 'ver-tam', forma) : (vieneEs(b) ? `<p class="ver__viene">${vieneEs(b)}</p>` : '')}
+        ${b.capas ? `<h3>Qué lleva</h3><ul class="capas">${b.capas.map(([tipo, que, desde], i) => `<li class="capa capa--${tipo}" style="--i:${i}"${desde ? ` data-desde="${desde}"` : ''}${que ? '' : ' aria-hidden="true"'}>${CAPAS[tipo]}<span>${que}</span></li>`).join('')}</ul>` : ''}
+        ${b.nota || !b.capas ? `<p class="ver__nota">${b.nota || b.texto}</p>` : ''}
+        ${b.sacar ? `<h3>Sacarle algo</h3><div class="fichas" role="group" aria-label="Sacarle a ${b.nombre}">${quitables(b, 'ver-sin', [])}</div>` : ''}
+      </div>`;
+    acomodarVista();
+  }
+  function acomodarVista() {
+    const b = porId[vista.id], valor = precioDe(b, vista.forma), nivel = NIVEL[vista.forma] || 3, av = $('[data-aviso-foto]');
+    $$('.capa[data-desde]', $('[data-hamburguesa]')).forEach(c => { const no = +c.dataset.desde > nivel; c.toggleAttribute('data-fuera', no); c.setAttribute('aria-hidden', no); });
+    if (av) av.toggleAttribute('data-ver', vista.forma !== inicial(b));
+    const p = $('[data-precio-ver]'); p.textContent = valor == null ? 'A confirmar' : plata(valor); p.toggleAttribute('data-falta', valor == null);
+  }
+  $('[data-hamburguesa]').addEventListener('change', e => {
+    if (e.target.name === 'ver-tam') {
+      vista.forma = e.target.value; acomodarVista();
+      const r = $(`[data-item="${vista.id}"] input[value="${vista.forma}"]`); if (r) { r.checked = true; r.closest('[data-item]').dataset.forma = vista.forma; }
+    } else vista.sin = $$('[name=ver-sin]', form).filter(x => x.checked).map(x => x.value);
+  });
+  $('[data-sumar-ver]').addEventListener('click', () => { const { id, forma, sin } = vista; retroceder(); sumar(id, forma, sin); aplastar(id); });
+
+  // al sumar desde el pedido, el botón desaparece de la lista: el foco vuelve al título
+  $('[data-otras-lista]').addEventListener('click', e => { if (e.target.closest('[data-sumar]')) setTimeout(() => $('#t-pedido').focus({ preventScroll: true })); });
+
+  /* primero qué pide, después cómo lo quiere */
+  function irPaso(n, id) { form.dataset.paso = n; $('#t-pedido').textContent = n === 'ver' ? porId[id].nombre : n === 2 ? 'Último paso' : 'Tu pedido'; }
+  $('[data-seguir]').addEventListener('click', () => avanzar(2));
+  $('[data-volver]').addEventListener('click', retroceder);
+
+  const pastilla = (nombre, valor, texto, marcada) => `<label><input type="radio" name="${nombre}" value="${valor}"${marcada ? ' checked' : ''}><span>${texto}</span></label>`;
+  const E = N.entrega, maneras = [E.envio && 'envio', E.retiro && 'retiro'].filter(Boolean);
+  $('[data-maneras]').innerHTML = maneras.length > 1 ? $('[data-maneras]').innerHTML : `<input type="hidden" name="entrega" value="${maneras[0]}">`;
+  $('[data-maneras]').toggleAttribute('data-una', maneras.length < 2);
+  $('[data-retiro]').textContent = E.retiro;
+  if (N.zonas) $('[data-zonas]').innerHTML = N.zonas.map(z => pastilla('zona', z, z)).join(''); else { $('[data-zonas]').remove(); form.elements.direccion.placeholder = 'Calle, número y barrio'; }
+  const sumaTotal = () => pedido.some(r => precioDe(porId[r.id], r.forma) == null) ? null : pedido.reduce((s, r) => s + precioDe(porId[r.id], r.forma) * r.n, 0);
+  // "justo" y los dos redondeos que siguen al total
+  function pintarBilletes() {
+    const t = sumaTotal(), antes = form.elements.billete ? form.elements.billete.value : '';
+    const l = t == null ? [] : [...new Set([5000, 10000, 20000].map(b => (Math.floor(t / b) + 1) * b))].slice(0, 2).map(String);
+    $('[data-billetes]').innerHTML = pastilla('billete', 'justo', 'Justo', antes === 'justo') + l.map(x => pastilla('billete', x, plata(+x), antes === x)).join('');
+  }
+  function acomodar() {
+    const d = form.elements, elegido = [d.entrega.value, d.cuando.value, d.pago.value];
+    $$('[data-si]').forEach(x => { x.hidden = !elegido.includes(x.dataset.si) || (x.dataset.si === 'efectivo' && sumaTotal() == null); });
+    const s = $('[data-sin-envio]'), sinPrecio = s.dataset.sinPrecio === '1', envio = d.entrega.value === 'envio';
+    s.hidden = !sinPrecio && !envio; s.textContent = sinPrecio ? 'El local te pasa los precios' : 'El envío lo confirma el local';
+  }
+  form.addEventListener('change', () => { acomodar(); prepararLink(); });
+  form.addEventListener('input', prepararLink);
 
   function armarMensaje() {
-    const d = form.elements, envio = d.entrega.value === 'envio';
-    const l = ['¡Hola Burteca! Quiero hacer este pedido:', ''];
-    pedido.forEach(r => l.push(`• ${r.n} x ${porId[r.id].nombre} (${r.forma.toLowerCase()})${porId[r.id].precio == null ? '' : ' ' + plata(porId[r.id].precio * r.n)}`));
-    l.push('', `Nombre: ${d.nombre.value.trim()}`, envio ? `Envío a: ${d.direccion.value.trim()}` : 'Lo paso a buscar por el local');
-    if (d.nota.value.trim()) l.push(`Aclaraciones: ${d.nota.value.trim()}`);
-    const sinPrecio = pedido.some(r => porId[r.id].precio == null);
-    l.push('', sinPrecio ? '¿Me pasan el total y cuánto demora?' : `Total: ${$('[data-total]').textContent}. ¿Cuánto demora?`);
+    const d = form.elements, v = n => (d[n] ? d[n].value.trim() : ''), t = sumaTotal(), envio = v('entrega') === 'envio';
+    const l = [`¡Hola ${N.nombre}! Quiero hacer este pedido:`, ''];
+    pedido.forEach(r => l.push(`• ${r.n} x ${porId[r.id].nombre}${r.forma ? ` (${r.forma.toLowerCase()})` : ''}${r.sin.length ? `, sin ${juntar(r.sin)}` : ''}${precioDe(porId[r.id], r.forma) == null ? '' : ' ' + plata(precioDe(porId[r.id], r.forma) * r.n)}`));
+    l.push('', t == null ? 'Total: a confirmar' : `Total${envio ? ' sin envío' : ''}: ${plata(t)}`, '');
+    const donde = [v('direccion'), v('zona')].filter(Boolean).join(', ');
+    l.push(envio ? `Entrega: envío a ${donde || 'domicilio, ahora les paso la dirección'}` : 'Entrega: lo paso a buscar');
+    l.push(`Para: ${v('cuando') === 'hora' && v('hora') ? `las ${v('hora')}` : 'lo antes posible'}`);
+    const con = v('billete');
+    if (v('pago')) l.push(`Pago: ${v('pago')}${v('pago') === 'efectivo' && con ? (con === 'justo' ? ', justo' : `, con ${plata(+con)}`) : ''}`);
+    if (v('nota')) l.push(`Aclaración: ${v('nota')}`);
+    l.push('', envio ? `¿Me ${t == null ? 'pasan' : 'confirman'} el total con el envío y cuánto demora?` : t == null ? '¿Me pasan el total y cuándo lo puedo retirar?' : '¿Me confirman el total y cuándo lo puedo retirar?');
     return l.join('\n');
   }
   // El botón es un link común con el pedido ya escrito: así abre la app directo, también desde Instagram.
-  function faltan() { const d = form.elements; return { nombre: !d.nombre.value.trim(), direccion: d.entrega.value === 'envio' && !d.direccion.value.trim() }; }
-  function prepararLink() {
-    const f = faltan(), listo = pedido.length > 0 && !f.nombre && !f.direccion;
-    $('[data-mandar]').href = listo ? `https://wa.me/${N.whatsapp}?text=${encodeURIComponent(armarMensaje())}` : '#pedido';
-  }
-  $('[data-mandar]').addEventListener('click', e => {
-    const f = faltan(); marcar('nombre', f.nombre); marcar('direccion', f.direccion); prepararLink();
-    if (pedido.length && !f.nombre && !f.direccion) return;
-    e.preventDefault(); if (pedido.length) form.elements[f.nombre ? 'nombre' : 'direccion'].focus();
-  });
+  function prepararLink() { $('[data-mandar]').href = pedido.length ? chat(armarMensaje()) : '#pedido'; }
+  acomodar();
   form.addEventListener('submit', e => e.preventDefault());
   // "Ir" en el teclado del celular: lo cierra y deja el botón a la vista
-  form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.campo input')) { e.preventDefault(); e.target.blur(); } });
+  form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.caja')) { e.preventDefault(); e.target.blur(); } });
 
   /* ---------- Barra ---------- */
   const tope = $('.tope'); let ultimo = scrollY;

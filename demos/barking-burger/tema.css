@@ -23,3 +23,6 @@
 .papel{border-radius:30px}
 .mesa__papel{border-radius:50%;--papelito:radial-gradient(closest-side,#fff2de 0 80%,rgba(28,19,5,0.25) 81% 83%,#fff2de 84%);height:calc(var(--bh)*.72)}
 .mando::before{inset:-17px 0 auto;height:18px;clip-path:none;background:radial-gradient(circle at 50% 100%,#0a2a31 0 11px,transparent 11.500px) 0 0/22px 18px repeat-x}
+
+/* tu pedido: los mismos colores de la marca */
+:root{--k-fondo:#fff2de;--k-tinta:#0f3d47;--k-tenue:#527071;--k-caja:#fff9f0;--k-suave:#fddab8;--k-cab:#1c1305;--k-titulo:#f57c1f;--k-accion:#f57c1f;--k-sel:#1c1305;--k-borde:#1c1305;--k-precio:#0f3d47;--k-foco:#f57c1f;--k-trazo:#1c1305;--k-filo:repeating-conic-gradient(#f57c1f 0 25%,#fff2de 0 50%) 0 0/18px 18px;--k-cab-t:#fff2de;--k-accion-t:#1c1305;--k-sel-t:#fff2de;--k-p1:#f57c1f;--k-p2:#f57c1f;--k-linea:3px;--k-r:16px;--k-r-chica:14px;--k-r-boton:12px;--k-r-ficha:12px}

@@ -26,3 +26,6 @@
 .contacto{background:linear-gradient(#100c0a,rgba(16,12,10,.84)),repeating-linear-gradient(90deg,#1b1613 0 9px,#3b322b 14px,#544840 18px,#2a231e 24px,#1b1613 30px)}
 .contacto .boton:not(.boton--claro){--relleno:#fff6e6;--tinta:#1a0f07}
 .pedida .boton--claro{--relleno:#100c0a;--tinta:#f6c25a}
+
+/* tu pedido: los mismos colores de la marca */
+:root{--k-fondo:#131110;--k-tinta:#fff6e6;--k-tenue:#bdb6aa;--k-caja:#242221;--k-suave:#34312e;--k-cab:#e39a1c;--k-titulo:#1a0f07;--k-accion:#6b3519;--k-sel:#e39a1c;--k-borde:#e39a1c;--k-precio:#e39a1c;--k-foco:#fff6e6;--k-trazo:#100c0a;--k-filo:repeating-conic-gradient(#6b3519 0 25%,#131110 0 50%) 0 0/18px 18px;--k-cab-t:#1a0f07;--k-accion-t:#fff6e6;--k-sel-t:#1a0f07;--k-p1:#e39a1c;--k-p2:#6b3519;--k-linea:3px;--k-r:2px;--k-r-chica:2px;--k-r-boton:2px;--k-r-ficha:2px}

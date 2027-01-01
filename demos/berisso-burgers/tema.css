@@ -23,3 +23,6 @@
 
 .donde::before{z-index:2}
 .donde{position:relative;background:url(fotos/mesa.webp) 0 0/520px #c79a68}
+
+/* tu pedido: los mismos colores de la marca */
+:root{--k-fondo:#f4b41a;--k-tinta:#0d0d0d;--k-tenue:#4e3c11;--k-caja:#fadd98;--k-suave:#f4b419;--k-cab:#0d0d0d;--k-titulo:#f2b517;--k-accion:#f2b517;--k-sel:#0d0d0d;--k-borde:#0d0d0d;--k-precio:#0d0d0d;--k-foco:#0d0d0d;--k-trazo:#0d0d0d;--k-filo:repeating-conic-gradient(#f2b517 0 25%,#f4b41a 0 50%) 0 0/18px 18px;--k-cab-t:#f4b41a;--k-accion-t:#0d0d0d;--k-sel-t:#f4b41a;--k-p1:#f2b517;--k-p2:#0d0d0d;--k-linea:3px;--k-r:0px;--k-r-chica:0px;--k-r-boton:0px;--k-r-ficha:0px}

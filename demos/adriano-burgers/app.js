@@ -187,23 +187,9 @@
   if ('ResizeObserver' in window) new ResizeObserver(() => { med.fondo = escena.offsetHeight; }).observe(escena);
 
   /* ---------- Carta ---------- */
-  const B = 'stroke="#451407" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
-  const dibujo = (alto, d, ancho = 120) => `<svg viewBox="0 0 ${ancho} ${alto}" aria-hidden="true"><g ${B}>${d}</g></svg>`;
-  const CAPAS = {
-    pan: dibujo(40, '<path fill="#eda245" d="M5 34C5 12 32 3 60 3S115 12 115 34Q115 38 110 38H10Q5 38 5 34Z"/><path fill="none" stroke="#ffd68f" d="M24 18Q36 10 52 9.500"/>'),
-    base: dibujo(26, '<path fill="#eda245" d="M7 3H113Q116 3 115 9C113 19 106 23 96 23H24C14 23 7 19 5 9Q4 3 7 3Z"/>'),
-    carne: dibujo(25, '<path fill="#7b3a18" d="M10 4Q18 1 30 3T58 3T88 3T110 4Q117 7 116 13T108 22Q96 24 84 22T58 23T30 22T11 22Q4 19 4 13T10 4Z"/><path fill="none" stroke="#a85a2b" stroke-width="3" d="M22 10H30M48 14H60M80 9H90"/>'),
-    smash: dibujo(22, '<path fill="#5f2a10" d="M3 9L12 4L26 6L40 3L58 6L76 3L92 6L108 3L117 9L112 13L117 17L102 16L96 20L82 17L66 20L50 17L36 20L22 17L8 19L11 14Z"/><path fill="none" stroke="#a85a2b" stroke-width="3" d="M28 11H38M64 11H76"/>'),
-    cheddar: dibujo(27, '<path fill="#ffb414" d="M4 5Q60 1 116 5L108 11C102 13 102 23 96 23S91 13 84 13S72 18 66 18S58 12 50 12S42 25 35 25S29 13 22 12Q12 12 4 5Z"/>'),
-    cebolla: dibujo(20, '<g fill="#fbeff5"><ellipse cx="28" cy="10" rx="21" ry="6.500"/><ellipse cx="62" cy="11" rx="21" ry="6.500"/><ellipse cx="94" cy="10" rx="20" ry="6.500"/></g><g fill="none" stroke="#b3578a" stroke-width="2.500"><ellipse cx="28" cy="10" rx="12" ry="2.500"/><ellipse cx="62" cy="11" rx="12" ry="2.500"/><ellipse cx="94" cy="10" rx="11" ry="2.500"/></g>'),
-    grillada: dibujo(20, '<path fill="none" stroke-width="8.500" d="M10 8Q22 17 36 9T62 9T88 10T111 8M22 14Q40 5 54 14T98 13"/><path fill="none" stroke="#e3a044" stroke-width="4" d="M10 8Q22 17 36 9T62 9T88 10T111 8M22 14Q40 5 54 14T98 13"/>'),
-    pepinos: dibujo(20, '<g fill="#7fae37"><ellipse cx="94" cy="10" rx="17" ry="7"/><ellipse cx="26" cy="10" rx="17" ry="7"/><ellipse cx="60" cy="11" rx="18" ry="7"/></g><g fill="none" stroke="#dcea9a" stroke-width="2.500"><path d="M17 9H34M51 10H69M86 9H102"/></g>'),
-    lechuga: dibujo(22, '<path fill="#84bb3c" d="M4 7Q32 1 60 3T116 7C118 13 108 12 105 17S95 13 90 18S78 13 72 19S60 13 53 19S42 13 36 18S24 13 18 17S2 14 4 7Z"/><path fill="none" stroke="#d5ea98" stroke-width="2.500" d="M22 8Q40 6 56 8M74 8Q86 8 98 9"/>'),
-    salsa: dibujo(20, '<path fill="#f7b98a" d="M8 6Q60 1 112 6C117 9 108 14 102 12S92 18 86 17S76 11 68 12S58 18 50 17S40 11 32 12S22 17 16 14S3 10 8 6Z"/>'),
-    tres: dibujo(20, '<path fill="#ffc53a" d="M74 5Q100 2 113 6C117 11 106 13 102 12S92 18 87 17S76 13 72 12Z"/><path fill="#fffaf0" d="M7 6Q22 2 46 5L44 12C38 12 34 18 28 17S18 11 13 13S3 10 7 6Z"/><path fill="#d7301c" d="M40 5Q60 2 79 5C82 11 74 12 70 12S62 18 56 17S46 13 42 12S37 7 40 5Z"/>'),
-    papas: dibujo(62, '<g fill="#ffc53a"><path d="M14 6L21 4L26 34H17Z"/><path d="M40 4L47 7L43 34H34Z"/><path d="M26 2H34V34H25Z"/><path d="M6 14L12 12L20 36H12Z"/><path d="M49 12L55 15L48 36H40Z"/></g><path fill="#d7301c" d="M6 27Q30 38 54 27L49 56Q48 60 44 60H16Q12 60 11 56Z"/><path fill="none" stroke="#fff3d6" d="M22 46H38"/>', 60)
-  };
   const color = Object.fromEntries(N.protagonistas.map(q => [q.id, q]));
+  const tamanos = (b, nombre, elegida) => `<div class="tamanos" role="radiogroup" aria-label="Tamaño de ${b.nombre}">${b.formas.map(x => `<label><input type="radio" name="${nombre}" value="${x.nombre}"${x.nombre === elegida ? ' checked' : ''}><span>${x.nombre}${x.precio == null ? '' : `<b>${plata(x.precio)}</b>`}</span></label>`).join('')}</div>`;
+  const inicial = b => b.formas ? (b.foto_es || b.formas[0].nombre) : '';
   const lista = $('[data-lista]');
   // de entrada va marcada la doble, que es la de la foto
   lista.innerHTML = N.carta.map(b => {
@@ -215,7 +201,7 @@
         ${f ? '<p class="cartel__aviso">La de la foto es doble</p>' : ''}
       </div>
       <div class="cartel__datos">
-        <ul class="capas" aria-label="Qué lleva">${b.capas.map(([tipo, que, solo], i) => `<li class="capa capa--${tipo}" style="--i:${i}"${solo ? ` data-solo="${solo}"` : ''}${que ? '' : ' aria-hidden="true"'}>${CAPAS[tipo]}<span>${que}</span></li>`).join('')}</ul>
+        <button class="cartel__ver" type="button" data-ver="${b.id}" aria-label="Ver qué lleva ${b.nombre}"><span>Ver qué lleva</span></button>
         <div class="cartel__compra">
           ${f ? `<div class="tamanos" role="radiogroup" aria-label="Tamaño de ${b.nombre}">${b.formas.map(x => `<label><input type="radio" name="tam-${b.id}" value="${x.nombre}"${x.nombre === f ? ' checked' : ''}><span>${x.nombre}<b>${x.precio == null ? 'A confirmar' : plata(x.precio)}</b></span></label>`).join('')}</div>`
             : `<p class="cartel__unico">Viene doble<b>${textoPrecio(b)}</b></p>`}
@@ -224,8 +210,7 @@
       </div>
     </li>`;
   }).join('');
-  const marcarForma = c => $$('[data-solo]', c).forEach(x => x.setAttribute('aria-hidden', x.dataset.solo !== c.dataset.forma));
-  lista.addEventListener('change', e => { const c = e.target.closest('.cartel'); c.dataset.forma = e.target.value; marcarForma(c); aplastar(c.dataset.item); });
+  lista.addEventListener('change', e => { const c = e.target.closest('.cartel'); c.dataset.forma = e.target.value; aplastar(c.dataset.item); });
 
   /* ---------- Las más pedidas ---------- */
   $('[data-pedidas]').innerHTML = N.masPedidas.map(q => {
@@ -244,6 +229,7 @@
 
   document.addEventListener('click', e => {
     const s = e.target.closest('[data-sumar]'); if (s) { const c = s.closest('.cartel'); sumar(s.dataset.sumar, c ? c.dataset.forma || '' : undefined); aplastar(s.dataset.sumar); return; }
+    const v = e.target.closest('[data-ver]'); if (v) { avanzar('ver', v.dataset.ver); return; }
     if (e.target.closest('[data-abrir-pedido]')) abrirPedido();
   });
   function aplastar(id) {
@@ -266,7 +252,7 @@
   /* ---------- Pedido ---------- */
   const CLAVE = `${N.id}-pedido`;
   let pedido = [];
-  try { pedido = (JSON.parse(localStorage.getItem(CLAVE)) || []).filter(r => porId[r.id] && (porId[r.id].formas ? !!formaDe(porId[r.id], r.forma) : !r.forma) && r.n > 0).map(r => ({ ...r, sin: (Array.isArray(r.sin) ? r.sin : []).filter(x => porId[r.id].sacar.includes(x)) })); } catch (_) { pedido = []; }
+  try { pedido = (JSON.parse(localStorage.getItem(CLAVE)) || []).filter(r => porId[r.id] && (porId[r.id].formas ? !!formaDe(porId[r.id], r.forma) : !r.forma) && r.n > 0).map(r => ({ ...r, sin: (Array.isArray(r.sin) ? r.sin : []).filter(x => (porId[r.id].sacar || []).includes(x)) })); } catch (_) { pedido = []; }
   const dialogo = $('#pedido'), form = $('[data-form]'), aviso = $('[data-aviso]');
   const cantidadTotal = () => pedido.reduce((s, r) => s + r.n, 0);
 
@@ -281,99 +267,153 @@
     });
     pintarPedido();
   }
-  function sumar(id, forma = porId[id].formas ? porId[id].formas[0].nombre : '') {
-    const r = pedido.find(x => x.id === id && x.forma === forma);
-    if (r) r.n++; else pedido.push({ id, forma, n: 1, sin: [] });
+  // si una palabra larga no entra, el nombre se achica hasta que entre
+  const ajustar = l => l.forEach(x => { x.style.fontSize = ''; for (let k = 0, t = parseFloat(getComputedStyle(x).fontSize); k < 12 && x.scrollWidth > x.clientWidth + 1; k++) x.style.fontSize = `${t *= .94}px`; });
+  const ajustarTodo = () => { ajustar($$('.item h3')); if (dialogo.open) ajustar($$('#t-pedido,.renglon h3', dialogo)); };
+  if (document.fonts) document.fonts.ready.then(ajustarTodo);
+  addEventListener('resize', ajustarTodo);
+  const clave = r => [r.id, r.forma, ...r.sin].join('|');
+  function sumar(id, forma = inicial(porId[id]), sin = []) {
+    const nuevo = { id, forma, n: 1, sin }, r = pedido.find(x => clave(x) === clave(nuevo));
+    if (r) r.n++; else pedido.push(nuevo);
     guardar();
     avisar(`Sumaste ${porId[id].nombre}${forma ? ` ${forma.toLowerCase()}` : ''}`);
     const c = $('.tope__pedido'); if (!quieto.matches) c.animate([{ transform: 'none' }, { transform: 'scale(1.16) rotate(-3deg)' }, { transform: 'none' }], { duration: 340, easing: 'ease-out' });
   }
+  // dos renglones que quedaron iguales se juntan
+  function juntarIguales(r) { const k = pedido.findIndex(x => x !== r && clave(x) === clave(r)); if (k < 0) return r; const q = pedido[k]; q.n += r.n; pedido.splice(pedido.indexOf(r), 1); return q; }
   let apagar;
   function avisar(t) { aviso.textContent = t; aviso.setAttribute('data-ver', ''); clearTimeout(apagar); apagar = setTimeout(() => aviso.removeAttribute('data-ver'), 1900); }
 
   const menos = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8H14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>';
   const mas = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8H14M8 2V14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>';
-  let vistos = null, abierto = '';
+  let vistos = null, abierto = null;
+  const pared = id => { const q = N.protagonistas.find(x => x.id === id) || N.masPedidas.find(x => x.id === id); return (q && (q.pared || q.fondo)) || (N.carta.findIndex(b => b.id === id) % 2 ? 'var(--k-p2)' : 'var(--k-p1)'); };
+  // si el nombre ya lo dice, no se repite
+  const vieneEs = b => b.viene && b.viene !== 'Única' && !b.nombre.toLowerCase().includes(b.viene.toLowerCase()) ? `Viene ${b.viene.toLowerCase()}` : '';
+  const mini = b => b.imagen ? `<img src="fotos/${b.imagen}.webp" alt="" width="440" height="440"${b.entera ? ' class="entera"' : ''}>` : '<small class="sin-foto">Foto a confirmar</small>';
+  const quitables = (b, nombre, sin) => b.sacar.map(x => `<label><input type="checkbox" name="${nombre}" value="${x}"${sin.includes(x) ? ' checked' : ''}><span>${x}</span></label>`).join('');
   const juntar = l => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} ni ${l[l.length - 1]}`;
   function pintarPedido() {
     const hay = pedido.length > 0;
     $('[data-vacio]').hidden = hay; $$('[data-lleno]').forEach(x => { x.hidden = !hay; });
-    const clave = r => r.id + r.forma, nuevos = vistos && pedido.filter(r => !vistos.some(v => v.startsWith(r.id))).map(clave);
+    const nuevos = vistos && pedido.filter(r => !vistos.some(v => v.split('|')[0] === r.id)).map(clave);
     $('[data-renglones]').innerHTML = pedido.map((r, i) => {
       const b = porId[r.id], valor = precioDe(b, r.forma);
-      return `<li class="renglon" data-r="${i}" style="--pared:${color[r.id].pared}"${nuevos && nuevos.includes(clave(r)) ? ' data-entra' : ''}>
-        <div class="renglon__foto"><img src="fotos/${b.foto.archivo}-680.webp" alt="" width="${b.foto.w}" height="${b.foto.h}"></div>
+      return `<li class="renglon" data-r="${i}" style="--pared:${pared(r.id)}"${nuevos && nuevos.includes(clave(r)) ? ' data-entra' : ''}>
+        <div class="renglon__foto">${mini(b)}</div>
         <div class="renglon__datos">
           <h3>${b.nombre}</h3>
-          ${b.formas ? `<div class="formas" role="radiogroup" aria-label="Tamaño de ${b.nombre}">${b.formas.map(({ nombre: o }) => `<label><input type="radio" name="forma-${i}" value="${o}"${o === r.forma ? ' checked' : ''}><span>${o}</span></label>`).join('')}</div>` : '<p class="renglon__viene">Viene doble</p>'}
+          ${b.formas ? `<div class="formas" role="radiogroup" aria-label="Tamaño de ${b.nombre}">${b.formas.map(({ nombre: o }) => `<label><input type="radio" name="forma-${i}" value="${o}"${o === r.forma ? ' checked' : ''}><span>${o}</span></label>`).join('')}</div>` : (vieneEs(b) ? `<p class="renglon__viene">${vieneEs(b)}</p>` : '')}
           <div class="renglon__fila">
-            <span class="renglon__precio">${valor == null ? 'A confirmar' : plata(valor * r.n)}</span>
+            <span class="renglon__precio"${valor == null ? ' data-falta' : ''}>${valor == null ? 'Precio a confirmar' : plata(valor * r.n)}</span>
             <div class="cantidad"><button type="button" data-menos aria-label="${r.n === 1 ? 'Sacar' : 'Uno menos de'} ${b.nombre}">${menos}</button><output>${r.n}</output><button type="button" data-otra aria-label="Uno más de ${b.nombre}">${mas}</button></div>
           </div>
-          <button class="sacar" type="button" data-sacar aria-expanded="${abierto === clave(r)}">${r.sin.length ? `Sin ${juntar(r.sin)}` : 'Sacarle algo'}</button>
-          ${abierto === clave(r) ? `<div class="fichas" role="group" aria-label="Sacarle a ${b.nombre}">${b.sacar.map(x => `<label><input type="checkbox" name="sin-${i}" value="${x}"${r.sin.includes(x) ? ' checked' : ''}><span>${x}</span></label>`).join('')}</div>` : ''}
+          ${b.sacar ? `<button class="sacar" type="button" data-sacar aria-expanded="${abierto === r}">${r.sin.length ? `Sin ${juntar(r.sin)}` : 'Sacarle algo'}</button>` : ''}
+          ${b.sacar && abierto === r ? `<div class="fichas" role="group" aria-label="Sacarle a ${b.nombre}">${quitables(b, `sin-${i}`, r.sin)}</div>` : ''}
         </div>
       </li>`;
     }).join('');
     vistos = pedido.map(clave);
+    if (dialogo.open) ajustar($$('.renglon h3', dialogo));
     // las que todavía no pidió, para sumarlas sin volver a la carta
-    const otras = N.carta.filter(b => !pedido.some(r => r.id === b.id));
+    const orden = [...new Set([...N.masPedidas.map(q => q.id), ...N.carta.map(b => b.id)])].map(id => porId[id]);
+    const otras = orden.filter(b => b && !pedido.some(r => r.id === b.id)).slice(0, 4);
     $('[data-otras]').hidden = !otras.length; $('[data-otras-titulo]').hidden = !hay;
     $('[data-otras-lista]').innerHTML = otras.map(b => {
-      const f = b.formas && b.formas[0], valor = f ? f.precio : b.precio;
-      return `<li><button class="otra" type="button" data-sumar="${b.id}" style="--pared:${color[b.id].pared}"><span class="otra__foto"><img src="fotos/${b.foto.archivo}-mini.webp" alt="" width="75" height="75"></span><span><b>${b.nombre}</b><small>${f ? f.nombre : 'Viene doble'}, ${valor == null ? 'precio a confirmar' : plata(valor)}</small></span><i>${mas}</i></button></li>`;
+      const f = inicial(b), valor = precioDe(b, f);
+      return `<li><button class="otra" type="button" data-sumar="${b.id}" style="--pared:${pared(b.id)}"><span class="otra__foto">${mini(b)}</span><span><b>${b.nombre}</b><small>${[f || vieneEs(b), valor == null ? 'precio a confirmar' : plata(valor)].filter(Boolean).join(', ').replace(/^p/, 'P')}</small></span><i>${mas}</i></button></li>`;
     }).join('');
     const sinPrecio = pedido.some(r => precioDe(porId[r.id], r.forma) == null), total = $('[data-total]'), antes = total.textContent;
     total.textContent = sinPrecio ? 'A confirmar' : plata(pedido.reduce((s, r) => s + precioDe(porId[r.id], r.forma) * r.n, 0));
     if (antes && antes !== total.textContent) { total.removeAttribute('data-salta'); void total.offsetWidth; total.setAttribute('data-salta', ''); }
-    if (!hay) irPaso(1);
+    if (!hay && form.dataset.paso === '2') irPaso(1);
+    $('[data-sin-envio]').dataset.sinPrecio = sinPrecio ? '1' : '';
     $('[data-resumen]').textContent = pedido.map(r => `${r.n}\u00a0${porId[r.id].nombre}${r.forma ? ` ${r.forma.toLowerCase()}` : ''}`).join(', ');
-    pintarBilletes(); prepararLink();
+    pintarBilletes(); acomodar(); total.toggleAttribute('data-falta', sinPrecio); prepararLink();
   }
   $('[data-renglones]').addEventListener('click', e => {
     const saca = e.target.closest('[data-sacar]');
-    if (saca) { const i = saca.closest('[data-r]').dataset.r, c = pedido[i].id + pedido[i].forma; abierto = abierto === c ? '' : c; pintarPedido(); $(`[data-r="${i}"] [data-sacar]`).focus({ preventScroll: true }); return; }
+    if (saca) { const i = saca.closest('[data-r]').dataset.r; abierto = abierto === pedido[i] ? null : pedido[i]; pintarPedido(); $(`[data-r="${i}"] [data-sacar]`).focus({ preventScroll: true }); return; }
     const li = e.target.closest('[data-r]'), menos = e.target.closest('[data-menos]'), otra = e.target.closest('[data-otra]'); if (!li || !(menos || otra)) return;
     const i = +li.dataset.r, r = pedido[i]; r.n += otra ? 1 : -1; if (r.n < 1) pedido.splice(i, 1);
     guardar();
     const sig = $(`[data-r="${Math.min(i, pedido.length - 1)}"] ${otra ? '[data-otra]' : '[data-menos]'}`); (sig || $('#t-pedido')).focus({ preventScroll: !sig });
   });
   $('[data-renglones]').addEventListener('change', e => {
-    const li = e.target.closest('[data-r]'); if (!li) return; const i = +li.dataset.r, r = pedido[i], forma = e.target.value;
-    if (e.target.type === 'checkbox') { r.sin = porId[r.id].sacar.filter(x => x === forma ? e.target.checked : r.sin.includes(x)); guardar(); $(`[data-r="${i}"] [value="${forma}"]`).focus({ preventScroll: true }); return; }
-    if (abierto === r.id + r.forma) abierto = r.id + forma;
-    const igual = pedido.findIndex((x, k) => k !== i && x.id === r.id && x.forma === forma);
-    if (igual > -1) { pedido[igual].n += r.n; pedido.splice(i, 1); } else r.forma = forma;
+    const li = e.target.closest('[data-r]'); if (!li) return; const valor = e.target.value, saco = e.target.type === 'checkbox', estaba = abierto;
+    let r = pedido[+li.dataset.r];
+    if (saco) r.sin = porId[r.id].sacar.filter(x => x === valor ? e.target.checked : r.sin.includes(x)); else r.forma = valor;
+    const q = juntarIguales(r); if (estaba === r) abierto = q;
     guardar();
-    const k = pedido.findIndex(x => x.id === r.id && x.forma === forma); const foco = $(`[data-r="${k}"] input:checked`); if (foco) foco.focus();
+    const foco = $(`[data-r="${pedido.indexOf(q)}"] [value="${valor}"]`); if (foco) foco.focus({ preventScroll: true });
   });
 
-  /* El pedido es una pantalla aparte: 1 qué pide, 2 cómo lo quiere. El "atrás" del celular también vuelve. */
-  function verPaso(n) {
-    if (!n) { if (dialogo.open) dialogo.close(); return; }
-    irPaso(n);
+  /* Una pantalla aparte: 'ver' muestra una hamburguesa, 1 es qué pide y 2 cómo lo quiere. El "atrás" del celular también vuelve. */
+  function mostrarPaso(e) {
+    if (!e || !e.paso || (e.paso === 'ver' && !porId[e.id])) { if (dialogo.open) dialogo.close(); return; }
+    if (e.paso === 'ver') pintarVista(e.id);
+    irPaso(e.paso, e.id);
     if (!dialogo.open) { dialogo.showModal(); document.documentElement.style.overflow = 'hidden'; }
+    ajustar($$('#t-pedido,.renglon h3', dialogo));
     dialogo.scrollTop = $('[data-cuerpo]').scrollTop = 0; $('#t-pedido').focus({ preventScroll: true });
   }
-  const pasoEnHistorial = () => (history.state && history.state.paso) || 0;
-  function avanzar(n) { try { history.pushState({ paso: n }, ''); } catch (_) { /* sin historial, los botones andan igual */ } verPaso(n); }
-  const retroceder = () => { if (pasoEnHistorial()) history.back(); else verPaso(+form.dataset.paso - 1); };
+  const enHistorial = () => (history.state && history.state.paso ? history.state : null);
+  function avanzar(paso, id) { try { history.pushState({ paso, id }, ''); } catch (_) { /* sin historial, los botones andan igual */ } mostrarPaso({ paso, id }); }
+  const retroceder = () => { if (enHistorial()) history.back(); else mostrarPaso(form.dataset.paso === '2' ? { paso: 1 } : null); };
   const abrirPedido = () => { if (!dialogo.open) avanzar(1); };
-  if (pasoEnHistorial()) history.replaceState(null, '');
-  addEventListener('popstate', () => verPaso(pasoEnHistorial()));
+  if (enHistorial()) history.replaceState(null, '');
+  addEventListener('popstate', () => mostrarPaso(enHistorial()));
   dialogo.addEventListener('cancel', e => { e.preventDefault(); retroceder(); });
-  dialogo.addEventListener('close', () => { document.documentElement.style.overflow = ''; if (pasoEnHistorial()) history.go(-pasoEnHistorial()); });
+  dialogo.addEventListener('close', () => { if (dialogo.open) return; document.documentElement.style.overflow = ''; const h = enHistorial(); if (h) history.go(h.paso === 2 ? -2 : -1); });
   $('[data-atras]').addEventListener('click', retroceder);
+
+  /* Al tocar una hamburguesa: la foto grande, qué lleva y qué sacarle */
+  const NIVEL = { Simple: 1, Doble: 2, Triple: 3 };
+  let vista = null;
+  function pintarVista(id) {
+    const b = porId[id], item = $(`[data-item="${id}"]`), forma = (item && item.dataset.forma) || inicial(b);
+    vista = { id, forma, sin: [] };
+    const grande = b.foto && (N.protagonistas.some(q => q.id === id) || N.masPedidas.some(q => q.id === id && !q.foto)); // las demás tienen solo la foto de la carta
+    const foto = grande ? `<img src="fotos/${b.foto.archivo}-680.webp" alt="Foto de ${b.nombre}" width="${b.foto.w}" height="${b.foto.h}">` : mini(b);
+    $('[data-hamburguesa]').innerHTML = `
+      <div class="ver__foto${grande || b.imagen ? '' : ' ver__foto--falta'}" style="--pared:${pared(id)}">${foto}${b.formas ? `<p class="ver__aviso" data-aviso-foto>La de la foto es ${inicial(b).toLowerCase()}</p>` : ''}</div>
+      <div class="ver__datos">
+        ${b.formas ? tamanos(b, 'ver-tam', forma) : (vieneEs(b) ? `<p class="ver__viene">${vieneEs(b)}</p>` : '')}
+        ${b.capas ? `<h3>Qué lleva</h3><ul class="capas">${b.capas.map(([tipo, que, desde], i) => `<li class="capa capa--${tipo}" style="--i:${i}"${desde ? ` data-desde="${desde}"` : ''}${que ? '' : ' aria-hidden="true"'}>${CAPAS[tipo]}<span>${que}</span></li>`).join('')}</ul>` : ''}
+        ${b.nota || !b.capas ? `<p class="ver__nota">${b.nota || b.texto}</p>` : ''}
+        ${b.sacar ? `<h3>Sacarle algo</h3><div class="fichas" role="group" aria-label="Sacarle a ${b.nombre}">${quitables(b, 'ver-sin', [])}</div>` : ''}
+      </div>`;
+    acomodarVista();
+  }
+  function acomodarVista() {
+    const b = porId[vista.id], valor = precioDe(b, vista.forma), nivel = NIVEL[vista.forma] || 3, av = $('[data-aviso-foto]');
+    $$('.capa[data-desde]', $('[data-hamburguesa]')).forEach(c => { const no = +c.dataset.desde > nivel; c.toggleAttribute('data-fuera', no); c.setAttribute('aria-hidden', no); });
+    if (av) av.toggleAttribute('data-ver', vista.forma !== inicial(b));
+    const p = $('[data-precio-ver]'); p.textContent = valor == null ? 'A confirmar' : plata(valor); p.toggleAttribute('data-falta', valor == null);
+  }
+  $('[data-hamburguesa]').addEventListener('change', e => {
+    if (e.target.name === 'ver-tam') {
+      vista.forma = e.target.value; acomodarVista();
+      const r = $(`[data-item="${vista.id}"] input[value="${vista.forma}"]`); if (r) { r.checked = true; r.closest('[data-item]').dataset.forma = vista.forma; }
+    } else vista.sin = $$('[name=ver-sin]', form).filter(x => x.checked).map(x => x.value);
+  });
+  $('[data-sumar-ver]').addEventListener('click', () => { const { id, forma, sin } = vista; retroceder(); sumar(id, forma, sin); aplastar(id); });
+
   // al sumar desde el pedido, el botón desaparece de la lista: el foco vuelve al título
   $('[data-otras-lista]').addEventListener('click', e => { if (e.target.closest('[data-sumar]')) setTimeout(() => $('#t-pedido').focus({ preventScroll: true })); });
 
   /* primero qué pide, después cómo lo quiere */
-  function irPaso(n) { form.dataset.paso = n; $('#t-pedido').textContent = n === 2 ? 'Último paso' : 'Tu pedido'; }
+  function irPaso(n, id) { form.dataset.paso = n; $('#t-pedido').textContent = n === 'ver' ? porId[id].nombre : n === 2 ? 'Último paso' : 'Tu pedido'; }
   $('[data-seguir]').addEventListener('click', () => avanzar(2));
   $('[data-volver]').addEventListener('click', retroceder);
 
   const pastilla = (nombre, valor, texto, marcada) => `<label><input type="radio" name="${nombre}" value="${valor}"${marcada ? ' checked' : ''}><span>${texto}</span></label>`;
-  $('[data-zonas]').innerHTML = N.zonas.map(z => pastilla('zona', z, z)).join('');
+  const E = N.entrega, maneras = [E.envio && 'envio', E.retiro && 'retiro'].filter(Boolean);
+  $('[data-maneras]').innerHTML = maneras.length > 1 ? $('[data-maneras]').innerHTML : `<input type="hidden" name="entrega" value="${maneras[0]}">`;
+  $('[data-maneras]').toggleAttribute('data-una', maneras.length < 2);
+  $('[data-retiro]').textContent = E.retiro;
+  if (N.zonas) $('[data-zonas]').innerHTML = N.zonas.map(z => pastilla('zona', z, z)).join(''); else { $('[data-zonas]').remove(); form.elements.direccion.placeholder = 'Calle, número y barrio'; }
   const sumaTotal = () => pedido.some(r => precioDe(porId[r.id], r.forma) == null) ? null : pedido.reduce((s, r) => s + precioDe(porId[r.id], r.forma) * r.n, 0);
   // "justo" y los dos redondeos que siguen al total
   function pintarBilletes() {
@@ -383,14 +423,15 @@
   }
   function acomodar() {
     const d = form.elements, elegido = [d.entrega.value, d.cuando.value, d.pago.value];
-    $$('[data-si]').forEach(x => { x.hidden = !elegido.includes(x.dataset.si); });
-    $('[data-sin-envio]').hidden = d.entrega.value !== 'envio';
+    $$('[data-si]').forEach(x => { x.hidden = !elegido.includes(x.dataset.si) || (x.dataset.si === 'efectivo' && sumaTotal() == null); });
+    const s = $('[data-sin-envio]'), sinPrecio = s.dataset.sinPrecio === '1', envio = d.entrega.value === 'envio';
+    s.hidden = !sinPrecio && !envio; s.textContent = sinPrecio ? 'El local te pasa los precios' : 'El envío lo confirma el local';
   }
   form.addEventListener('change', () => { acomodar(); prepararLink(); });
   form.addEventListener('input', prepararLink);
 
   function armarMensaje() {
-    const d = form.elements, v = n => d[n].value.trim(), t = sumaTotal(), envio = v('entrega') === 'envio';
+    const d = form.elements, v = n => (d[n] ? d[n].value.trim() : ''), t = sumaTotal(), envio = v('entrega') === 'envio';
     const l = [`¡Hola ${N.nombre}! Quiero hacer este pedido:`, ''];
     pedido.forEach(r => l.push(`• ${r.n} x ${porId[r.id].nombre}${r.forma ? ` (${r.forma.toLowerCase()})` : ''}${r.sin.length ? `, sin ${juntar(r.sin)}` : ''}${precioDe(porId[r.id], r.forma) == null ? '' : ' ' + plata(precioDe(porId[r.id], r.forma) * r.n)}`));
     l.push('', t == null ? 'Total: a confirmar' : `Total${envio ? ' sin envío' : ''}: ${plata(t)}`, '');
@@ -400,7 +441,7 @@
     const con = v('billete');
     if (v('pago')) l.push(`Pago: ${v('pago')}${v('pago') === 'efectivo' && con ? (con === 'justo' ? ', justo' : `, con ${plata(+con)}`) : ''}`);
     if (v('nota')) l.push(`Aclaración: ${v('nota')}`);
-    l.push('', envio ? '¿Me confirman el total con el envío y cuánto demora?' : '¿Me confirman si puedo retirar, por dónde y cuándo está?');
+    l.push('', envio ? `¿Me ${t == null ? 'pasan' : 'confirman'} el total con el envío y cuánto demora?` : t == null ? '¿Me pasan el total y cuándo lo puedo retirar?' : '¿Me confirman el total y cuándo lo puedo retirar?');
     return l.join('\n');
   }
   // El botón es un link común con el pedido ya escrito: así abre la app directo, también desde Instagram.

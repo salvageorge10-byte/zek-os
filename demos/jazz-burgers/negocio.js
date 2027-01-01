@@ -4,10 +4,22 @@ window.NEGOCIO = {
   id: "jazz-burgers", nombre: "Jazz Burgers",
   muestra: true, // en false saca los carteles de "Muestra de ZEK.WEBS"
   whatsapp: "5491122663776", // con 549 adelante, sin espacios
+  // entrega: en false esa opción no aparece. El texto de retiro se ve al elegirlo
+  entrega: {envio: true, retiro: "Pasás por Virgen de Itatí 1644, Lomas de Zamora."},
+  // sacar: lo que se puede pedir sin. capas: lo que lleva, de arriba para abajo (con 2 o 3 al final, solo en la doble o la triple)
   carta: [
-    {"id": "cheese-simple", "nombre": "Cheese simple", "texto": "Un medallón con cheddar. Con papas. En el último Cheese Day salió $12.000.", "foto": {"archivo": "cheese-simple", "w": 1180, "h": 517}, "imagen": "carta-cheese-simple", "precio": null},
-    {"id": "cheese-doble", "nombre": "Cheese doble", "texto": "Dos medallones con cheddar. Con papas. En el último Cheese Day salió $13.000.", "foto": {"archivo": "cheese-doble", "w": 1180, "h": 779}, "imagen": "carta-cheese-doble", "precio": null},
-    {"id": "cheese-triple", "nombre": "Cheese triple", "texto": "Tres medallones con cheddar. Con papas. En el último Cheese Day salió $14.000.", "foto": {"archivo": "cheese-triple", "w": 1180, "h": 706}, "imagen": "carta-cheese-triple", "precio": null}
+    {"id": "cheese-simple", "nombre": "Cheese simple", "texto": "Un medallón con cheddar. Con papas. En el último Cheese Day salió $12.000.",
+     "viene": "Simple",
+     "capas": [["pan", "Pan"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["base", ""], ["papas", "Y papas"]],
+     "nota": "En el último Cheese Day salió $12.000.", "foto": {"archivo": "cheese-simple", "w": 1180, "h": 517}, "imagen": "carta-cheese-simple", "precio": null},
+    {"id": "cheese-doble", "nombre": "Cheese doble", "texto": "Dos medallones con cheddar. Con papas. En el último Cheese Day salió $13.000.",
+     "viene": "Doble",
+     "capas": [["pan", "Pan"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["cheddar", "Más cheddar"], ["carne", "Otro medallón"], ["base", ""], ["papas", "Y papas"]],
+     "nota": "En el último Cheese Day salió $13.000.", "foto": {"archivo": "cheese-doble", "w": 1180, "h": 779}, "imagen": "carta-cheese-doble", "precio": null},
+    {"id": "cheese-triple", "nombre": "Cheese triple", "texto": "Tres medallones con cheddar. Con papas. En el último Cheese Day salió $14.000.",
+     "viene": "Triple",
+     "capas": [["pan", "Pan"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["cheddar", "Más cheddar"], ["carne", "Otro medallón"], ["cheddar", "Y más cheddar"], ["carne", "Y otro medallón"], ["base", ""], ["papas", "Y papas"]],
+     "nota": "En el último Cheese Day salió $14.000.", "foto": {"archivo": "cheese-triple", "w": 1180, "h": 706}, "imagen": "carta-cheese-triple", "precio": null}
   ],
   // las del inicio. El número al lado de cada palabra es su ancho, para que llene la pantalla
   protagonistas: [
