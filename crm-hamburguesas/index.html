@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8">
+<title>CRM hamburguesas</title>
+<meta name="claude:search" content="Página para mandarles mensajes a hamburgueserías de a una por vez. Tiene tres secciones: primer mensaje, seguimiento e interesados. Muestra la hamburguesa del local y el mensaje listo; un botón lo copia y abre Instagram, y aparece el siguiente. Verde agua y negro, pensada para el celular. También: CRM simple, cola de mensajes, seguimiento de clientes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@500;600;700;800&display=swap">
+<style>
+:root{--n:#000;--a:#4fe3d1;--t:#e9fffb;--g:#8fb5af;--l:#1d3330}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:dark;background:var(--n);color:var(--t);font:500 17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+#app{max-width:1040px;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column}
+button,a{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+nav{display:grid;grid-template-columns:1.15fr 1fr 1fr;padding:6px 8px 0}
+nav button{min-height:58px;padding:4px 2px;color:var(--g);font-weight:700;font-size:15px;line-height:1.15;border-bottom:4px solid var(--l)}
+nav b{display:block;font-size:20px;font-weight:800}
+nav [aria-current=true]{color:var(--a);border-color:var(--a)}
+#last{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 16px;background:var(--l);font-size:15px;line-height:1.25}
+#last button{flex:none;min-height:44px;font-weight:800;color:var(--a);text-decoration:underline;text-underline-offset:4px}
+main{flex:1;display:flex;flex-direction:column}
+.uno{flex:1;display:flex;flex-direction:column;overflow-x:clip}
+.local{position:relative;padding:20px 16px 26px;min-height:172px;display:flex;flex-direction:column;justify-content:center}
+h1,.big{font:400 clamp(29px,8.6vw,42px)/1.04 "Dela Gothic One",Impact,sans-serif;letter-spacing:-.01em;margin:0;color:var(--a);max-width:52%}
+.local p{margin:10px 0 0;color:var(--g);font-size:15px;line-height:1.3;max-width:48%}
+.local img{position:absolute;right:-26px;bottom:-22px;width:57%;max-height:196px;object-fit:contain;object-position:right bottom;z-index:1;pointer-events:none}
+.msj{flex:1;background:var(--a);color:#000;border-radius:26px 26px 0 0;padding:26px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+#tx{display:block;width:100%;border:0;background:none;color:#000;font:600 17px/1.42 Figtree,system-ui,sans-serif;padding:4px 2px;resize:none;overflow:hidden;border-radius:8px;caret-color:#000}
+#tx:focus-visible{outline:2px solid #000;outline-offset:4px}
+.ir{margin-top:auto;padding-top:14px;position:sticky;bottom:0;background:var(--a)}
+.ir .go{display:flex;align-items:center;justify-content:center;min-height:64px;background:#000;color:var(--a);border-radius:18px;font-size:20px;font-weight:800;text-decoration:none;text-align:center}
+.ir .go:active{transform:scale(.98)}
+.ot{display:flex;justify-content:space-around;gap:2px;padding:4px 0}
+.ot>*{min-height:46px;display:flex;align-items:center;padding:0 6px;font-weight:700;font-size:16px;white-space:nowrap;color:#000;text-decoration:none}
+.msj :focus-visible{outline-color:#000}
+.entra .local img{animation:b .38s cubic-bezier(.2,.9,.3,1.15)}.entra #tx,.entra h1{animation:x .26s ease-out}
+@keyframes b{from{transform:translateX(70%) rotate(14deg)}}@keyframes x{from{transform:translateX(26px);opacity:0}}
+.fin{padding:40px 16px 20px}.fin .big{max-width:none}.fin p{color:var(--g);margin:12px 0 0;max-width:34em}
+.fin button{margin-top:20px;background:var(--a);color:#000;font-weight:800;min-height:54px;padding:0 22px;border-radius:16px}
+.lis{padding:24px 16px 40px}.lis h2{font-size:20px;font-weight:800;margin:0 0 4px}
+ul{list-style:none;margin:0;padding:0}li{border-bottom:1px solid var(--l);padding:14px 0;display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
+li a{font-weight:700;font-size:18px;text-decoration:none;line-height:1.2}li small{display:block;color:var(--g);font-size:14px;font-weight:500}
+li button{min-height:44px;padding:0 12px;border-radius:12px;font-weight:700;font-size:15px;border:1.5px solid #3b5d58}
+li .si{background:var(--a);border-color:var(--a);color:#000}
+@media(min-width:820px){nav{padding-top:14px}.uno{flex:0 1 auto;display:grid;grid-template-columns:1fr 1fr;margin-top:28px;min-height:520px;overflow:visible}.local{padding:20px 24px;justify-content:flex-start}.local img{width:100%;right:-60px;bottom:10px;max-height:340px}h1{font-size:54px;max-width:none}.local p{max-width:none}.msj{border-radius:26px;padding:32px 30px 14px 76px}.ir{position:static}nav b{display:inline;margin-left:6px}}
+@media(prefers-reduced-motion:reduce){.entra *{animation:none!important}}
+</style></head><body><div id="app">
+<nav aria-label="Secciones"><button id="n1"></button><button id="n2"></button><button id="n3"></button></nav>
+<div id="last" role="status" hidden><span></span><button id="undo"></button></div>
+<main id="main"><div class="fin"><p>Cargando…</p></div></main></div>
+<script type="module">{
+/* hamburgueserias/<id>: {orden,nombre,zona,ig,web,wa,foto, m1,m2,m3, etapa:"nuevo"|"enviado"|"interesado"|"compro"|"no", e1,e2,e3: cuándo salió cada mensaje, proximo: desde qué día toca el seguimiento} */
+const DIAS=3,$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+const TABS={1:"Primer mensaje",2:"Seguimiento",3:"Interesados"};
+let db=null,rows=[],ok=false,S={v:1,front:null,skip:[]},key="",lock=0,deshacer=null,T;
+const dia=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const ig=r=>/^[\w.]{1,30}$/.test(r.ig||"")?r.ig:"",web=r=>/^https:\/\/[\w.-]+\/?$/.test(r.web||"")?r.web:"",wa=r=>/^\d{10,15}$/.test(r.wa||"")?r.wa:"";
+const corta=t=>{const d=new Date(t);return isNaN(d)?"":d.toDateString()===new Date().toDateString()?"hoy":`el ${d.getDate()}/${d.getMonth()+1}`};
+const toca=r=>r.etapa==="nuevo"?1:r.etapa==="enviado"&&!r.e2&&(r.proximo||"")<=dia()?2:r.etapa==="interesado"&&!r.e3?3:0;
+const cola=v=>rows.filter(r=>ig(r)&&toca(r)===v).sort((a,b)=>(b.id===S.front)-(a.id===S.front)||S.skip.indexOf(a.id)-S.skip.indexOf(b.id)||(a.orden??99)-(b.orden??99));
+const Q={},guarda=(id,p)=>Q[id]=(Q[id]||Promise.resolve()).catch(()=>{}).then(()=>db.doc("hamburgueserias/"+id).update(p));
+function aviso(t,b,fn){$("last").hidden=!t;$("last").firstElementChild.textContent=t||"";$("undo").textContent=b||"";$("undo").hidden=!b;deshacer=fn}
+async function cambia(r,p){const o={};for(const k in p)o[k]=r[k]??null;Object.assign(r,p);pinta();
+  try{await guarda(r.id,p)}catch(e){console.error(e);const x=rows.find(y=>y.id===r.id)||r;Object.assign(x,o);S.front=r.id;key="";pinta();aviso(`No se guardó lo de ${r.nombre}. Revisá la conexión.`)}}
+function lista(){
+  if(S.v===1)return"";
+  const w=rows.filter(r=>S.v===2?r.etapa==="enviado"&&toca(r)!==2:r.etapa==="compro"||r.etapa==="interesado"&&r.e3).sort((a,b)=>String(b.e1).localeCompare(String(a.e1)));
+  if(!w.length)return"";
+  return`<section class="lis"><h2>${S.v===2?"Esperando respuesta":"Ya les mandaste"}</h2><ul>${w.map(r=>`<li><a href="https://www.instagram.com/${ig(r)}/" target="_blank" rel="noopener">${esc(r.nombre)}<small>${r.etapa==="compro"?"Compró":S.v===2?`${r.e2?"Seguimiento":"Mandado"} ${corta(r.e2||r.e1)}`:`Mandado ${corta(r.e3)}`}</small></a>${r.etapa==="compro"?"":`<button class="si" data-si="${esc(r.id)}">${S.v===2?"Contestó":"Compró"}</button><button data-no="${esc(r.id)}" aria-label="${esc(r.nombre)} no quiere">No quiere</button>`}</li>`).join("")}</ul></section>`}
+function pinta(){
+  for(const v of[1,2,3]){const b=$("n"+v);b.innerHTML=`${TABS[v]}<b>${ok?cola(v).length:"–"}</b>`;b.setAttribute("aria-current",S.v===v)}
+  if(!ok)return;const q=cola(S.v),r=q[0],M=$("main");
+  if(!r){key="";let t,p,b="";
+    if(S.v===1){t="Listo, les escribiste a todos";const n=rows.filter(x=>x.etapa==="enviado"&&!x.e2&&x.proximo).map(x=>x.proximo).sort()[0];p=n?`El seguimiento arranca el ${+n.slice(8)}/${+n.slice(5,7)}. Si alguno contesta antes, marcalo en Seguimiento.`:"Cuando sumes más locales, aparecen acá.";if(rows.some(x=>x.etapa==="enviado"))b='<button data-ver="2">Ver quién contestó</button>'}
+    else if(S.v===2){const n=rows.filter(x=>x.etapa==="enviado"&&!x.e2&&x.proximo).map(x=>x.proximo).sort()[0];t=n?"Hoy no hay seguimientos":"Nada para seguir";p=n?`El próximo sale el ${+n.slice(8)}/${+n.slice(5,7)}. Si alguno ya te respondió, tocá Contestó.`:`A los ${DIAS} días de mandar el primer mensaje, el local aparece acá.`}
+    else{t="Todavía no hay interesados";if(rows.some(x=>x.e3))t="No queda nadie por escribir";p="Cuando alguien te responda, tocá Contestó en Seguimiento y pasa para acá con el mensaje listo."}
+    M.innerHTML=`<div class="fin"><p class="big" style="color:var(--a)">${t}</p><p>${p}</p>${b}</div>${lista()}`;return}
+  const k=r.id+S.v,h=ig(r);
+  if(key!==k){key=k;const f=/^[\w-]+$/.test(r.foto||"")?r.foto:"";
+    M.innerHTML=`<div class="uno entra"><div class="local"><h1>${esc(r.nombre)}</h1><p>${esc(r.zona)}<br>@${h}</p>${f?`<img src="fotos/${f}.webp" alt="">`:""}</div>
+    <div class="msj"><textarea id="tx" rows="6" aria-label="Mensaje para ${esc(r.nombre)}">${esc(r["m"+S.v])}</textarea>
+    <div class="ir"><a class="go" id="go" href="https://www.instagram.com/${h}/" target="_blank" rel="noopener">Copiar y abrir Instagram</a>
+    <div class="ot">${S.v===1?(web(r)?`<a href="${web(r)}" target="_blank" rel="noopener">Ver su web</a>`:""):`${S.v===2?`<button data-si="${esc(r.id)}">Contestó</button>`:""}<button data-no="${esc(r.id)}">No quiere</button>`}${wa(r)?`<a id="wa" href="https://wa.me/${wa(r)}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button id="skip"${q.length>1?"":" hidden"}>Saltar</button></div></div></div></div><div id="lis"></div>`;alto()}
+  $("skip").hidden=q.length<2;$("lis").innerHTML=lista()}
+const alto=()=>{const t=$("tx");if(t){t.style.height="auto";t.style.height=t.scrollHeight+"px"}};addEventListener("resize",alto);document.fonts?.ready.then(alto);
+function copiaYa(t){const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.cssText="position:fixed;top:0;opacity:0";document.body.append(a);a.select();a.setSelectionRange(0,t.length);let y=false;try{y=document.execCommand("copy")}catch{}a.remove();return y}
+$("main").addEventListener("input",e=>{if(e.target.id!=="tx")return;alto();const r=cola(S.v)[0],f="m"+S.v;r[f]=e.target.value;clearTimeout(T);T=setTimeout(()=>guarda(r.id,{[f]:r[f]}).catch(()=>aviso("No se guardó el cambio del mensaje. Revisá la conexión.")),600)});
+$("main").addEventListener("click",async e=>{const b=e.target.closest("button,a");if(!b)return;const r=cola(S.v)[0],v=S.v;
+  if(b.id==="go"||b.id==="wa"){if(Date.now()<lock){e.preventDefault();return}lock=Date.now()+900;const t=$("tx").value,porWa=b.id==="wa";
+    if(porWa)b.href=`https://wa.me/${wa(r)}?text=${encodeURIComponent(t)}`;
+    else if(!copiaYa(t)){let y=false;try{await navigator.clipboard.writeText(t);y=true}catch{}if(!y){aviso("No se pudo copiar. Mantené apretado el mensaje y copialo a mano.");return}}
+    const p={["e"+v]:new Date().toISOString(),["m"+v]:t};if(v===1){p.etapa="enviado";p.proximo=dia(DIAS)}
+    const o={["e"+v]:r["e"+v]??null,etapa:r.etapa,proximo:r.proximo??null};clearTimeout(T);S.front=null;S.skip=S.skip.filter(x=>x!==r.id);
+    aviso(porWa?`${r.nombre}: se abrió WhatsApp`:`${r.nombre}: copiado, pegalo en el chat`,"No lo mandé",()=>{S.front=r.id;S.v=v;key="";cambia(rows.find(x=>x.id===r.id)||r,o)});
+    setTimeout(()=>{cambia(r,p);scrollTo(0,0)},0)}
+  else if(b.id==="skip"){S.front=null;S.skip=[...S.skip.filter(x=>x!==r.id),r.id];aviso();pinta()}
+  else if(b.dataset.ver)ve(+b.dataset.ver);
+  else if(b.dataset.si||b.dataset.no){const x=rows.find(y=>y.id===(b.dataset.si||b.dataset.no)),o={etapa:x.etapa},si=!!b.dataset.si;
+    aviso(si?(v===2?`${x.nombre} pasó a Interesados`:`${x.nombre} compró`):`${x.nombre}: no se le escribe más`,"Deshacer",()=>{S.v=v;key="";cambia(rows.find(y=>y.id===x.id)||x,o)});
+    if(si&&v===2){S.v=3;S.front=x.id;scrollTo(0,0)}
+    cambia(x,{etapa:si?(v===2?"interesado":"compro"):"no"})}});
+$("undo").addEventListener("click",()=>{const f=deshacer;aviso();lock=0;f?.()});
+const ve=v=>{S.v=v;S.front=null;key="";aviso();pinta();scrollTo(0,0)};for(const v of[1,2,3])$("n"+v).addEventListener("click",()=>ve(v));
+async function arranca(d){if(d.S)S=d.S;pinta();
+  const di=t=>{if(!ok)$("main").innerHTML=`<div class="fin"><p class="big">${t}</p></div>`},tm=setTimeout(()=>di("No cargó. Revisá la conexión y recargá."),12000);
+  db=await window.claude?.use?.("db");if(!db){clearTimeout(tm);di("Entrá a tu cuenta de Claude para ver los locales");return}
+  db.collection("hamburgueserias").onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;clearTimeout(tm);
+    const c=document.activeElement?.id==="tx"&&cola(S.v)[0];ok=true;rows=s.docs.map(x=>({...structuredClone(x.data()),id:x.id}));
+    if(c){const r=rows.find(x=>x.id===c.id);if(r)r["m"+S.v]=c["m"+S.v]}else{const r=cola(S.v)[0];if(r&&$("tx")&&key===r.id+S.v&&$("tx").value!==r["m"+S.v]){$("tx").value=r["m"+S.v]??"";alto()}}pinta()},
+    e=>{console.error(e);clearTimeout(tm);di("No se pudieron leer los locales. Recargá la página.")})}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(arranca):arranca(hot?.data??{});
+}</script></body></html>
