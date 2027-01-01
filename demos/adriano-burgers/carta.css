@@ -1,0 +1,74 @@
+/* La carta: un cartel por hamburguesa, apoyados sobre la mesa */
+.papel{max-width:1240px;padding:0;background:none;border-radius:0;display:grid;gap:22px;--tinta-borde:#451407}
+.carta{padding-inline:10px}
+.papel__tope{--saca:0px;align-items:end;gap:10px;padding:26px 20px 24px;border-radius:26px;background:#451407;color:#fff3d6}
+.papel__tope .titulo{--saca:28px;color:#ffc53a}
+.papel__tope p{font-size:1.0625rem}
+.papel__pie{margin:0;padding:14px 20px;border-radius:18px;background:#fff3dc;max-width:none;justify-self:start}
+.carteles{display:grid;gap:22px}
+.cartel{position:relative;display:grid;grid-template-rows:auto 1fr;border:5px solid var(--tinta-borde);border-radius:30px;background:#fff6e2;color:#451407}
+.cartel__cara{position:relative;padding:22px 16px 0;border-radius:24px 24px 0 0;background:var(--pared);color:var(--tinta)}
+.cartel h3{font:400 min(calc((100vw - 64px)/var(--em)),4.25rem)/.95 var(--letrero);white-space:nowrap;text-align:center;text-shadow:.04em .05em 0 rgba(69,20,7,.92)}
+.cartel[data-item=oklahoma] h3{text-shadow:.03em .04em 0 #fff3d6}
+/* la hamburguesa se apoya en el damero y se sale un poco del cartel */
+.cartel__foto{position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-end;height:min(66vw,292px);margin:-4px -26px -12px}
+.cartel__foto img{width:auto;max-width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;filter:drop-shadow(0 10px 9px rgba(69,20,7,.34))}
+.cartel__cara::after{content:"";display:block;height:18px;margin:0 -16px;background:repeating-conic-gradient(#451407 0 25%,#fff6e2 0 50%) 0 0/18px 18px}
+.cartel__aviso{position:absolute;z-index:2;right:12px;bottom:28px;padding:4px 11px 5px;border-radius:99px;background:#451407;color:#fff3d6;font-size:.8125rem;font-weight:700;line-height:1.2;transition:opacity .2s,transform .25s var(--suave)}
+.cartel:not([data-forma=Simple]) .cartel__aviso{opacity:0;transform:translateY(6px)}
+.cartel__datos{display:flex;flex-direction:column;gap:16px;padding:20px 16px 16px}
+/* cómo viene armada: cada renglón es una capa del dibujo */
+.capas{display:grid;align-content:start;--alto-capa:23px}
+.capa{display:grid;grid-template-rows:1fr;height:var(--alto-capa);grid-template-columns:118px minmax(0,1fr);column-gap:14px;align-items:center;position:relative;z-index:calc(20 - var(--i));font-weight:700;font-size:1rem;line-height:1.1;transition:height .38s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.capa svg{display:block;width:118px;height:auto;align-self:end;margin-bottom:-5px;overflow:visible;transition:transform .38s cubic-bezier(.3,1.5,.5,1)}
+.capa--pan{height:36px}.capa--pan span{align-self:end;padding-bottom:5px}
+.capa--base{height:25px}
+.cartel[data-forma=Simple] .capa[data-solo=Doble]{height:0;opacity:0}
+.cartel[data-forma=Simple] .capa[data-solo=Doble] svg{transform:scaleX(.7)}
+.capa--papas{height:56px;margin-top:12px}
+.capa--papas svg{width:54px;justify-self:center;margin:0}
+/* precio y botón */
+.cartel__compra{margin-top:auto;display:grid;gap:10px}
+.tamanos{display:grid;grid-template-columns:1fr 1fr;border:4px solid #451407;border-radius:20px;overflow:hidden;background:#fffdf6}
+.tamanos label{position:relative;display:grid;cursor:pointer}
+.tamanos input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tamanos span,.cartel__unico{display:grid;justify-items:center;gap:1px;padding:9px 6px 10px;font-weight:800;font-size:1rem;line-height:1.15;transition:background .2s,color .2s}
+.tamanos b,.cartel__unico b{font:400 1.625rem/1 var(--letrero)}
+.tamanos input:checked+span{background:#451407;color:#fff3d6}
+.tamanos input:checked+span b{color:#ffc53a}
+.tamanos input:focus-visible+span{outline:3px solid #d7301c;outline-offset:-7px}
+.cartel__unico{border:4px solid #451407;border-radius:20px;background:#451407;color:#fff3d6}
+.cartel__unico b{color:#ffc53a}
+.cartel .mas{width:100%;height:auto;min-height:58px;font-size:1.125rem;font-weight:800;color:#fff}
+.cartel .mas::before{background:#cf2a14}
+.cartel .mas [data-n]{display:none}
+.cartel .mas[data-n] [data-n]{display:grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:99px;background:#fff3d6;color:#451407;font-size:1rem}
+@media (hover:hover){.cartel:hover .cartel__foto img{transform:scale(1.04) rotate(-1.5deg)}.cartel__foto img{transition:transform .35s var(--suave)}}
+@media (min-width:700px){
+  .papel__tope{grid-template-columns:auto minmax(0,1fr);column-gap:36px;padding:30px 36px}
+  .papel__tope .titulo{--max-t:5.5rem}
+  .papel__tope p{padding-bottom:10px;font-size:1.1875rem}
+}
+@media (min-width:700px) and (max-width:979px){
+  .cartel{grid-template:1fr/1.05fr 1fr}
+  .cartel__cara{border-radius:24px 0 0 24px;display:grid;grid-template-rows:auto 1fr auto}
+  .cartel__foto{align-self:end;height:270px;margin-inline:-10px}
+  .cartel h3{font-size:calc((52vw - 72px)/var(--em))}
+}
+@media (min-width:980px){
+  .carta{padding-inline:28px}
+  .papel,.carteles{gap:26px}
+  .carteles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cartel h3{font-size:min(calc((33.33vw - 104px)/var(--em)),3.75rem);height:3.9rem;display:grid;place-content:center}
+  .cartel__foto{height:min(23vw,284px)}
+  .cartel__datos{padding:22px 20px 20px}
+}
+@media (prefers-reduced-motion:reduce){.capa,.capa svg,.cartel__foto img,.cartel__aviso{transition:none}}
+/* ajustes */
+.cartel{grid-template-columns:minmax(0,1fr)}
+.carta{scroll-margin-top:84px}
+.cartel[data-item=oklahoma] .cartel__foto{margin-inline:-6px}
+.cartel[data-item=oklahoma] .cartel__foto img{height:auto;width:96%}
+@media (min-width:700px) and (max-width:979px){.cartel{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+@media (min-width:980px){.carta{scroll-margin-top:132px}.capas{margin-block:auto}}
+@media (max-width:699px){.cartel[data-item=oklahoma] .cartel__foto{height:min(56vw,250px)}}

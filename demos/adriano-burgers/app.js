@@ -187,16 +187,45 @@
   if ('ResizeObserver' in window) new ResizeObserver(() => { med.fondo = escena.offsetHeight; }).observe(escena);
 
   /* ---------- Carta ---------- */
-  if (N.carta.length < 4) $('[data-lista]').setAttribute('data-pocas', N.carta.length);
-  $('[data-lista]').innerHTML = N.carta.map(b => `
-    <li class="item" data-item="${b.id}">
-      ${b.imagen ? `<div class="item__foto${b.entera ? ' item__foto--entera' : ''}"><img src="fotos/${b.imagen}.webp" alt="Foto de ${b.nombre}" width="440" height="440" loading="lazy" decoding="async"></div>` : '<div class="item__foto item__foto--falta"><span>Foto a confirmar</span></div>'}
-      <div class="item__texto">
-        <h3>${b.nombre}</h3>
-        <p>${b.texto}</p>
-        <div class="item__pie"><span class="item__precio">${textoPrecio(b)}</span><button class="mas" type="button" data-sumar="${b.id}" aria-label="Sumar ${b.nombre} al pedido">${cruz}<span data-n></span></button></div>
+  const B = 'stroke="#451407" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
+  const dibujo = (alto, d, ancho = 120) => `<svg viewBox="0 0 ${ancho} ${alto}" aria-hidden="true"><g ${B}>${d}</g></svg>`;
+  const CAPAS = {
+    pan: dibujo(40, '<path fill="#eda245" d="M5 34C5 12 32 3 60 3S115 12 115 34Q115 38 110 38H10Q5 38 5 34Z"/><path fill="none" stroke="#ffd68f" d="M24 18Q36 10 52 9.500"/>'),
+    base: dibujo(26, '<path fill="#eda245" d="M7 3H113Q116 3 115 9C113 19 106 23 96 23H24C14 23 7 19 5 9Q4 3 7 3Z"/>'),
+    carne: dibujo(25, '<path fill="#7b3a18" d="M10 4Q18 1 30 3T58 3T88 3T110 4Q117 7 116 13T108 22Q96 24 84 22T58 23T30 22T11 22Q4 19 4 13T10 4Z"/><path fill="none" stroke="#a85a2b" stroke-width="3" d="M22 10H30M48 14H60M80 9H90"/>'),
+    smash: dibujo(22, '<path fill="#5f2a10" d="M3 9L12 4L26 6L40 3L58 6L76 3L92 6L108 3L117 9L112 13L117 17L102 16L96 20L82 17L66 20L50 17L36 20L22 17L8 19L11 14Z"/><path fill="none" stroke="#a85a2b" stroke-width="3" d="M28 11H38M64 11H76"/>'),
+    cheddar: dibujo(27, '<path fill="#ffb414" d="M4 5Q60 1 116 5L108 11C102 13 102 23 96 23S91 13 84 13S72 18 66 18S58 12 50 12S42 25 35 25S29 13 22 12Q12 12 4 5Z"/>'),
+    cebolla: dibujo(20, '<g fill="#fbeff5"><ellipse cx="28" cy="10" rx="21" ry="6.500"/><ellipse cx="62" cy="11" rx="21" ry="6.500"/><ellipse cx="94" cy="10" rx="20" ry="6.500"/></g><g fill="none" stroke="#b3578a" stroke-width="2.500"><ellipse cx="28" cy="10" rx="12" ry="2.500"/><ellipse cx="62" cy="11" rx="12" ry="2.500"/><ellipse cx="94" cy="10" rx="11" ry="2.500"/></g>'),
+    grillada: dibujo(20, '<path fill="none" stroke-width="8.500" d="M10 8Q22 17 36 9T62 9T88 10T111 8M22 14Q40 5 54 14T98 13"/><path fill="none" stroke="#e3a044" stroke-width="4" d="M10 8Q22 17 36 9T62 9T88 10T111 8M22 14Q40 5 54 14T98 13"/>'),
+    pepinos: dibujo(20, '<g fill="#7fae37"><ellipse cx="94" cy="10" rx="17" ry="7"/><ellipse cx="26" cy="10" rx="17" ry="7"/><ellipse cx="60" cy="11" rx="18" ry="7"/></g><g fill="none" stroke="#dcea9a" stroke-width="2.500"><path d="M17 9H34M51 10H69M86 9H102"/></g>'),
+    lechuga: dibujo(22, '<path fill="#84bb3c" d="M4 7Q32 1 60 3T116 7C118 13 108 12 105 17S95 13 90 18S78 13 72 19S60 13 53 19S42 13 36 18S24 13 18 17S2 14 4 7Z"/><path fill="none" stroke="#d5ea98" stroke-width="2.500" d="M22 8Q40 6 56 8M74 8Q86 8 98 9"/>'),
+    salsa: dibujo(20, '<path fill="#f7b98a" d="M8 6Q60 1 112 6C117 9 108 14 102 12S92 18 86 17S76 11 68 12S58 18 50 17S40 11 32 12S22 17 16 14S3 10 8 6Z"/>'),
+    tres: dibujo(20, '<path fill="#ffc53a" d="M74 5Q100 2 113 6C117 11 106 13 102 12S92 18 87 17S76 13 72 12Z"/><path fill="#fffaf0" d="M7 6Q22 2 46 5L44 12C38 12 34 18 28 17S18 11 13 13S3 10 7 6Z"/><path fill="#d7301c" d="M40 5Q60 2 79 5C82 11 74 12 70 12S62 18 56 17S46 13 42 12S37 7 40 5Z"/>'),
+    papas: dibujo(62, '<g fill="#ffc53a"><path d="M14 6L21 4L26 34H17Z"/><path d="M40 4L47 7L43 34H34Z"/><path d="M26 2H34V34H25Z"/><path d="M6 14L12 12L20 36H12Z"/><path d="M49 12L55 15L48 36H40Z"/></g><path fill="#d7301c" d="M6 27Q30 38 54 27L49 56Q48 60 44 60H16Q12 60 11 56Z"/><path fill="none" stroke="#fff3d6" d="M22 46H38"/>', 60)
+  };
+  const color = Object.fromEntries(N.protagonistas.map(q => [q.id, q]));
+  const lista = $('[data-lista]');
+  // de entrada va marcada la doble, que es la de la foto
+  lista.innerHTML = N.carta.map(b => {
+    const q = color[b.id], f = b.formas && b.formas[b.formas.length - 1].nombre;
+    return `<li class="cartel" data-item="${b.id}"${f ? ` data-forma="${f}"` : ''} style="--pared:${q.pared};--tinta:${q.tinta}">
+      <div class="cartel__cara">
+        <h3 style="--em:${q.palabra[1]}">${b.nombre}</h3>
+        <div class="cartel__foto"><img src="fotos/${b.foto.archivo}-680.webp" srcset="fotos/${b.foto.archivo}-680.webp 680w, fotos/${b.foto.archivo}-1180.webp 1180w" sizes="(min-width: 980px) 30vw, 92vw" alt="${b.texto}" width="${b.foto.w}" height="${b.foto.h}" loading="lazy" decoding="async"></div>
+        ${f ? '<p class="cartel__aviso">La de la foto es doble</p>' : ''}
       </div>
-    </li>`).join('');
+      <div class="cartel__datos">
+        <ul class="capas" aria-label="Qué lleva">${b.capas.map(([tipo, que, solo], i) => `<li class="capa capa--${tipo}" style="--i:${i}"${solo ? ` data-solo="${solo}"` : ''}${que ? '' : ' aria-hidden="true"'}>${CAPAS[tipo]}<span>${que}</span></li>`).join('')}</ul>
+        <div class="cartel__compra">
+          ${f ? `<div class="tamanos" role="radiogroup" aria-label="Tamaño de ${b.nombre}">${b.formas.map(x => `<label><input type="radio" name="tam-${b.id}" value="${x.nombre}"${x.nombre === f ? ' checked' : ''}><span>${x.nombre}<b>${x.precio == null ? 'A confirmar' : plata(x.precio)}</b></span></label>`).join('')}</div>`
+            : `<p class="cartel__unico">Viene doble<b>${textoPrecio(b)}</b></p>`}
+          <button class="mas" type="button" data-sumar="${b.id}" aria-label="Sumar ${b.nombre} al pedido">${cruz}Sumar al pedido<span data-n></span></button>
+        </div>
+      </div>
+    </li>`;
+  }).join('');
+  const marcarForma = c => $$('[data-solo]', c).forEach(x => x.setAttribute('aria-hidden', x.dataset.solo !== c.dataset.forma));
+  lista.addEventListener('change', e => { const c = e.target.closest('.cartel'); c.dataset.forma = e.target.value; marcarForma(c); aplastar(c.dataset.item); });
 
   /* ---------- Las más pedidas ---------- */
   $('[data-pedidas]').innerHTML = N.masPedidas.map(q => {
@@ -214,11 +243,11 @@
   }).join('');
 
   document.addEventListener('click', e => {
-    const s = e.target.closest('[data-sumar]'); if (s) { sumar(s.dataset.sumar); aplastar(s.dataset.sumar); return; }
+    const s = e.target.closest('[data-sumar]'); if (s) { const c = s.closest('.cartel'); sumar(s.dataset.sumar, c ? c.dataset.forma || '' : undefined); aplastar(s.dataset.sumar); return; }
     if (e.target.closest('[data-abrir-pedido]')) abrirPedido();
   });
   function aplastar(id) {
-    const d = $(`[data-item="${id}"] .item__foto > *`); if (!d || quieto.matches) return;
+    const d = $(`[data-item="${id}"] .cartel__foto > *`); if (!d || quieto.matches) return;
     d.animate([{ transform: 'none' }, { transform: 'scale(1.1,.78)', offset: .3 }, { transform: 'scale(.95,1.08)', offset: .62 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
   }
 
@@ -256,7 +285,7 @@
     const r = pedido.find(x => x.id === id && x.forma === forma);
     if (r) r.n++; else pedido.push({ id, forma, n: 1 });
     guardar();
-    avisar(`Sumaste ${porId[id].nombre}`);
+    avisar(`Sumaste ${porId[id].nombre}${forma ? ` ${forma.toLowerCase()}` : ''}`);
     const c = $('.tope__pedido'); if (!quieto.matches) c.animate([{ transform: 'none' }, { transform: 'scale(1.16) rotate(-3deg)' }, { transform: 'none' }], { duration: 340, easing: 'ease-out' });
   }
   let apagar;
