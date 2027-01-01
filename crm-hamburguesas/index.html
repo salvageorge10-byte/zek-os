@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es-AR"><head><meta charset="utf-8">
 <title>CRM hamburguesas</title>
-<meta name="claude:search" content="Página para mandarles mensajes a hamburgueserías de a una por vez. Tiene tres secciones: primer mensaje, seguimiento e interesados. Muestra la hamburguesa del local y el mensaje listo; un botón lo copia y abre Instagram, y aparece el siguiente. Verde agua y negro, pensada para el celular. También: CRM simple, cola de mensajes, seguimiento de clientes.">
+<meta name="claude:search" content="Página para mandarles mensajes a hamburgueserías de a una por vez. Tiene tres secciones: primer mensaje, seguimiento e interesados. Muestra la hamburguesa del local y el mensaje listo; un botón lo copia y abre Instagram, después ofrece un video corto de la web del local para guardar y mandar, y aparece el siguiente. Verde agua y negro, pensada para el celular. También: CRM simple, cola de mensajes, seguimiento de clientes.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@500;600;700;800&display=swap">
 <style>
@@ -28,6 +28,8 @@ h1,.big{font:400 clamp(29px,8.6vw,42px)/1.04 "Dela Gothic One",Impact,sans-serif
 #tx:focus-visible{outline:2px solid #000;outline-offset:4px}
 .ir{margin-top:auto;padding-top:14px;position:sticky;bottom:0;background:var(--a)}
 .ir .go{display:flex;align-items:center;justify-content:center;min-height:64px;background:#000;color:var(--a);border-radius:18px;font-size:20px;font-weight:800;text-decoration:none;text-align:center}
+.ir .go{width:100%;cursor:pointer;border:0;padding:8px}.ir .bo{background:none;border:2.5px solid #000;color:#000;min-height:54px;font-size:18px;margin-top:8px}.ir .go:disabled{opacity:.7}
+.vi .local{min-height:0;padding:16px 16px 14px}.vi h1,.vi .local p{max-width:none}.vi .local p{margin-top:6px;font-size:16px}.vi .msj{padding-top:16px}#vd{display:block;margin:0 auto;height:clamp(170px,calc(100dvh - 412px),460px);aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 0 0 5px #000}
 .ir .go:active{transform:scale(.98)}
 .ot{display:flex;justify-content:space-around;gap:2px;padding:4px 0}
 .ot>*{min-height:46px;display:flex;align-items:center;padding:0 6px;font-weight:700;font-size:16px;white-space:nowrap;color:#000;text-decoration:none}
@@ -41,17 +43,17 @@ ul{list-style:none;margin:0;padding:0}li{border-bottom:1px solid var(--l);paddin
 li a{font-weight:700;font-size:18px;text-decoration:none;line-height:1.2}li small{display:block;color:var(--g);font-size:14px;font-weight:500}
 li button{min-height:44px;padding:0 12px;border-radius:12px;font-weight:700;font-size:15px;border:1.5px solid #3b5d58}
 li .si{background:var(--a);border-color:var(--a);color:#000}
-@media(min-width:820px){nav{padding-top:14px}.uno{flex:0 1 auto;display:grid;grid-template-columns:1fr 1fr;margin-top:28px;min-height:520px;overflow:visible}.local{padding:20px 24px;justify-content:flex-start}.local img{width:100%;right:-60px;bottom:10px;max-height:340px}h1{font-size:54px;max-width:none}.local p{max-width:none}.msj{border-radius:26px;padding:32px 30px 14px 76px}.ir{position:static}nav b{display:inline;margin-left:6px}}
+@media(min-width:820px){nav{padding-top:14px}.uno{flex:0 1 auto;display:grid;grid-template-columns:1fr 1fr;margin-top:28px;min-height:520px;overflow:visible}.local{padding:20px 24px;justify-content:flex-start}.local img{width:100%;right:-60px;bottom:10px;max-height:340px}h1{font-size:54px;max-width:none}.vi .msj{padding:28px 30px 14px}.vi .local{padding:20px 24px}#vd{height:clamp(280px,calc(100dvh - 400px),460px)}.local p{max-width:none}.msj{border-radius:26px;padding:32px 30px 14px 76px}.ir{position:static}nav b{display:inline;margin-left:6px}}
 @media(prefers-reduced-motion:reduce){.entra *{animation:none!important}}
 </style></head><body><div id="app">
 <nav aria-label="Secciones"><button id="n1"></button><button id="n2"></button><button id="n3"></button></nav>
 <div id="last" role="status" hidden><span></span><button id="undo"></button></div>
 <main id="main"><div class="fin"><p>Cargando…</p></div></main></div>
 <script type="module">{
-/* hamburgueserias/<id>: {orden,nombre,zona,ig,web,wa,foto, m1,m2,m3, etapa:"nuevo"|"enviado"|"interesado"|"compro"|"no", e1,e2,e3: cuándo salió cada mensaje, proximo: desde qué día toca el seguimiento} */
+/* hamburgueserias/<id>: {orden,nombre,zona,ig,web,wa,foto, m1,m2,m3, etapa:"nuevo"|"enviado"|"interesado"|"compro"|"no", e1,e2,e3: cuándo salió cada mensaje, proximo: desde qué día toca el seguimiento, paso:"video" si recién salió el primer mensaje y falta el video, video: cuándo se mandó}. Los videos están en videos/<foto>.mp4 */
 const DIAS=3,$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
 const TABS={1:"Primer mensaje",2:"Seguimiento",3:"Interesados"};
-let db=null,rows=[],ok=false,S={v:1,front:null,skip:[]},key="",lock=0,deshacer=null,T;
+let db=null,rows=[],ok=false,S={v:1,front:null,skip:[],vid:null},key="",lock=0,deshacer=null,T,bajadas=null,clip={};
 const dia=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const ig=r=>/^[\w.]{1,30}$/.test(r.ig||"")?r.ig:"",web=r=>/^https:\/\/[\w.-]+\/?$/.test(r.web||"")?r.web:"",wa=r=>/^\d{10,15}$/.test(r.wa||"")?r.wa:"";
 const corta=t=>{const d=new Date(t);return isNaN(d)?"":d.toDateString()===new Date().toDateString()?"hoy":`el ${d.getDate()}/${d.getMonth()+1}`};
@@ -66,30 +68,48 @@ function lista(){
   const w=rows.filter(r=>S.v===2?r.etapa==="enviado"&&toca(r)!==2:r.etapa==="compro"||r.etapa==="interesado"&&r.e3).sort((a,b)=>String(b.e1).localeCompare(String(a.e1)));
   if(!w.length)return"";
   return`<section class="lis"><h2>${S.v===2?"Esperando respuesta":"Ya les mandaste"}</h2><ul>${w.map(r=>`<li><a href="https://www.instagram.com/${ig(r)}/" target="_blank" rel="noopener">${esc(r.nombre)}<small>${r.etapa==="compro"?"Compró":S.v===2?`${r.e2?"Seguimiento":"Mandado"} ${corta(r.e2||r.e1)}`:`Mandado ${corta(r.e3)}`}</small></a>${r.etapa==="compro"?"":`<button class="si" data-si="${esc(r.id)}">${S.v===2?"Contestó":"Compró"}</button><button data-no="${esc(r.id)}" aria-label="${esc(r.nombre)} no quiere">No quiere</button>`}</li>`).join("")}</ul></section>`}
+const conVideo=()=>{const r=S.vid?rows.find(x=>x.id===S.vid):S.v===1?rows.find(x=>x.paso==="video"):null;return r&&nomF(r)?r:null};
+const nomF=r=>/^[\w-]+$/.test(r.foto||"")?r.foto:"";
+function pintaVideo(r){const k="v"+r.id;if(key===k)return;key=k;const u=`videos/${nomF(r)}.mp4`,suelto=!!S.vid;
+  $("main").innerHTML=`<div class="uno vi entra"><div class="local"><h1>${esc(r.nombre)}</h1><p>${suelto?"Su video, listo para mandar":"Ahora mandale el video de su web"}</p></div>
+  <div class="msj"><video id="vd" src="${u}" autoplay muted loop playsinline controls preload="auto"></video>
+  <div class="ir"><button class="go" id="baja">Guardar video</button><a class="go bo" id="vgo" href="https://www.instagram.com/${ig(r)}/" target="_blank" rel="noopener">Abrir Instagram y mandarlo</a>
+  <div class="ot"><button id="vno">${suelto?"Volver":"Seguir sin video"}</button></div></div></div></div>`;
+  $("vd").play?.().catch(()=>{});if(clip.u!==u){const x=clip={u};x.p=fetch(u).then(z=>{if(!z.ok)throw Error(z.status);return z.blob()});x.p.catch(()=>{if(clip===x)clip={}})}}
+async function bajaVideo(b,r){const u=`videos/${nomF(r)}.mp4`;if(!bajadas){aviso("Desde acá no se puede guardar. Abrí el video en pantalla completa y guardalo con Compartir.");return}
+  b.disabled=true;b.textContent="Guardando…";let y=false;
+  try{const d=clip.u===u?await clip.p:await(await fetch(u)).blob();await bajadas.save({filename:`web-${nomF(r)}.mp4`,data:d});y=true}catch(e){console.error(e);aviso("No se guardó. Probá de nuevo.")}
+  b.disabled=false;b.textContent=y?"Guardado. Guardar otra vez":"Guardar video"}
 function pinta(){
   for(const v of[1,2,3]){const b=$("n"+v);b.innerHTML=`${TABS[v]}<b>${ok?cola(v).length:"–"}</b>`;b.setAttribute("aria-current",S.v===v)}
-  if(!ok)return;const q=cola(S.v),r=q[0],M=$("main");
+  if(!ok)return;const rv=conVideo();if(rv)return pintaVideo(rv);const q=cola(S.v),r=q[0],M=$("main");
   if(!r){key="";let t,p,b="";
     if(S.v===1){t="Listo, les escribiste a todos";const n=rows.filter(x=>x.etapa==="enviado"&&!x.e2&&x.proximo).map(x=>x.proximo).sort()[0];p=n?`El seguimiento arranca el ${+n.slice(8)}/${+n.slice(5,7)}. Si alguno contesta antes, marcalo en Seguimiento.`:"Cuando sumes más locales, aparecen acá.";if(rows.some(x=>x.etapa==="enviado"))b='<button data-ver="2">Ver quién contestó</button>'}
     else if(S.v===2){const n=rows.filter(x=>x.etapa==="enviado"&&!x.e2&&x.proximo).map(x=>x.proximo).sort()[0];t=n?"Hoy no hay seguimientos":"Nada para seguir";p=n?`El próximo sale el ${+n.slice(8)}/${+n.slice(5,7)}. Si alguno ya te respondió, tocá Contestó.`:`A los ${DIAS} días de mandar el primer mensaje, el local aparece acá.`}
     else{t="Todavía no hay interesados";if(rows.some(x=>x.e3))t="No queda nadie por escribir";p="Cuando alguien te responda, tocá Contestó en Seguimiento y pasa para acá con el mensaje listo."}
     M.innerHTML=`<div class="fin"><p class="big" style="color:var(--a)">${t}</p><p>${p}</p>${b}</div>${lista()}`;return}
   const k=r.id+S.v,h=ig(r);
-  if(key!==k){key=k;const f=/^[\w-]+$/.test(r.foto||"")?r.foto:"";
+  if(key!==k){key=k;const f=nomF(r);
     M.innerHTML=`<div class="uno entra"><div class="local"><h1>${esc(r.nombre)}</h1><p>${esc(r.zona)}<br>@${h}</p>${f?`<img src="fotos/${f}.webp" alt="">`:""}</div>
     <div class="msj"><textarea id="tx" rows="6" aria-label="Mensaje para ${esc(r.nombre)}">${esc(r["m"+S.v])}</textarea>
-    <div class="ir"><a class="go" id="go" href="https://www.instagram.com/${h}/" target="_blank" rel="noopener">Copiar y abrir Instagram</a>
+    <div class="ir"><a class="go" id="go" href="https://www.instagram.com/${h}/" target="_blank" rel="noopener">Copiar y abrir Instagram</a>${S.v>1&&f?`<button class="go bo" data-vid="${esc(r.id)}">${r.video?"Mandar el video otra vez":"Mandar el video"}</button>`:""}
     <div class="ot">${S.v===1?(web(r)?`<a href="${web(r)}" target="_blank" rel="noopener">Ver su web</a>`:""):`${S.v===2?`<button data-si="${esc(r.id)}">Contestó</button>`:""}<button data-no="${esc(r.id)}">No quiere</button>`}${wa(r)?`<a id="wa" href="https://wa.me/${wa(r)}" target="_blank" rel="noopener">WhatsApp</a>`:""}<button id="skip"${q.length>1?"":" hidden"}>Saltar</button></div></div></div></div><div id="lis"></div>`;alto()}
   $("skip").hidden=q.length<2;$("lis").innerHTML=lista()}
 const alto=()=>{const t=$("tx");if(t){t.style.height="auto";t.style.height=t.scrollHeight+"px"}};addEventListener("resize",alto);document.fonts?.ready.then(alto);
 function copiaYa(t){const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.cssText="position:fixed;top:0;opacity:0";document.body.append(a);a.select();a.setSelectionRange(0,t.length);let y=false;try{y=document.execCommand("copy")}catch{}a.remove();return y}
 $("main").addEventListener("input",e=>{if(e.target.id!=="tx")return;alto();const r=cola(S.v)[0],f="m"+S.v;r[f]=e.target.value;clearTimeout(T);T=setTimeout(()=>guarda(r.id,{[f]:r[f]}).catch(()=>aviso("No se guardó el cambio del mensaje. Revisá la conexión.")),600)});
-$("main").addEventListener("click",async e=>{const b=e.target.closest("button,a");if(!b)return;const r=cola(S.v)[0],v=S.v;
+$("main").addEventListener("click",async e=>{const b=e.target.closest("button,a");if(!b)return;const v=S.v,rv=conVideo(),r=rv||cola(v)[0];
+  if(b.id==="baja")return bajaVideo(b,rv);
+  if(b.id==="vgo"||b.id==="vno"){const si=b.id==="vgo",o={paso:rv.paso??null,video:rv.video??null},sv=S.vid;if(si&&Date.now()<lock){e.preventDefault();return}
+    S.vid=null;S.front=sv?rv.id:null;if(!si&&sv){aviso();return pinta()}
+    aviso(si?`${rv.nombre}: mandale el video que guardaste`:`${rv.nombre}: sin video por ahora`,si?"No lo mandé":"Deshacer",()=>{S.vid=sv;S.v=v;key="";cambia(rows.find(x=>x.id===rv.id)||rv,o)});
+    setTimeout(()=>{cambia(rv,si?{paso:null,video:new Date().toISOString()}:{paso:null});scrollTo(0,0)},0);return}
+  if(b.dataset.vid){S.vid=b.dataset.vid;aviso();pinta();scrollTo(0,0);return}
   if(b.id==="go"||b.id==="wa"){if(Date.now()<lock){e.preventDefault();return}lock=Date.now()+900;const t=$("tx").value,porWa=b.id==="wa";
     if(porWa)b.href=`https://wa.me/${wa(r)}?text=${encodeURIComponent(t)}`;
     else if(!copiaYa(t)){let y=false;try{await navigator.clipboard.writeText(t);y=true}catch{}if(!y){aviso("No se pudo copiar. Mantené apretado el mensaje y copialo a mano.");return}}
-    const p={["e"+v]:new Date().toISOString(),["m"+v]:t};if(v===1){p.etapa="enviado";p.proximo=dia(DIAS)}
-    const o={["e"+v]:r["e"+v]??null,etapa:r.etapa,proximo:r.proximo??null};clearTimeout(T);S.front=null;S.skip=S.skip.filter(x=>x!==r.id);
+    const p={["e"+v]:new Date().toISOString(),["m"+v]:t};if(v===1){p.etapa="enviado";p.proximo=dia(DIAS);p.paso=nomF(r)?"video":null}
+    const o={["e"+v]:r["e"+v]??null,etapa:r.etapa,proximo:r.proximo??null,paso:null};clearTimeout(T);S.front=null;S.skip=S.skip.filter(x=>x!==r.id);
     aviso(porWa?`${r.nombre}: se abrió WhatsApp`:`${r.nombre}: copiado, pegalo en el chat`,"No lo mandé",()=>{S.front=r.id;S.v=v;key="";cambia(rows.find(x=>x.id===r.id)||r,o)});
     setTimeout(()=>{cambia(r,p);scrollTo(0,0)},0)}
   else if(b.id==="skip"){S.front=null;S.skip=[...S.skip.filter(x=>x!==r.id),r.id];aviso();pinta()}
@@ -99,8 +119,8 @@ $("main").addEventListener("click",async e=>{const b=e.target.closest("button,a"
     if(si&&v===2){S.v=3;S.front=x.id;scrollTo(0,0)}
     cambia(x,{etapa:si?(v===2?"interesado":"compro"):"no"})}});
 $("undo").addEventListener("click",()=>{const f=deshacer;aviso();lock=0;f?.()});
-const ve=v=>{S.v=v;S.front=null;key="";aviso();pinta();scrollTo(0,0)};for(const v of[1,2,3])$("n"+v).addEventListener("click",()=>ve(v));
-async function arranca(d){if(d.S)S=d.S;pinta();
+const ve=v=>{S.v=v;S.front=null;S.vid=null;key="";aviso();pinta();scrollTo(0,0)};for(const v of[1,2,3])$("n"+v).addEventListener("click",()=>ve(v));
+async function arranca(d){if(d.S)S={...S,...d.S};pinta();window.claude?.use?.("downloads").then(x=>{bajadas=x},()=>{});
   const di=t=>{if(!ok)$("main").innerHTML=`<div class="fin"><p class="big">${t}</p></div>`},tm=setTimeout(()=>di("No cargó. Revisá la conexión y recargá."),12000);
   db=await window.claude?.use?.("db");if(!db){clearTimeout(tm);di("Entrá a tu cuenta de Claude para ver los locales");return}
   db.collection("hamburgueserias").onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;clearTimeout(tm);
