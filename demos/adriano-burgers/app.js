@@ -266,7 +266,7 @@
   /* ---------- Pedido ---------- */
   const CLAVE = `${N.id}-pedido`;
   let pedido = [];
-  try { pedido = (JSON.parse(localStorage.getItem(CLAVE)) || []).filter(r => porId[r.id] && (porId[r.id].formas ? !!formaDe(porId[r.id], r.forma) : !r.forma) && r.n > 0); } catch (_) { pedido = []; }
+  try { pedido = (JSON.parse(localStorage.getItem(CLAVE)) || []).filter(r => porId[r.id] && (porId[r.id].formas ? !!formaDe(porId[r.id], r.forma) : !r.forma) && r.n > 0).map(r => ({ ...r, sin: (Array.isArray(r.sin) ? r.sin : []).filter(x => porId[r.id].sacar.includes(x)) })); } catch (_) { pedido = []; }
   const dialogo = $('#pedido'), form = $('[data-form]'), aviso = $('[data-aviso]');
   const cantidadTotal = () => pedido.reduce((s, r) => s + r.n, 0);
 
@@ -283,7 +283,7 @@
   }
   function sumar(id, forma = porId[id].formas ? porId[id].formas[0].nombre : '') {
     const r = pedido.find(x => x.id === id && x.forma === forma);
-    if (r) r.n++; else pedido.push({ id, forma, n: 1 });
+    if (r) r.n++; else pedido.push({ id, forma, n: 1, sin: [] });
     guardar();
     avisar(`Sumaste ${porId[id].nombre}${forma ? ` ${forma.toLowerCase()}` : ''}`);
     const c = $('.tope__pedido'); if (!quieto.matches) c.animate([{ transform: 'none' }, { transform: 'scale(1.16) rotate(-3deg)' }, { transform: 'none' }], { duration: 340, easing: 'ease-out' });
@@ -293,7 +293,8 @@
 
   const menos = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8H14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>';
   const mas = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8H14M8 2V14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>';
-  let vistos = null;
+  let vistos = null, abierto = '';
+  const juntar = l => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} ni ${l[l.length - 1]}`;
   function pintarPedido() {
     const hay = pedido.length > 0;
     $('[data-vacio]').hidden = hay; $$('[data-lleno]').forEach(x => { x.hidden = !hay; });
@@ -309,6 +310,8 @@
             <span class="renglon__precio">${valor == null ? 'A confirmar' : plata(valor * r.n)}</span>
             <div class="cantidad"><button type="button" data-menos aria-label="${r.n === 1 ? 'Sacar' : 'Uno menos de'} ${b.nombre}">${menos}</button><output>${r.n}</output><button type="button" data-otra aria-label="Uno más de ${b.nombre}">${mas}</button></div>
           </div>
+          <button class="sacar" type="button" data-sacar aria-expanded="${abierto === clave(r)}">${r.sin.length ? `Sin ${juntar(r.sin)}` : 'Sacarle algo'}</button>
+          ${abierto === clave(r) ? `<div class="fichas" role="group" aria-label="Sacarle a ${b.nombre}">${b.sacar.map(x => `<label><input type="checkbox" name="sin-${i}" value="${x}"${r.sin.includes(x) ? ' checked' : ''}><span>${x}</span></label>`).join('')}</div>` : ''}
         </div>
       </li>`;
     }).join('');
@@ -323,9 +326,13 @@
     const sinPrecio = pedido.some(r => precioDe(porId[r.id], r.forma) == null), total = $('[data-total]'), antes = total.textContent;
     total.textContent = sinPrecio ? 'A confirmar' : plata(pedido.reduce((s, r) => s + precioDe(porId[r.id], r.forma) * r.n, 0));
     if (antes && antes !== total.textContent) { total.removeAttribute('data-salta'); void total.offsetWidth; total.setAttribute('data-salta', ''); }
-    prepararLink();
+    if (!hay) irPaso(1);
+    $('[data-resumen]').textContent = pedido.map(r => `${r.n}\u00a0${porId[r.id].nombre}${r.forma ? ` ${r.forma.toLowerCase()}` : ''}`).join(', ');
+    pintarBilletes(); prepararLink();
   }
   $('[data-renglones]').addEventListener('click', e => {
+    const saca = e.target.closest('[data-sacar]');
+    if (saca) { const i = saca.closest('[data-r]').dataset.r, c = pedido[i].id + pedido[i].forma; abierto = abierto === c ? '' : c; pintarPedido(); $(`[data-r="${i}"] [data-sacar]`).focus({ preventScroll: true }); return; }
     const li = e.target.closest('[data-r]'), menos = e.target.closest('[data-menos]'), otra = e.target.closest('[data-otra]'); if (!li || !(menos || otra)) return;
     const i = +li.dataset.r, r = pedido[i]; r.n += otra ? 1 : -1; if (r.n < 1) pedido.splice(i, 1);
     guardar();
@@ -333,13 +340,15 @@
   });
   $('[data-renglones]').addEventListener('change', e => {
     const li = e.target.closest('[data-r]'); if (!li) return; const i = +li.dataset.r, r = pedido[i], forma = e.target.value;
+    if (e.target.type === 'checkbox') { r.sin = porId[r.id].sacar.filter(x => x === forma ? e.target.checked : r.sin.includes(x)); guardar(); $(`[data-r="${i}"] [value="${forma}"]`).focus({ preventScroll: true }); return; }
+    if (abierto === r.id + r.forma) abierto = r.id + forma;
     const igual = pedido.findIndex((x, k) => k !== i && x.id === r.id && x.forma === forma);
     if (igual > -1) { pedido[igual].n += r.n; pedido.splice(i, 1); } else r.forma = forma;
     guardar();
     const k = pedido.findIndex(x => x.id === r.id && x.forma === forma); const foco = $(`[data-r="${k}"] input:checked`); if (foco) foco.focus();
   });
 
-  function abrirPedido() { if (!dialogo.open) { dialogo.showModal(); if (innerWidth === document.documentElement.clientWidth) document.documentElement.style.overflow = 'hidden'; $('#t-pedido').focus({ preventScroll: true }); $('[data-cuerpo]').scrollTop = 0; } }
+  function abrirPedido() { if (!dialogo.open) { irPaso(1); dialogo.showModal(); if (innerWidth === document.documentElement.clientWidth) document.documentElement.style.overflow = 'hidden'; $('#t-pedido').focus({ preventScroll: true }); $('[data-cuerpo]').scrollTop = 0; } }
   const cerrarPedido = () => dialogo.close();
   dialogo.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
   dialogo.addEventListener('click', e => { if (e.target === dialogo) cerrarPedido(); });
@@ -347,23 +356,49 @@
   // al sumar desde el pedido, el botón desaparece de la lista: el foco vuelve al título
   $('[data-otras-lista]').addEventListener('click', e => { if (e.target.closest('[data-sumar]')) setTimeout(() => $('#t-pedido').focus({ preventScroll: true })); });
 
-  form.addEventListener('change', prepararLink);
+  /* primero qué pide, después cómo lo quiere */
+  function irPaso(n) { form.dataset.paso = n; $('#t-pedido').textContent = n === 2 ? 'Último paso' : 'Tu pedido'; }
+  const cambiarPaso = n => { irPaso(n); $('[data-cuerpo]').scrollTop = 0; $('#t-pedido').focus({ preventScroll: true }); };
+  $('[data-seguir]').addEventListener('click', () => cambiarPaso(2));
+  $('[data-volver]').addEventListener('click', () => cambiarPaso(1));
+
+  const pastilla = (nombre, valor, texto, marcada) => `<label><input type="radio" name="${nombre}" value="${valor}"${marcada ? ' checked' : ''}><span>${texto}</span></label>`;
+  $('[data-zonas]').innerHTML = N.zonas.map(z => pastilla('zona', z, z)).join('');
+  const sumaTotal = () => pedido.some(r => precioDe(porId[r.id], r.forma) == null) ? null : pedido.reduce((s, r) => s + precioDe(porId[r.id], r.forma) * r.n, 0);
+  // "justo" y los dos redondeos que siguen al total
+  function pintarBilletes() {
+    const t = sumaTotal(), antes = form.elements.billete ? form.elements.billete.value : '';
+    const l = t == null ? [] : [...new Set([5000, 10000, 20000].map(b => (Math.floor(t / b) + 1) * b))].slice(0, 2).map(String);
+    $('[data-billetes]').innerHTML = pastilla('billete', 'justo', 'Justo', antes === 'justo') + l.map(x => pastilla('billete', x, plata(+x), antes === x)).join('');
+  }
+  function acomodar() {
+    const d = form.elements, elegido = [d.entrega.value, d.cuando.value, d.pago.value];
+    $$('[data-si]').forEach(x => { x.hidden = !elegido.includes(x.dataset.si); });
+    $('[data-sin-envio]').hidden = d.entrega.value !== 'envio';
+  }
+  form.addEventListener('change', () => { acomodar(); prepararLink(); });
   form.addEventListener('input', prepararLink);
 
   function armarMensaje() {
-    const dir = form.elements.direccion.value.trim();
+    const d = form.elements, v = n => d[n].value.trim(), t = sumaTotal(), envio = v('entrega') === 'envio';
     const l = [`¡Hola ${N.nombre}! Quiero hacer este pedido:`, ''];
-    pedido.forEach(r => l.push(`• ${r.n} x ${porId[r.id].nombre}${r.forma ? ` (${r.forma.toLowerCase()})` : ''}${precioDe(porId[r.id], r.forma) == null ? '' : ' ' + plata(precioDe(porId[r.id], r.forma) * r.n)}`));
-    l.push('', dir ? `Envío a: ${dir}` : 'La dirección se las paso por acá.');
-    const sinPrecio = pedido.some(r => precioDe(porId[r.id], r.forma) == null);
-    l.push('', sinPrecio ? '¿Me pasan el total y cuánto demora?' : `Total según la web: ${$('[data-total]').textContent}. ¿Me lo confirman y me dicen cuánto demora?`);
+    pedido.forEach(r => l.push(`• ${r.n} x ${porId[r.id].nombre}${r.forma ? ` (${r.forma.toLowerCase()})` : ''}${r.sin.length ? `, sin ${juntar(r.sin)}` : ''}${precioDe(porId[r.id], r.forma) == null ? '' : ' ' + plata(precioDe(porId[r.id], r.forma) * r.n)}`));
+    l.push('', t == null ? 'Total: a confirmar' : `Total${envio ? ' sin envío' : ''}: ${plata(t)}`, '');
+    const donde = [v('direccion'), v('zona')].filter(Boolean).join(', ');
+    l.push(envio ? `Entrega: envío a ${donde || 'domicilio, ahora les paso la dirección'}` : 'Entrega: lo paso a buscar');
+    l.push(`Para: ${v('cuando') === 'hora' && v('hora') ? `las ${v('hora')}` : 'lo antes posible'}`);
+    const con = v('billete');
+    if (v('pago')) l.push(`Pago: ${v('pago')}${v('pago') === 'efectivo' && con ? (con === 'justo' ? ', justo' : `, con ${plata(+con)}`) : ''}`);
+    if (v('nota')) l.push(`Aclaración: ${v('nota')}`);
+    l.push('', envio ? '¿Me confirman el total con el envío y cuánto demora?' : '¿Me confirman si puedo retirar, por dónde y cuándo está?');
     return l.join('\n');
   }
   // El botón es un link común con el pedido ya escrito: así abre la app directo, también desde Instagram.
   function prepararLink() { $('[data-mandar]').href = pedido.length ? chat(armarMensaje()) : '#pedido'; }
+  acomodar();
   form.addEventListener('submit', e => e.preventDefault());
   // "Ir" en el teclado del celular: lo cierra y deja el botón a la vista
-  form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#c-direccion')) { e.preventDefault(); e.target.blur(); } });
+  form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.caja')) { e.preventDefault(); e.target.blur(); } });
 
   /* ---------- Barra ---------- */
   const tope = $('.tope'); let ultimo = scrollY;

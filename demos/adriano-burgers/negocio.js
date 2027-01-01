@@ -4,15 +4,20 @@ window.NEGOCIO = {
   id: "adriano-burgers", nombre: "Adriano Burgers",
   muestra: true, // en false saca los carteles de "Muestra de ZEK.WEBS"
   whatsapp: "5491149756609", // con 549 adelante, sin espacios
+  zonas: ["Piñeiro", "Avellaneda", "Valentín Alsina", "Lanús"],
+  // sacar: lo que el cliente puede pedir que no le pongan
   // capas: lo que lleva, de arriba para abajo. Con "Doble" al final, esa capa aparece solo en la doble
   carta: [
     {"id": "cheeseburger", "nombre": "Cheeseburger", "texto": "Medallones de carne, cheddar, mayonesa, ketchup y mostaza en pan de papa. Con papas.",
+     "sacar": ["cheddar", "mayonesa", "ketchup", "mostaza"],
      "capas": [["pan", "Pan de papa"], ["tres", "Mayo, ketchup y mostaza"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["cheddar", "Más cheddar", "Doble"], ["carne", "Otro medallón", "Doble"], ["base", ""], ["papas", "Y papas"]],
      "formas": [{"nombre": "Simple", "precio": 12500}, {"nombre": "Doble", "precio": 15800}], "foto": {"archivo": "cheeseburger", "w": 780, "h": 613}, "imagen": "carta-cheeseburger", "precio": null},
     {"id": "big-adriano", "nombre": "Big Adriano", "texto": "Cheddar, lechuga capuchina, cebolla, pepinillos y salsa Big en pan de papa. Con papas.",
+     "sacar": ["cheddar", "lechuga", "cebolla", "pepinillos", "salsa Big"],
      "capas": [["pan", "Pan de papa"], ["salsa", "Salsa Big"], ["cebolla", "Cebolla"], ["cheddar", "Cheddar"], ["carne", "Medallón de carne"], ["cheddar", "Más cheddar", "Doble"], ["carne", "Otro medallón", "Doble"], ["pepinos", "Pepinillos"], ["lechuga", "Lechuga capuchina"], ["base", ""], ["papas", "Y papas"]],
      "formas": [{"nombre": "Simple", "precio": 12900}, {"nombre": "Doble", "precio": 15900}], "foto": {"archivo": "big-adriano", "w": 1180, "h": 1010}, "imagen": "carta-big-adriano", "precio": null},
     {"id": "oklahoma", "nombre": "Oklahoma", "texto": "Doble smash con cheddar y cebolla grillada, mayonesa, ketchup y mostaza. Con papas.",
+     "sacar": ["cheddar", "cebolla", "mayonesa", "ketchup", "mostaza"],
      "capas": [["pan", "Pan"], ["tres", "Mayo, ketchup y mostaza"], ["cheddar", "Cheddar"], ["smash", "Smash de carne"], ["grillada", "Cebolla grillada"], ["cheddar", "Más cheddar"], ["smash", "Otro smash"], ["base", ""], ["papas", "Y papas"]],
      "precio": 14900, "foto": {"archivo": "oklahoma", "w": 1020, "h": 600}, "imagen": "carta-oklahoma"}
   ],

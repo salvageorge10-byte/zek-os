@@ -42,15 +42,36 @@
 .otra small{font-size:.9375rem}
 .otra i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#cf2a14;color:#fff}
 .otra i svg{width:15px;height:15px}
-.a-donde{margin-top:20px;display:grid;gap:8px}
-.a-donde label{font:400 1.25rem/1.1 var(--letrero)}
-.a-donde input{width:100%;min-height:54px;padding:12px 18px;font-size:1.0625rem;font-weight:600;border:4px solid #451407;border-radius:18px;background:#fffdf6;color:#451407;-webkit-appearance:none;appearance:none}
-.a-donde input::placeholder{color:#8a6450;opacity:1;font-weight:500}
-.a-donde input:focus-visible{outline:3px solid #f58a1f;outline-offset:2px;box-shadow:none}
-.a-donde small{font-size:.9375rem}
+/* sacarle ingredientes */
+.sacar{justify-self:start;min-height:36px;margin:-4px 0 -6px;padding:0;text-align:left;font-size:.9375rem;font-weight:700;line-height:1.25;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.fichas{display:flex;flex-wrap:wrap;gap:7px}
+.fichas label,.pares label{position:relative;display:grid;cursor:pointer}
+.fichas input,.pares input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.fichas span{display:grid;place-items:center;min-height:42px;padding:6px 14px 7px;border-radius:99px;background:#f6e2bb;font-size:.9688rem;font-weight:700;line-height:1.1;transition:background .15s,color .15s}
+.fichas input:checked+span{background:#451407;color:#ffc53a}
+.fichas input[type=checkbox]:checked+span{background:#cf2a14;color:#fff;text-decoration:line-through;text-decoration-thickness:2px}
+.fichas input:focus-visible+span,.pares input:focus-visible+span{outline:3px solid #f58a1f;outline-offset:2px}
+/* segundo paso: cómo lo quiere */
+.ticket[data-paso="1"] [data-p="2"],.ticket[data-paso="2"] [data-p="1"]{display:none}
+.resumen{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 8px 6px 16px;border-radius:18px;background:#f6e2bb;font-weight:700;line-height:1.25}
+.resumen button{flex:none;min-height:44px;padding:0 10px;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.opcion{min-width:0;margin:22px 0 0;padding:0;border:0}
+.opcion>legend,.opcion>label{display:block;margin-bottom:10px;padding:0;font:400 1.25rem/1.1 var(--letrero)}
+.pares{display:grid;grid-template-columns:1fr 1fr;border:4px solid #451407;border-radius:20px;overflow:hidden;background:#fffdf6}
+.pares span{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:6px 8px;font-weight:800;line-height:1.1;text-align:center;transition:background .2s,color .2s}
+.pares svg{flex:none;width:30px;height:23px}
+.pares input:checked+span{background:#451407;color:#ffc53a}
+.pares input:focus-visible+span{outline-offset:-7px}
+.detalle:not([hidden]){display:grid;gap:10px;margin-top:10px}
+.nota-opcion{font-size:.9688rem;line-height:1.35}
+.caja{width:100%;min-width:0;min-height:54px;padding:12px 16px;font-size:1.0625rem;font-weight:600;border:4px solid #451407;border-radius:18px;background:#fffdf6;color:#451407;-webkit-appearance:none;appearance:none}
+.caja::placeholder{color:#8a6450;opacity:1;font-weight:500}
+.caja:focus-visible{outline:3px solid #f58a1f;outline-offset:2px}
+.ticket [hidden]{display:none}
 /* total y botón, siempre a la vista */
 .ticket__cierre{flex:none;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:#451407;color:#fff3d6}
 .ticket__total{align-items:center;margin:0 4px 12px;padding:0;border:0;font-size:1.0625rem;font-weight:700}
+.ticket__total small{display:block;font-size:.875rem;font-weight:500;line-height:1.2}
 .ticket__total b{font:400 2rem/1 var(--letrero);color:#ffc53a}
 .ticket__total b[data-salta]{animation:salta .32s ease-out}
 @keyframes salta{40%{transform:scale(1.14)}}
@@ -64,6 +85,7 @@
   .renglon__datos{padding:11px 9px 11px 11px}
   .renglon__precio{font-size:1.1875rem}
   .cantidad button{width:38px}
+  .pares svg{display:none}
 }
 @media (min-width:900px){
   .pedido{width:480px;height:100vh;height:100dvh;max-height:none;border-width:0 0 0 5px;border-radius:32px 0 0 32px}
