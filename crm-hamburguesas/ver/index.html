@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Videos hamburguesas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
+<style>
+/* un video por pantalla: se pasa deslizando y suena solo el que se ve */
+:root{color-scheme:dark}*{box-sizing:border-box}html{scroll-snap-type:y proximity;background:#000}
+body{margin:0;background:#000;color:#4fe3d1;font-family:"Dela Gothic One",system-ui,sans-serif}
+section{height:100dvh;min-height:420px;padding:14px 16px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;scroll-snap-align:start}
+h2{margin:0;font-size:24px;font-weight:400;line-height:1.15;text-align:center}
+video{flex:1;min-height:0;aspect-ratio:9/16;max-width:100%;border-radius:20px;background:#0d2320;object-fit:contain}
+video:focus-visible{outline:3px solid #4fe3d1;outline-offset:3px}
+</style></head><body><main>
+<section><h2>Adriano Burgers</h2><video src="videos/adriano-burgers.mp4" muted loop playsinline controls preload="auto" aria-label="Video de la web de Adriano Burgers"></video></section>
+<section><h2>Gula Burgers</h2><video src="videos/gula-burgers.mp4" muted loop playsinline controls preload="none" aria-label="Video de la web de Gula Burgers"></video></section>
+<section><h2>Jazz Burgers</h2><video src="videos/jazz-burgers.mp4" muted loop playsinline controls preload="none" aria-label="Video de la web de Jazz Burgers"></video></section>
+<section><h2>Burger Km</h2><video src="videos/burger-km.mp4" muted loop playsinline controls preload="none" aria-label="Video de la web de Burger Km"></video></section>
+<section><h2>Bailey's Burgers</h2><video src="videos/baileys-burgers.mp4" muted loop playsinline controls preload="none" aria-label="Video de la web de Bailey's Burgers"></video></section>
+<section><h2>Mc Gurú</h2><video src="videos/mc-guru.mp4" muted loop playsinline controls preload="none" aria-label="Video de la web de Mc Gurú"></video></section>
+<section><h2>Berisso Burgers</h2><video src="videos/berisso-burgers.mp4" muted loop playsinline controls preload="none" aria-label="Video de la web de Berisso Burgers"></video></section>
+<section><h2>Perez Burger</h2><video src="videos/perez-burger.mp4" muted loop playsinline controls preload="none" aria-label="Video de la web de Perez Burger"></video></section>
+<section><h2>Porta BurGer</h2><video src="videos/porta-burger.mp4" muted loop playsinline controls preload="none" aria-label="Video de la web de Porta BurGer"></video></section>
+<section><h2>Milo Burger</h2><video src="videos/milo-burger.mp4" muted loop playsinline controls preload="none" aria-label="Video de la web de Milo Burger"></video></section>
+</main><script>
+const o=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting?x.target.play().catch(()=>{}):x.target.pause()),{threshold:.6});
+document.querySelectorAll("video").forEach(v=>o.observe(v));
+</script></body></html>
