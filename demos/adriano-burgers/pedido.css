@@ -1,22 +1,26 @@
-/* Tu pedido */
-.pedido{height:fit-content;max-height:94vh;max-height:94dvh;overflow:hidden;background:#fff6e2;color:#451407;border:5px solid #451407;border-bottom:0;border-radius:32px 32px 0 0}
-.pedido::backdrop{background:rgba(45,12,3,.72)}
-.ticket{display:flex;flex-direction:column;max-height:inherit;padding:0}
-.ticket__tope{position:relative;flex:none;padding:16px 14px 32px 20px;border:0;background:#451407;color:#ffc53a}
+/* Tu pedido: pantalla aparte, tapa toda la web */
+.pedido{width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;overflow:hidden;background:#fff6e2;color:#451407;border:0;border-radius:0}
+.pedido[open]{animation:pasar .32s var(--suave)}
+.pedido::backdrop,.pedido[open]::backdrop{background:#fff6e2;animation:none}
+@keyframes pasar{from{transform:translateX(100%)}}
+.ticket{display:flex;flex-direction:column;height:100%;padding:0}
+.ticket__tope{position:relative;flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 14px;padding:calc(12px + env(safe-area-inset-top)) 16px 30px;border:0;background:#451407;color:#ffc53a}
 .ticket__tope::after{content:"";position:absolute;inset:auto 0 0;height:18px;background:repeating-conic-gradient(#f58a1f 0 25%,#fff6e2 0 50%) 0 0/18px 18px}
 .ticket__tope .titulo{font-size:2.25rem;line-height:1}
+.ticket__muestra{grid-column:1/-1;grid-row:1;margin-bottom:10px;font-size:.8125rem;text-align:center;color:#fff3d6}
+.ticket__muestra[hidden]{display:none}
 .ticket__cerrar{display:grid;place-items:center;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:#fff3d6;color:#451407;text-decoration:none}
-.ticket__cerrar svg{width:18px;height:18px}
+.ticket__cerrar svg{width:22px;height:20px}
 .ticket__cuerpo{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px 20px}
 .ticket__vacio{display:block;padding:2px 2px 0;font-size:1.0625rem}
 .ticket__vacio b{display:block;margin-bottom:4px;font:400 1.5rem/1.1 var(--letrero)}
 /* cada hamburguesa en su color, como en la carta */
 .renglones{display:grid;gap:14px}
-.renglon{grid-template-columns:104px minmax(0,1fr);gap:0;padding:0;align-items:stretch;border:4px solid #451407;border-radius:22px;background:#fffdf6}
+.renglon{grid-template-columns:118px minmax(0,1fr);gap:0;padding:0;align-items:stretch;border:4px solid #451407;border-radius:22px;background:#fffdf6}
 .renglon__foto{position:relative;display:grid;place-items:center;border-radius:17px 0 0 17px;background:var(--pared)}
-.renglon__foto img{width:112px;max-width:none;height:auto;margin-left:-6px;filter:drop-shadow(0 5px 4px rgba(69,20,7,.35))}
+.renglon__foto img{width:130px;max-width:none;height:auto;margin-left:-6px;filter:drop-shadow(0 5px 4px rgba(69,20,7,.35))}
 .renglon__datos{display:grid;gap:9px;padding:12px 12px 12px 14px}
-.renglon h3{font:400 1.375rem/1.05 var(--letrero)}
+.renglon h3{font:400 1.5rem/1.05 var(--letrero)}
 .renglon__fila{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .renglon__precio{font:400 1.3125rem/1 var(--letrero);color:#cf2a14}
 .formas{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;justify-self:start;padding:3px;border-radius:99px;background:#f6e2bb}
@@ -77,7 +81,7 @@
 @keyframes salta{40%{transform:scale(1.14)}}
 .ticket__cierre .boton{--relleno:#d7301c;--tinta:#fff;min-height:60px;font-size:1.1875rem}
 .ticket__cierre .boton svg{width:24px;height:24px;fill:currentColor}
-.ticket__ayuda{margin-top:10px;font-size:.875rem;line-height:1.35}
+.ticket__ayuda{margin-top:18px;font-size:.9375rem;line-height:1.35}
 .pedido :focus-visible{outline-color:#f58a1f;box-shadow:none}
 @media (max-width:380px){
   .renglon{grid-template-columns:84px minmax(0,1fr)}
@@ -87,20 +91,39 @@
   .cantidad button{width:38px}
   .pares svg{display:none}
 }
-@media (min-width:900px){
-  .pedido{width:480px;height:100vh;height:100dvh;max-height:none;border-width:0 0 0 5px;border-radius:32px 0 0 32px}
-  .ticket{height:100%;max-height:none}
-  .ticket__tope{padding:24px 20px 40px 28px}
-  .ticket__cuerpo{padding:22px 24px}
-  .ticket__cierre{padding:18px 24px 20px}
+@media (min-width:600px) and (max-width:899px){
+  .ticket__cuerpo,.ticket__cierre{padding-inline:max(24px,calc((100vw - 620px)/2))}
 }
-@media (prefers-reduced-motion:reduce){.renglon[data-entra],.ticket__total b[data-salta]{animation:none}}
+/* en compu: el pedido a la izquierda y el total al lado */
+@media (min-width:900px){
+  .pedido{overflow-y:auto}
+  .ticket{--lado:max(32px,calc((100vw - 1100px)/2));display:grid;grid-template-columns:minmax(0,1fr) calc(380px + var(--lado));grid-template-rows:auto 1fr;gap:0 44px;height:auto;min-height:100%}
+  .ticket__tope{grid-column:1/-1;padding:14px var(--lado) 42px;column-gap:20px}
+  .ticket__tope .titulo{font-size:3.25rem}
+  .ticket__cerrar{width:54px;height:54px}
+  .ticket__cuerpo{overflow:visible;padding:32px 0 56px var(--lado)}
+  .ticket__cierre{position:sticky;top:32px;align-self:start;margin:32px var(--lado) 32px 0;padding:24px;border-radius:26px}
+  .ticket__total b{font-size:2.5rem}
+  .ticket__total{display:grid;gap:10px;margin-bottom:18px}
+  .ticket:has(.ticket__cierre[hidden]) .ticket__cuerpo{grid-column:1/-1;padding-right:var(--lado)}
+  .renglon{grid-template-columns:190px minmax(0,1fr)}
+  .renglon__foto img{width:204px}
+  .renglon__datos{padding:18px 20px;gap:12px}
+  .renglon h3{font-size:1.875rem}
+  .renglon__precio{font-size:1.625rem}
+  .opcion{margin-top:30px}
+  .opcion>legend,.opcion>label,.otras h3{font-size:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){.pedido[open],.renglon[data-entra],.ticket__total b[data-salta]{animation:none}}
 /* celular acostado: menos marco, más lugar para el pedido */
-@media (max-height:480px){
-  .ticket__tope{padding:6px 14px 22px 20px}
+@media (max-height:480px) and (max-width:899px){
+  .ticket__tope{padding:6px 16px 22px}
+  .ticket__tope .titulo{font-size:1.75rem}
+  .ticket__cerrar{width:44px;height:44px}
+  .ticket__muestra{grid-area:1/2;margin:0;text-align:right}
+  .ticket__tope .titulo{grid-area:1/2}
   .ticket__cierre{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding-block:8px}
   .ticket__total{margin:0;gap:14px}
   .ticket__cierre .boton{min-height:50px}
-  .ticket__ayuda{grid-column:1/-1;margin:-12px 0 0}
   .ticket__cierre[hidden]{display:none}
 }

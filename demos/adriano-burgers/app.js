@@ -348,19 +348,29 @@
     const k = pedido.findIndex(x => x.id === r.id && x.forma === forma); const foco = $(`[data-r="${k}"] input:checked`); if (foco) foco.focus();
   });
 
-  function abrirPedido() { if (!dialogo.open) { irPaso(1); dialogo.showModal(); if (innerWidth === document.documentElement.clientWidth) document.documentElement.style.overflow = 'hidden'; $('#t-pedido').focus({ preventScroll: true }); $('[data-cuerpo]').scrollTop = 0; } }
-  const cerrarPedido = () => dialogo.close();
-  dialogo.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
-  dialogo.addEventListener('click', e => { if (e.target === dialogo) cerrarPedido(); });
-  $('[data-cerrar]').addEventListener('click', cerrarPedido);
+  /* El pedido es una pantalla aparte: 1 qué pide, 2 cómo lo quiere. El "atrás" del celular también vuelve. */
+  function verPaso(n) {
+    if (!n) { if (dialogo.open) dialogo.close(); return; }
+    irPaso(n);
+    if (!dialogo.open) { dialogo.showModal(); document.documentElement.style.overflow = 'hidden'; }
+    dialogo.scrollTop = $('[data-cuerpo]').scrollTop = 0; $('#t-pedido').focus({ preventScroll: true });
+  }
+  const pasoEnHistorial = () => (history.state && history.state.paso) || 0;
+  function avanzar(n) { try { history.pushState({ paso: n }, ''); } catch (_) { /* sin historial, los botones andan igual */ } verPaso(n); }
+  const retroceder = () => { if (pasoEnHistorial()) history.back(); else verPaso(+form.dataset.paso - 1); };
+  const abrirPedido = () => { if (!dialogo.open) avanzar(1); };
+  if (pasoEnHistorial()) history.replaceState(null, '');
+  addEventListener('popstate', () => verPaso(pasoEnHistorial()));
+  dialogo.addEventListener('cancel', e => { e.preventDefault(); retroceder(); });
+  dialogo.addEventListener('close', () => { document.documentElement.style.overflow = ''; if (pasoEnHistorial()) history.go(-pasoEnHistorial()); });
+  $('[data-atras]').addEventListener('click', retroceder);
   // al sumar desde el pedido, el botón desaparece de la lista: el foco vuelve al título
   $('[data-otras-lista]').addEventListener('click', e => { if (e.target.closest('[data-sumar]')) setTimeout(() => $('#t-pedido').focus({ preventScroll: true })); });
 
   /* primero qué pide, después cómo lo quiere */
   function irPaso(n) { form.dataset.paso = n; $('#t-pedido').textContent = n === 2 ? 'Último paso' : 'Tu pedido'; }
-  const cambiarPaso = n => { irPaso(n); $('[data-cuerpo]').scrollTop = 0; $('#t-pedido').focus({ preventScroll: true }); };
-  $('[data-seguir]').addEventListener('click', () => cambiarPaso(2));
-  $('[data-volver]').addEventListener('click', () => cambiarPaso(1));
+  $('[data-seguir]').addEventListener('click', () => avanzar(2));
+  $('[data-volver]').addEventListener('click', retroceder);
 
   const pastilla = (nombre, valor, texto, marcada) => `<label><input type="radio" name="${nombre}" value="${valor}"${marcada ? ' checked' : ''}><span>${texto}</span></label>`;
   $('[data-zonas]').innerHTML = N.zonas.map(z => pastilla('zona', z, z)).join('');
