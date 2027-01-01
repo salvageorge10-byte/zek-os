@@ -1,7 +1,7 @@
 /* Combo Express: todo lo que cambia seguido está acá.
    Precio en null muestra "Precio a confirmar". WhatsApp en null abre WhatsApp para elegir a quién mandarlo. */
 window.NEGOCIO = {
-  id: "combo-express", nombre: "Combo Express",
+  id: "combo-express-cipolletti", nombre: "Combo Express",
   muestra: true, // en false saca los carteles de "Muestra de ZEK.WEBS"
   whatsapp: "5492996101780", // con 549 adelante, sin espacios
   // fotos ilustrativas: el local pone las suyas, con sus nombres y precios

@@ -1,7 +1,7 @@
 /* Retroburger: todo lo que cambia seguido está acá.
    Precio en null muestra "Precio a confirmar". WhatsApp en null abre WhatsApp para elegir a quién mandarlo. */
 window.NEGOCIO = {
-  id: "retroburger", nombre: "Retroburger",
+  id: "retroburger-canuelas", nombre: "Retroburger",
   muestra: true, // en false saca los carteles de "Muestra de ZEK.WEBS"
   whatsapp: null, // con 549 adelante, sin espacios
   // fotos ilustrativas: el local pone las suyas, con sus nombres y precios
