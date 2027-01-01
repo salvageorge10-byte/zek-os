@@ -1,0 +1,14 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "(?<sitio>[a-z0-9-]+)\\.vercel\\.app" }],
+      "destination": "/:sitio/index.html"
+    },
+    {
+      "source": "/:archivo(.+)",
+      "has": [{ "type": "host", "value": "(?<sitio>[a-z0-9-]+)\\.vercel\\.app" }],
+      "destination": "/:sitio/:archivo"
+    }
+  ]
+}
